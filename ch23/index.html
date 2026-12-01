@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>23장. 도구를 바꾸는 게 아니다 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 23장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 깐깐한 관공서 창구에 데이터를 흘려 보내고, 정해진 노선의 버스와 자율 주행을 같은 길에 세우고, AI가 결재 병목을 찾아 규칙을 바꾸는 순간을 겪어 봅니다.">
+<meta property="og:title" content="23장. 도구를 바꾸는 게 아니다 : 회사의 DNA를 바꾸는 것이다">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch23.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="두 손이 커다란 이중나선을 다시 꼬아 고친다. 나선의 가로대는 서류철·스탠드·머그잔·노트북·의자 같은 사무실 물건이고, 아래에 작은 회사 건물이 있다"></div>
+  <h1 class="cv-title typed caret" data-type="도구를\n바꾸는 게\n{아니다}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>23</b>장</span></div>
+  <p class="cv-sub">회사의 DNA를 바꾸는 것이다</p>
+  <p class="hand cv-hand">도구는 붙이는 것, DNA는 녹아드는 것 ↑</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>아래 나선을 마우스로 쓸어 보세요 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+  <svg class="cv-helix" viewBox="0 0 760 80" aria-hidden="true"></svg>
+</section>
+
+<!-- 02 혁신 DNA? -->
+<section class="slide" id="dna" data-title="혁신 DNA가 흐른다?">
+  <p class="kicker">여러분은 AI라는 거대한 파도를 맞이할 준비가 되셨나요?</p>
+  <blockquote class="dn-quote note"><i class="mt sky"></i><span>“우리 회사는 이미 AI 챗봇도 도입했고, 직원들에게 생성형 AI 교육도 시켰으니 <b class="hl">혁신 DNA가 흐르고 있다</b>”</span><small>— 자신 있게 말씀하시는 분들도 계실 겁니다</small></blockquote>
+  <ul class="dn-list">
+    <li class="c1"><svg viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="6"/><path class="ck" pathLength="1" d="M15 31L26 42L46 17"/></svg>AI 챗봇 도입</li>
+    <li class="c2"><svg viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="6"/><path class="ck" pathLength="1" d="M15 31L26 42L46 17"/></svg>생성형 AI 교육</li>
+    <li class="c3"><svg viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="6"/><path class="qm" pathLength="1" d="M22 22C22 12 38 11 38 21C38 28 30 29 30 36M30 45V46"/></svg>‘체질 개선’</li>
+  </ul>
+  <svg class="dn-helix" viewBox="0 0 520 820" aria-hidden="true"></svg>
+  <div class="dn-tag t1"><i class="mt"></i>AI 챗봇</div>
+  <div class="dn-tag t2"><i class="mt sky"></i>AI 교육</div>
+  <p class="hand dn-hand">겉에 붙여 둔 걸까,<br>안에 녹아든 걸까?</p>
+  <h2 class="dn-ask">우리는 정말 AI로의 전환을 위한<br><em>‘체질 개선’</em>을 끝낸 걸까요?</h2>
+</section>
+
+<!-- 03 유행의 골목 -->
+<section class="slide" id="alley" data-title="골목의 간판">
+  <p class="kicker">IT 세상에는 늘 유행이라는 것이 존재합니다</p>
+  <h2 class="h-l al-title">골목의 간판처럼,<br>IT에도 <em>유행</em>이</h2>
+  <img class="ill al-ill" src="img/alley.webp" alt="나란히 선 디저트 가게 세 곳, 문 위의 간판은 비어 있고 행인들이 지나간다">
+  <div class="al-signs"><b class="s0"></b><b class="s1"></b><b class="s2"></b></div>
+  <p class="al-cap">한때 <b>대만 카스테라</b>가 골목마다 들어섰다가, 지금은 <b>두바이 초콜릿</b>이나 <b>쫀득한 쿠키</b>가 그 자리를 대신하는 것처럼</p>
+  <div class="al-board note"><i class="mt sky"></i>
+    <small class="al-when">얼마 전까지</small>
+    <p class="al-it mono">빅데이터</p>
+    <p class="al-desc">거대한 데이터를 실시간으로 요리하는</p>
+  </div>
+  <div class="al-slide" data-nodrag>
+    <div class="al-track"><i class="al-fill"></i><button class="al-knob" aria-label="시간 끌기"></button></div>
+    <div class="al-stops"><button data-i="0"><b class="mono">2000년대</b>빅데이터</button><button data-i="1"><b class="mono">2010년대</b>DX</button><button data-i="2"><b class="mono">지금</b>AX</button></div>
+  </div>
+  <p class="hand al-hand">이번에도 간판만<br>바꿔 달면 될까?</p>
+</section>
+
+<!-- 04 수집과 검색 -->
+<section class="slide" id="data" data-title="깐깐한 관공서">
+  <p class="kicker">▸ 거대한 도서관을 짓고 검색하던 시대 : 2000년대 빅데이터</p>
+  <h2 class="h-l da-title">‘수집’과 ‘<em>검색</em>’의 시대</h2>
+  <p class="da-lead">유튜브나 SNS를 통해 산더미 같은 데이터가 쏟아지면서, <span class="hl">데이터의 규모와 속도</span>가 기존 기술로는 감당할 수 없을 만큼 커졌습니다.</p>
+  <img class="ill da-ill" src="img/clerk.webp" alt="안경 쓴 깐깐한 관공서 직원이 창구 너머로 내민 서류를 찡그리며 보고 도장을 치켜든다">
+  <div class="da" data-nodrag>
+    <div class="da-rate"><span>쏟아지는 데이터</span><input type="range" min="1" max="12" step="1" value="4" aria-label="초당 데이터 건수"><b class="mono">초당 4건</b></div>
+    <div class="lane a">
+      <div class="ln-name"><b>관계형 데이터베이스</b><span>서류 양식 하나라도 틀리면 접수조차 안 해 주는 <i>깐깐한 관공서</i></span></div>
+      <div class="ln-belt"></div>
+      <div class="ln-gate"><svg viewBox="0 0 100 120"><path d="M8 116V30Q8 8 50 8T92 30V116"/><path d="M8 116H92M24 70H76"/></svg><small class="mono">양식: 이름·날짜·금액</small></div>
+      <div class="ln-cnt"><p><span>접수</span><b class="ok mono">0</b></p><p><span>반려</span><b class="rej mono">0</b></p><p><span>줄 선 데이터</span><b class="q mono">0</b></p></div>
+    </div>
+    <div class="lane b">
+      <div class="ln-name"><b>하둡 · NoSQL</b><span>이때 구원투수로 등장한 기술 — 형식이 달라도 <i>일단 받아 둔다</i></span></div>
+      <div class="ln-belt"></div>
+      <div class="ln-gate wide"><svg viewBox="0 0 100 120"><path d="M4 116V20H96V116"/><path d="M4 116H96"/></svg><small class="mono">양식 자유</small></div>
+      <div class="ln-cnt"><p><span>접수</span><b class="ok mono">0</b></p><p><span>반려</span><b class="rej mono">0</b></p><p><span>줄 선 데이터</span><b class="q mono">0</b></p></div>
+    </div>
+    <p class="da-leg"></p>
+  </div>
+  <small class="da-src">시연용 · 데이터 종류와 비율, 창구가 1초에 살펴보는 건수(관공서 2건 · 하둡·NoSQL 14건)는 지어낸 값입니다. 같은 데이터를 두 창구에 똑같이 흘려 실제로 셉니다.</small>
+</section>
+
+<!-- 05 섬을 잇는 다리 -->
+<section class="slide" id="bridge" data-title="섬을 잇는 다리">
+  <p class="kicker">▸ 데이터를 연결하는 고속도로를 닦던 시대 : 2010년대 DX</p>
+  <h2 class="h-l br-title">섬을 잇는 <em>다리</em></h2>
+  <p class="br-lead">도서관에 책은 많은데, 정작 우리 회사의 장부는 여전히 <span class="hl">종이에 적혀 있거나 엑셀 파일 여기저기에 흩어져</span> 있었습니다.</p>
+  <div class="br" data-nodrag>
+    <svg class="br-map" viewBox="0 0 1100 600"></svg>
+    <div class="br-dash note"><i class="mt"></i>
+      <h3>실시간 대시보드</h3>
+      <div class="br-tiles"></div>
+      <div class="br-gauge"><span>경영진의 감</span><div><i></i></div><span>데이터</span></div>
+      <p class="br-msg">점선 위의 <b>＋</b>를 눌러 API 다리를 놓아 보세요. 대시보드는 다리로 이어진 섬의 숫자만 볼 수 있습니다.</p>
+    </div>
+  </div>
+  <small class="br-src">시연용 · 섬의 이름과 숫자는 예시입니다</small>
+</section>
+
+<!-- 06 제품에서 서비스로 -->
+<section class="slide" id="service" data-title="제품에서 서비스로">
+  <p class="kicker">DX는 제품을 파는 회사에서 서비스를 제공하는 회사로 탈바꿈하는 계기가 되었죠</p>
+  <h2 class="h-l sv-title">팔고 <em>끝</em>이 아니다</h2>
+  <div class="sv-ex e1"><svg viewBox="0 0 120 80"><path d="M12 56V40L28 22H84L104 40V56Z"/><circle cx="34" cy="58" r="10"/><circle cx="86" cy="58" r="10"/><path d="M34 24V40M58 22V40"/></svg><b>자동차 회사</b><p>차량 판매를 넘어 <span class="hl">이동 데이터를 분석해 구독 서비스</span>를 내놓고</p></div>
+  <div class="sv-ex e2"><svg viewBox="0 0 120 80"><rect x="30" y="6" width="60" height="70" rx="8"/><circle cx="60" cy="44" r="20"/><path d="M40 18H56"/><circle cx="78" cy="18" r="3"/></svg><b>가전 회사</b><p>사용자의 패턴을 분석해 <span class="hl">소모품 주기를 알려주는</span> 식이죠</p></div>
+  <div class="sv" data-nodrag>
+    <h3>공기청정기 필터, 언제 갈아야 할까?</h3>
+    <div class="sv-sl"><label>평일 하루 <b class="mono">8시간</b><input type="range" min="0" max="24" value="8" data-k="wk" aria-label="평일 사용 시간"></label><label>주말 하루 <b class="mono">12시간</b><input type="range" min="0" max="24" value="12" data-k="we" aria-label="주말 사용 시간"></label></div>
+    <svg class="sv-cal" viewBox="0 0 900 330"></svg>
+    <p class="sv-out"><span>교체 알림</span><b class="mono">D+0</b><i></i></p>
+  </div>
+  <p class="hand sv-hand">같은 제품이라도<br>쓰는 사람마다 다른 주기</p>
+  <small class="sv-src">시연용 · 필터 수명 1,000시간은 가정이며, 오늘을 월요일로 놓고 사용 시간을 하루씩 더해 계산합니다</small>
+</section>
+
+<!-- 07 정해진 노선의 버스 -->
+<section class="slide" id="bus" data-title="버스와 자율 주행">
+  <p class="kicker">“A라는 상황이 오면 B라고 처리해” — 인간이 입력해 둔 경로</p>
+  <h2 class="h-l bs-title">정해진 노선의 <em>버스</em></h2>
+  <div class="bs" data-nodrag>
+    <svg class="bs-map" viewBox="0 0 960 512"></svg>
+    <div class="bs-ctl"><button class="btn" data-act="go">▶ 출발</button><button class="btn" data-act="cone">돌발 상황</button><button class="btn" data-act="reset">처음으로</button></div>
+    <div class="bs-card bus"><h3><i></i>버스 <small>DX · 자동화</small></h3><ol class="bs-rules"></ol><p class="bs-st">노선표대로 달립니다.</p></div>
+    <div class="bs-card car"><h3><i></i>자율 주행 <small>AX · 자율화</small></h3><p class="bs-rule2">규칙표 없이, <b>매 순간 길을 다시 찾는다</b> — 목적지까지 가장 짧은 길</p><p class="bs-st">같은 길 위에서 출발을 기다립니다.</p></div>
+  </div>
+  <p class="hand bs-hand">길을 눌러 ‘공사 중’<br>표지를 세워 보세요</p>
+</section>
+
+<!-- 08 자동화와 자율화 -->
+<section class="slide" id="nadella" data-title="자동화와 자율화">
+  <p class="kicker">▸ 이제 AI가 스스로 판단하고 길을 개척한다 : AX의 시대</p>
+  <figure class="nd-por"><div class="print"><img class="ill" src="img/nadella.webp" alt="사티아 나델라 초상(손그림)"></div><figcaption>사티아 나델라<span class="mono">Satya Nadella</span><small>마이크로소프트</small></figcaption></figure>
+  <div class="nd-q">
+    <p class="l1"><span class="mono">DX</span>는 자<b class="sy">동</b>화이고,</p>
+    <p class="l2"><span class="mono">AX</span>는 자<b class="sy y2">동</b>화다</p>
+  </div>
+  <p class="hand nd-hand">한 글자 차이,<br>전혀 다른 단계</p>
+  <p class="nd-def">단순히 시키는 일을 더 빨리 하는 것을 넘어, <span class="hl">AI가 스스로 데이터를 학습하고 상황을 판단해 최적의 의사결정</span>을 내리는 단계를 지향합니다.</p>
+  <div class="nd-road note"><i class="mt sky"></i><b>도로는 닦였고, 버스 노선도 생겼다</b>AX는 이 매끈한 고속도로 위에 <span class="hl">‘자율 주행 엔진’</span>을 얹는 단계입니다.<small>AI는 우리를 IT기술을 이용한 자동화의 시대에서 자율화 된 시대로 변화시킬 것입니다.</small></div>
+</section>
+
+<!-- 09 검색 · 도구 · 동료 -->
+<section class="slide" id="era" data-title="검색·도구·동료">
+  <p class="kicker">검색의 시대 → 도구의 시대 → 동료의 시대</p>
+  <h2 class="h-l er-title">누가 먼저 <em>말을 거는가</em></h2>
+  <div class="er" data-nodrag>
+    <div class="er-tabs"><button class="er-tab" data-i="0"><b class="mono">2000년대</b>‘검색’의 시대</button><button class="er-tab" data-i="1"><b class="mono">2010년대</b>‘도구’의 시대</button><button class="er-tab" data-i="2"><b class="mono">AX</b>‘동료’의 시대</button></div>
+    <svg class="er-svg" viewBox="0 0 1240 420"></svg>
+    <p class="er-bub"><span></span></p>
+    <p class="er-who"></p>
+    <div class="er-q note"><i class="mt"></i><small>그 시대의 핵심 질문</small><b class="er-qt"></b></div>
+  </div>
+  <small class="er-src">핵심 질문은 책의 ‘1일 1AI’에서 옮겼습니다</small>
+</section>
+
+<!-- 10 자가 치유 -->
+<section class="slide" id="heal" data-title="자가 치유">
+  <p class="kicker">최근 기업 리더들을 만나보면 이런 질문을 많이 받습니다</p>
+  <div class="hl-q"><p class="hand">“AI를 도입하면 직원을<br>얼마나 줄일 수 있을까요?”</p><svg viewBox="0 0 1000 260" aria-hidden="true"><path class="x1" pathLength="1" d="M20 90C300 70 640 110 980 80"/><path class="x2" pathLength="1" d="M30 200C330 185 650 214 900 196"/></svg></div>
+  <img class="ill hl-ill" src="img/heal.webp" alt="붕대를 감은 가지에서 새싹이 돋는 화분 속 나무, 옆에 물뿌리개와 책상">
+  <p class="hl-turn">하지만 성공한 AX 사례를 조사해보면,<br>그 답은 <span class="hl">전혀 다른 곳</span>을 향하고 있습니다.</p>
+  <h2 class="hl-ans">사람의 자리를 뺏는 <s>효율화의 도구</s>가 아니라,<br>체질 자체를 스스로 고치고 진화하는<br><em>‘자가 치유’</em> 시스템</h2>
+</section>
+
+<!-- 11 결재 병목 -->
+<section class="slide" id="audit" data-title="AI가 찾은 병목">
+  <p class="kicker">AX가 내재화된 회사 · AI가 회사 내규를 실시간으로 모니터링하며 비효율을 찾아냅니다</p>
+  <h2 class="h-l au-title">AI가 먼저 찾아낸 <em>병목</em></h2>
+  <div class="au" data-nodrag>
+    <div class="au-tab">
+      <p class="au-hd"><span>부서장 결재 · 한 달</span><span>건수</span><span>업무 중요도</span><span>평균 결재 대기</span><span>자동 승인</span></p>
+      <ol class="au-rows"></ol>
+      <div class="au-sum"><p><span>결재 대기 합계</span><b class="mono t0">0</b><i>시간</i></p><p><span>결재함에 가장 많이 쌓인 날</span><b class="mono t1">0</b><i>건</i></p></div>
+    </div>
+    <div class="au-ai note"><i class="mt sky"></i>
+      <h3><svg viewBox="0 0 40 40"><rect x="4" y="8" width="32" height="26" rx="8"/><circle cx="15" cy="21" r="3"/><circle cx="25" cy="21" r="3"/><path d="M20 8V2"/></svg>AI 내규 점검</h3>
+      <p class="au-say">결재 기록을 읽고, 업무 중요도에 비해 오래 걸리는 결재를 찾습니다.</p>
+      <div class="au-btns"><button class="btn" data-act="scan">점검 시작</button><button class="btn" data-act="apply" disabled>규칙 변경 적용</button></div>
+    </div>
+    <div class="au-rule"><small>회사 내규 (시연용)</small><p>개인별 휴가는 <s class="old">부서장 결재 후 확정</s> <span class="new hl">상신 즉시 자동 승인</span></p></div>
+    <div class="au-chart"><svg viewBox="0 0 680 190"></svg><p><i class="b"></i>규칙을 바꾸기 전 <i class="a"></i>지금 규칙 — 날마다 결재함에 남은 건수</p></div>
+  </div>
+  <small class="au-src">시연용 · 한 달(근무일 20일) 결재 80건과 중요도·처리 시간, ‘부서장은 매일 17시에 30분, 중요한 것부터 결재’라는 규칙은 지어낸 값입니다. 대기 시간은 이 기록으로 실제 계산합니다.</small>
+</section>
+
+<!-- 12 슈퍼 유저 -->
+<section class="slide" id="super" data-title="슈퍼 유저 5%">
+  <p class="kicker">JP모건의 사례 · 모든 직원을 동시에 교육하는 대신</p>
+  <h2 class="h-l su-title"><em>상위 5%</em>의 슈퍼 유저</h2>
+  <div class="su" data-nodrag>
+    <svg class="su-grid" viewBox="0 0 840 400"></svg>
+    <div class="su-ctl">
+      <button class="btn" data-act="rand">무작위 5%</button><button class="btn" data-act="clear">비우기</button><button class="btn" data-act="play">▶ 하루씩</button>
+      <label class="su-p">퍼지는 힘 <input type="range" min="5" max="50" value="15" aria-label="퍼지는 힘"><b class="mono">15%</b></label>
+    </div>
+    <p class="su-stat"><b class="mono d">0</b><span>일째</span><b class="mono n">0</b><span>명이 AI로 일한다</span><i class="pct mono">0%</i></p>
+    <svg class="su-chart" viewBox="0 0 800 220"></svg>
+  </div>
+  <img class="ill su-ill" src="img/spark.webp" alt="한 직원이 노트북으로 만든 결과물에 웃고, 옆자리 동료들이 몸을 기울여 들여다본다">
+  <p class="su-book">어느 조직에나 새로운 기술에 눈이 반짝이는 <span class="hl">상위 5%의 얼리어댑터</span>가 있기 마련입니다. 이들이 업무 시간을 절반으로 줄이거나, 이전에 없던 통찰력이 담긴 보고서를 만들어내는 <b>‘작은 성공 사례’</b>가 자연스럽게 퍼져나가도록 하는 것.</p>
+  <div class="su-note note"><i class="mt"></i><b>하향식 대신 상향식</b>조직 전체를 한꺼번에 바꾸려는 하향식 접근 대신, 소수의 얼리어댑터가 만든 작은 성공 사례가 퍼져나가게 한다. 이것은 기술 도입이 아니라 <span class="hl">문화 변화</span>에 가깝기 때문에, <b class="in">강제보다 영감</b>이 더 효과적입니다.</div>
+  <small class="su-src">개념 모형 · 시연용 — 200명(8개 팀), 자리를 눌러 슈퍼 유저 10명(5%)을 고르세요. 옆자리 동료가 성공 사례를 보고 따라 할 확률(다른 팀은 그 4분의 1)은 지어낸 값입니다.</small>
+</section>
+
+<!-- 13 닫는 질문 -->
+<section class="slide" id="end" data-title="23장을 덮으며">
+  <p class="kicker">23장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">우리 회사는 지금, 어떤 <em>질문</em>을 하고 있나요?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>데이터를 모은다</b><span>빅데이터 · 어떻게 모으고 저장할까</span></button>
+    <button class="vb" data-v="1"><b>업무를 디지털로</b><span>DX · 아날로그를 어떻게 옮길까</span></button>
+    <button class="vb" data-v="2"><b>스스로 고치는 조직</b><span>AX · AI가 판단하고 개선한다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>검색 → 도구 → 동료</b>2000년대 빅데이터는 ‘수집과 검색’, 2010년대 DX는 디지털과 API 다리, AX는 AI가 먼저 제안하는 동료의 시대.</div>
+    <div class="note"><b>자동화가 아니라 자율화</b>DX는 정해진 노선의 버스, AX는 그 길 위의 자율 주행 엔진. “DX는 자동화이고, AX는 자율화다.”</div>
+    <div class="note"><b>체질을 바꾸는 법</b>사람을 줄이는 도구가 아니라 스스로 고치는 ‘자가 치유’. 상위 5% 슈퍼 유저의 작은 성공 사례로, 강제보다 영감.</div>
+  </div>
+  <a class="next-note note" href="../ch24/"><small>다음 쪽지 · 24장</small><b>노동이 사라진 미래 : 결국 질문하는 인간만이 살아남는다</b><span class="mono">24장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch23.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
