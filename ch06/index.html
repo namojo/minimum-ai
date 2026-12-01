@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6장. 1만 시간을 버텨야 천재가 된다 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 6장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 보상만으로 길을 배우는 강화학습을 돌려 보고, 피드백 없는 연습과 피드백 있는 연습의 차이를 겪어 봅니다.">
+<meta property="og:title" content="6장. 1만 시간을 버텨야 천재가 된다 : AI의 강화학습이 작동하는 방식">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 — 만져 보는 슬라이드">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23EC6337' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch06.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 2</b> 0과 1의 세계에서 피어난 지능의 꽃</p>
+  <div class="print cover-print"><img class="ill" src="img/cover.webp" alt="타석에서 방망이를 든 고교 야구 타자의 뒷모습과, 바구니에서 쏟아진 낡은 야구공 더미"></div>
+  <div class="ch-mark"><svg viewBox="0 0 240 220" aria-hidden="true"><path class="loop"/></svg><span><b>6</b>장</span></div>
+  <h1 class="cover-title typed caret" data-type="1만 시간을\n버텨야\n{천재}가 된다"></h1>
+  <p class="cover-sub">AI의 <span class="hl">강화학습</span>이 작동하는 방식</p>
+  <div class="tally" aria-hidden="true"><svg viewBox="0 0 720 132"></svg><p class="hand">연습 <b>0</b>시간째</p></div>
+  <div class="cover-note note"><span class="mono">→</span> 키를 눌러 넘기세요<small>화면의 버튼·격자·손잡이는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 역전의 명수 -->
+<section class="slide" id="gunsan" data-title="역전의 명수">
+  <p class="kicker">1972년 · 제26회 황금사자기 전국고교야구대회 결승</p>
+  <div class="board note" aria-label="9회말, 부산고 4 대 군산상고 1에서 5 대 4로 역전">
+    <p class="bd-inn mono">9회말</p>
+    <div class="bd-row"><span class="bd-team">부산고</span><b class="bd-n mono n-a">4</b></div>
+    <div class="bd-row home"><span class="bd-team">군산상고</span><b class="bd-n mono n-b">1</b></div>
+    <svg class="bd-loop" viewBox="0 0 260 200" aria-hidden="true"><path class="loop"/></svg>
+    <p class="bd-tag hand">‘역전의 명수’</p>
+  </div>
+  <div class="gs-q">
+    <h2 class="h-m">팀의 모두가 타석의<br>나만 바라보고 있다면 —</h2>
+    <p class="gs-q2">여러분이라면 <span class="hl">안타를 칠 수 있을까요?</span></p>
+    <ul class="gs-legend">
+      <li><i class="mono">01</i>프로야구 9회말의 끝내기 홈런</li>
+      <li><i class="mono">02</i>마지막 홀 버디 역전 찬스의 10미터 퍼팅</li>
+    </ul>
+  </div>
+  <p class="gs-wow w1 hand">천재다!</p>
+  <p class="gs-wow w2 hand">타고났다!</p>
+  <p class="gs-fact body">하지만 이런 기적들은 <span class="hl">수만 시간의 훈련</span>이 만들어 낸 결과입니다.</p>
+</section>
+
+<!-- 03 1만 시간 -->
+<section class="slide" id="rule" data-title="1만 시간의 법칙">
+  <p class="kicker">말콤 글래드웰 《아웃라이어》 · ‘1만 시간의 법칙’</p>
+  <h2 class="h-l rule-title">어떤 분야든 통달하려면<br>최소 <em>1만 시간</em></h2>
+  <p class="rule-lead">비틀즈의 연습 시간이 그랬고, 빌 게이츠가 코딩에 몰두했던 시간도 1만 시간을 넘었습니다.</p>
+  <div class="rule-sim note" data-nodrag>
+    <label>하루에 <output class="mono hrs">3</output>시간씩 연습하면
+      <input type="range" min="1" max="10" step="1" value="3" aria-label="하루 연습 시간"></label>
+    <p class="yrs"><b class="mono">9.1</b>년</p>
+    <p class="yrs-sub">쉬는 날 없이 매일 했을 때 · 단순 계산</p>
+  </div>
+  <div class="grid10k">
+    <canvas width="1440" height="1280"></canvas>
+    <p class="g-cap mono">모눈 한 칸 = 1시간 · 가로 한 줄 = 100시간 · 모두 10,000칸</p>
+    <p class="g-year hand">한 해의 몫마다 색이 바뀝니다</p>
+  </div>
+  <p class="rule-foot body">‘타고났다’고 생각했던 결과는, 알고 보면 <span class="hl">만들어지는 것</span>에 가깝습니다.</p>
+</section>
+
+<!-- 04 정글과 고속도로 -->
+<section class="slide" id="jungle" data-title="정글과 고속도로">
+  <p class="kicker">수만 시간의 훈련이 뇌를 어떻게 바꾸는가</p>
+  <div class="print jg-print p1"><img class="ill" src="img/skater.webp" alt="빙판에 넘어져 앉아 있는 피겨 스케이팅 선수의 뒷모습과 수없이 겹친 스케이트 날 자국"></div>
+  <div class="print jg-print p2"><img class="ill" src="img/explorer.webp" alt="배낭을 메고 정글의 덩굴을 헤치며 나아가는 탐험가의 뒷모습"></div>
+  <div class="jg-txt">
+    <div class="t t1"><h2 class="h-l">수천 번 넘어지는<br>동안, 머릿속에서는<br>무슨 일이?</h2><p class="body">트리플 악셀을 연습하는 피겨 스케이팅 선수를 떠올려 봅시다.</p></div>
+    <div class="t t2"><h2 class="h-l">처음, 신경 신호는<br>정글을 헤매는<br><em>탐험가</em></h2><p class="body">여기가 어디인지, 길은 험하고, 자꾸 엉뚱한 곳으로 샙니다.</p></div>
+  </div>
+  <svg class="road" viewBox="0 0 1680 190" aria-label="오솔길이 반복을 거치며 8차선 왕복 고속도로로 넓어지는 그림"></svg>
+  <p class="rd-l l0 mono">오솔길</p>
+  <p class="rd-l l1 mono">8차선 왕복 고속도로</p>
+  <p class="rd-hand hand">연습을 반복할수록 →</p>
+  <div class="jg-q q1 note">“몸이 기억하고 있다”</div>
+  <div class="jg-q q2 note">“몇 백만 번이나 쏘아 본 슛이다”</div>
+</section>
+
+<!-- 05 미엘린 -->
+<section class="slide" id="myelin" data-title="미엘린">
+  <p class="kicker">신경세포의 연결 가지를 층층이 감싸는 기름막</p>
+  <h2 class="h-l my-title">전선에 절연테이프를<br>두껍게 감듯, <em>미엘린</em></h2>
+  <svg class="axon" viewBox="0 0 1680 300" aria-label="신경세포에서 근육까지 이어진 축삭과 그것을 감싼 미엘린"></svg>
+  <p class="ax-l a0">신경세포</p>
+  <p class="ax-l a1">근육</p>
+  <div class="my-ctl note" data-nodrag>
+    <label>같은 동작을 <output class="mono reps">0</output>번 반복
+      <input type="range" min="0" max="4" step="0.01" value="0" aria-label="반복 횟수"></label>
+    <div class="my-read">
+      <p>미엘린 <b class="mono nlay">0겹</b></p>
+      <p>신호 속도 <b class="mono spd">×1</b></p>
+    </div>
+    <div class="my-btns"><button class="btn" data-act="fire">신호 보내기</button></div>
+    <p class="my-out"></p>
+    <small>개념도입니다. 본문의 ‘최대 100배’에 맞춰 반복 0번은 ×1, 1만 번은 ×100이 되도록 그린 곡선이며 실제 측정값이 아닙니다.</small>
+  </div>
+  <div class="my-mri note">
+    <b>MRI로 찍어 보면</b>
+    <p>피아니스트·운동선수 — 손가락과 근육을 관장하는 <span class="hl">운동피질</span>, 정밀한 조정을 맡는 <span class="hl">소뇌</span>가 발달</p>
+    <p>베테랑 택시 기사 — 공간 기억을 담당하는 <span class="hl">해마</span>가 일반인보다 훨씬 크다</p>
+  </div>
+</section>
+
+<!-- 06 원작자의 반박 -->
+<section class="slide" id="ericsson" data-title="원작자의 반박">
+  <p class="kicker">1만 시간의 법칙에 숨겨진 함정</p>
+  <h2 class="h-l er-title">원작자가<br><em>반박</em>했다</h2>
+  <div class="er-book b1 note"><i class="mono">말콤 글래드웰 《아웃라이어》</i><p class="er-claim">“1만 시간만 채우면<br>누구나 전문가가 될 수 있다”<svg class="strike" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M6 40 C 100 30, 200 46, 300 36 S 420 30, 470 38"/><path d="M6 100 C 140 90, 280 106, 420 94 S 560 92, 600 98"/></svg></p><small>— 에릭슨의 연구를 이렇게 단순화했다</small></div>
+  <div class="er-book b2 note"><i class="mono">안데르스 에릭슨 《1만 시간의 재발견》</i><p>1만 시간의 원작자. 플로리다 주립대학 심리학과 교수로, ‘평범한 사람과 천재의 차이는 무엇인가’를 평생 연구했다.</p></div>
+  <div class="print er-print"><img class="ill" src="img/violinist.webp" alt="보면대 앞에서 홀로 바이올린을 연습하는 음악 학생"></div>
+  <div class="er-chart">
+    <h3>1993년 논문 · 베를린 음악 아카데미 바이올리니스트<br><small>20세까지의 평균 연습 시간</small></h3>
+    <div class="bar top"><span>최상위 그룹</span><i></i><b class="mono">약 <u>10,000</u>시간</b></div>
+    <div class="bar mid"><span>보통 그룹</span><i></i><b class="mono">약 <u>4,000</u>시간</b></div>
+  </div>
+  <ol class="er-pts">
+    <li><i class="mono">01</i><b>1만 시간은 ‘평균치’</b>마법의 숫자가 아니다. 분야에 따라 필요한 시간은 크게 다르다.</li>
+    <li><i class="mono">02</i><b>‘의식적 연습’만 의미 있다</b>한계를 조금씩 넘는 도전, 즉각적인 피드백, 약점에 집중하는 훈련.</li>
+    <li><i class="mono">03</i><b>좋은 코치가 결정적</b>혼자서는 자신의 약점을 정확히 파악하기 어렵다.</li>
+  </ol>
+</section>
+
+<!-- 07 잘못된 자세 -->
+<section class="slide" id="golf" data-title="잘못된 자세">
+  <p class="kicker">가장 큰 함정 · ‘그냥 1만 시간’은 소용없다</p>
+  <div class="print golf-print"><img class="ill" src="img/golfer.webp" alt="무릎이 벌어지고 팔꿈치가 들린 엉성한 자세로 골프 백스윙을 하는 사람의 뒷모습"></div>
+  <svg class="golf-marks" viewBox="0 0 1920 1080" aria-hidden="true"><path class="loop m1"/><path class="loop m2"/></svg>
+  <p class="golf-tag g1 hand">들린 팔꿈치</p>
+  <p class="golf-tag g2 hand">벌어진 무릎</p>
+  <div class="golf-txt">
+    <p class="golf-q">잘못된 자세로 골프 스윙을 1만 시간 연습한다면?</p>
+    <h2 class="golf-h">‘세계에서 <em>잘못된 자세</em>를<br>가장 빠르고 완벽하게<br>구사하는 선수’</h2>
+    <p class="golf-b body">미엘린은 ‘옳은 동작’과 ‘틀린 동작’을 <span class="hl">구분하지 않습니다.</span> 잘못된 자세에도 똑같이 칭칭 감깁니다.</p>
+  </div>
+  <div class="tennis">
+    <div class="tn a note"><i class="mono">✕ 1만 시간에 들지 않는다</i><b>친구랑 즐겁게 치는 테니스</b>1만 시간을 해도 실력이 늘지 않는다.</div>
+    <div class="tn b note"><i class="mono">○ 이것만 1만 시간이다</i><b>코치에게 지적받고 고치는 시간</b>안 되는 동작을 반복해서 고치는 고통스러운 시간. 에릭슨은 이것을 <span class="hl">‘의식적인 연습’</span>이라고 불렀다.</div>
+  </div>
+</section>
+
+<!-- 08 퍼팅 체험 -->
+<section class="slide" id="putt" data-title="퍼팅 체험">
+  <p class="kicker">직접 겪어 보기 · 10미터 퍼팅</p>
+  <h2 class="h-m pt-title">같은 횟수를 쳐도, <span class="hl">결과를 알고 고치는 쪽</span>만 늡니다</h2>
+  <img class="ill pt-coach" src="img/coach.webp" alt="클립보드를 든 코치가 연습하는 선수를 가리키는 뒷모습">
+  <div class="pt-lanes" data-nodrag>
+    <div class="lane la" data-l="a">
+      <p class="ln-h"><b>A · 결과를 모르고 친다</b><span>공이 어디서 멈췄는지 알려 주는 사람이 없다</span></p>
+      <div class="green"><div class="ticks"></div><i class="hole"></i><i class="flag"></i><div class="balls"></div><i class="ball"></i>
+        <div class="fog"><span class="hand">어디서 멈췄을까?</span></div></div>
+      <ol class="shots mono"></ol>
+      <button class="btn hit" data-l="a">A에서 치기</button>
+    </div>
+    <div class="lane lb" data-l="b">
+      <p class="ln-h"><b>B · 코치가 결과를 알려 준다</b><span>멈춘 자리를 보고, 힘을 고쳐서 다시 친다</span></p>
+      <div class="green"><div class="ticks"></div><i class="hole"></i><i class="flag"></i><div class="balls"></div><i class="ball"></i>
+        <p class="coach-say hand"></p></div>
+      <ol class="shots mono"></ol>
+      <button class="btn hit" data-l="b">B에서 치기</button>
+    </div>
+  </div>
+  <div class="pt-ctl" data-nodrag>
+    <label>퍼터의 힘 <output class="mono pw">50%</output><input type="range" min="5" max="100" step="1" value="50" aria-label="퍼터의 힘"></label>
+    <button class="btn" data-act="reveal">A의 결과 공개</button>
+    <button class="btn" data-act="auto">6번씩 자동으로</button>
+    <button class="btn" data-act="new">새 그린</button>
+  </div>
+  <p class="pt-msg">그린의 빠르기는 매번 다르고, 치는 사람은 모릅니다. 두 줄에서 번갈아 쳐 보세요.</p>
+  <small class="pt-cap">시연용 · 홀 반경 30cm, 그린 빠르기는 무작위</small>
+</section>
+
+<!-- 09 강화학습이란 -->
+<section class="slide" id="loop" data-title="강화학습이란">
+  <p class="kicker">강화학습 Reinforcement Learning</p>
+  <h2 class="h-l lp-title">해 보고, 보상 받고,<br><em>바꿔서</em> 다시</h2>
+  <p class="lp-def">인공지능이 <span class="hl">시행착오</span>를 통해 스스로 학습하는 머신러닝 방식. 최상의 결과가 나올 때까지 반복합니다.</p>
+  <svg class="cycle" viewBox="0 0 800 470" aria-label="에이전트가 행동하고, 결과로 보상을 받고, 그 보상에 따라 행동 방식을 바꾸는 순환"></svg>
+  <div class="swing" data-nodrag>
+    <svg class="dial" viewBox="0 0 760 330" aria-label="손목 각도에 따라 기울어지는 방망이"></svg>
+    <svg class="plot" viewBox="0 0 760 300" aria-label="손목 각도별 타구 거리 기록"></svg>
+    <div class="sw-btns">
+      <button class="btn" data-act="dn">−1°</button><button class="btn" data-act="up">+1°</button><button class="btn" data-act="swing">휘두르기</button>
+      <button class="btn" data-act="ai">AI에게 맡기기</button><button class="btn" data-act="new">새 타자</button>
+    </div>
+    <p class="sw-out"></p>
+  </div>
+  <small class="lp-cap">시연용 가상 수치 · 손목 각도를 1도씩 바꿔 보고 타구가 더 멀리 가면 그쪽을 기억하는, 시행착오의 아주 단순한 모형</small>
+</section>
+
+<!-- 10 격자 세계 -->
+<section class="slide" id="grid" data-title="정글에 길 내기">
+  <p class="kicker">직접 돌려 보기 · 보상만으로 길을 배우는 강화학습(Q-러닝)</p>
+  <h2 class="h-m gd-title">정글이 <em>고속도로</em>가 될 때까지</h2>
+  <svg class="gw big" data-nodrag aria-label="나무가 우거진 격자 지도. 출발점에서 깃발까지 가는 길을 배운다"></svg>
+  <p class="gd-legend">칸의 파란 정도 = 그 칸에서 기대하는 보상(Q 값) · 작은 화살표 = 그 칸에서 지금 가장 좋다고 믿는 방향</p>
+  <div class="gd-side" data-nodrag>
+    <p class="gd-n"><span>연습</span><b class="mono">0</b><span>판</span></p>
+    <p class="gd-road"><span class="lane-ic"><i></i></span><b class="lanes">아직 길이 없다</b></p>
+    <svg class="gd-graph" viewBox="0 0 640 230"><path class="ax" d="M46 12V190H630"/><path class="best"/><path class="ln"/><text x="4" y="22">300</text><text x="22" y="194">0</text><text class="bt" x="0" y="0"></text><text x="46" y="220">판 →</text><text x="460" y="220">한 판에 걸린 걸음 수</text></svg>
+    <div class="gd-btns"><button class="btn" data-act="one">한 판 보기</button><button class="btn" data-n="10">+10판</button><button class="btn" data-n="100">+100판</button><button class="btn" data-act="reset">백지로</button></div>
+    <p class="gd-msg"></p>
+  </div>
+  <div class="gd-note note"><b>지도는 주지 않는다. 보상만 준다</b>탐험가는 깃발에 닿을 때만 +1을 받습니다. 그러면 바로 앞 칸의 ‘이쪽으로 가면 좋다’는 값이 오르고, 다음 판에는 그 앞 칸이 — 보상이 한 칸씩 거꾸로 전해집니다. 가끔(15%)은 일부러 아무 쪽으로나 가 보며 새 길을 찾습니다.</div>
+</section>
+
+<!-- 11 세 명의 연습생 -->
+<section class="slide" id="coaches" data-title="세 명의 연습생">
+  <p class="kicker">같은 판 수, 다른 보상 · 쓰레기 데이터로 1만 시간을 배우면</p>
+  <h2 class="h-m co-title">똑같이 1만 판을 연습해도, <span class="hl">무엇에 보상하느냐</span>가 결과를 정한다</h2>
+  <div class="co-cols" data-nodrag>
+    <div class="co c0"><p class="co-h"><b>보상 없음</b><span>친구랑 즐겁게 — 아무도 결과를 말해 주지 않는다</span></p><svg class="gw"></svg><p class="co-st"></p><p class="co-stamp"></p></div>
+    <div class="co c1"><p class="co-h"><b>좋은 코치</b><span>깃발에 닿으면 +1</span></p><svg class="gw"></svg><p class="co-st"></p><p class="co-stamp"></p></div>
+    <div class="co c2"><p class="co-h"><b>엉뚱한 코치</b><span>웅덩이에 닿으면 +1 — 질 나쁜 데이터</span></p><svg class="gw"></svg><p class="co-st"></p><p class="co-stamp"></p></div>
+  </div>
+  <div class="co-ctl" data-nodrag><p class="co-n">연습 <b class="mono">0</b>판씩</p><button class="btn" data-n="100">+100판</button><button class="btn" data-n="10000">1만 판까지</button><button class="btn" data-act="reset">처음부터</button></div>
+  <small class="co-cap">세 연습생은 같은 지도, 같은 규칙(Q-러닝)으로 배웁니다. 다른 것은 보상을 주는 곳 하나뿐입니다.</small>
+</section>
+
+<!-- 12 재능과 하드웨어 -->
+<section class="slide" id="gpu" data-title="재능과 하드웨어">
+  <p class="kicker">강화학습이 만능이 아닌 이유 ① 재능 — 그리고 하드웨어</p>
+  <h2 class="h-m gp-title">농구를 1만 시간 해도<br>키가 <em>2미터</em>가 될 수는 없다</h2>
+  <p class="gp-lead">AI는 똑똑한 CPU보다, 단순하지만 수천 개의 연산을 한꺼번에 처리하는 GPU를 씁니다. 같은 일을 시켜 보세요.</p>
+  <div class="gp-task" data-nodrag>
+    <div class="tk" data-t="mul"><i class="mono">일 ①</i><b class="mono">45,231,142 × 14,325,113</b><span>복잡한 곱셈 한 개</span><button class="btn" data-t="mul">이 일 시키기</button></div>
+    <div class="tk" data-t="add"><i class="mono">일 ②</i><b class="mono">4+5, 6+2, …</b><span>단순한 덧셈 <output class="mono nadd">2,400</output>개</span>
+      <input type="range" min="0" max="4" step="0.01" value="3.38" aria-label="덧셈 개수"><button class="btn" data-t="add">이 일 시키기</button></div>
+  </div>
+  <div class="mc cpu"><h3>CPU <small>똑똑한 일꾼 하나</small></h3><div class="core"><b class="mono">0</b><span>개 끝냄</span></div><div class="mc-bar"><i></i></div><p class="mc-t mono"></p></div>
+  <div class="mc gpuc"><h3>GPU <small>느리지만 일꾼 2,400개가 동시에</small></h3><canvas width="1440" height="540"></canvas><div class="mc-bar"><i></i></div><p class="mc-t mono"></p></div>
+  <p class="gp-out"></p>
+  <small class="gp-cap">개념 모형(시연용): GPU 일꾼 하나는 CPU보다 8배 느리지만 2,400개가 동시에 일한다고 놓았습니다. 실제 칩의 성능 수치가 아닙니다.</small>
+</section>
+
+<!-- 13 GPU -->
+<section class="slide" id="gpuday" data-title="GPU">
+  <p class="kicker">1일 1AI · GPU : AI 시대의 진짜 주인공</p>
+  <h2 class="h-l gd2-title">원래는<br><em>게임</em>을 위한<br>장치였다</h2>
+  <img class="ill gd2-ill" src="img/gpu.webp" alt="냉각 팬 두 개가 달린 그래픽카드">
+  <svg class="gd2-lead" viewBox="0 0 1920 1080" aria-hidden="true"><path class="ld l1" d="M640 420 C 700 420, 760 450, 820 500"/><path class="ld l2" d="M1340 300 C 1300 330, 1260 360, 1220 390"/><path class="ld l3" d="M1360 760 C 1320 740, 1280 720, 1240 690"/></svg>
+  <div class="gd2-c c1 note"><b>단순한 계산 수천 개를 동시에</b>컴퓨터 게임의 3D 그래픽을 위해 태어났습니다. 화면의 수백만 개 픽셀 색상을 동시에 계산하는 구조가 AI의 신경망 연산과 완벽하게 들어맞았습니다.</div>
+  <div class="gd2-c c2 note"><i class="mono">2012</i><b>알렉스넷</b>제프리 힌튼의 제자 알렉스 크리제프스키가 엔비디아 GPU 두 장으로 이미지 인식 대회에서 압도적인 성과. 이때부터 GPU 없이는 딥러닝을 할 수 없다는 것을 깨달았습니다.</div>
+  <div class="gd2-c c3 note"><i class="mono">2026년 기준</i><b>엔비디아, 시가총액 세계 1위</b>최상위 GPU 한 장이 수천만 원. 대형 AI 모델을 훈련하려면 이런 GPU가 수천에서 수만 장 필요합니다. 챗GPT-4 학습에 약 1억 달러 이상이 들었다는 추산도 있습니다.</div>
+  <p class="gd2-hand hand">AI 경쟁 = GPU 확보 경쟁</p>
+</section>
+
+<!-- 14 규칙이 바뀌면 -->
+<section class="slide" id="shift" data-title="규칙이 바뀌면">
+  <p class="kicker">강화학습이 만능이 아닌 이유 ② 분야마다 규칙이 다르다</p>
+  <h2 class="h-l sh-title">규칙이 바뀌면<br>배운 길도<br><em>원점</em></h2>
+  <div class="sh-kind k1 note"><b>규칙이 변하지 않는 곳</b><p>체스 · 클래식 음악 · 스포츠</p><small>1만 시간의 법칙이 잘 통한다</small></div>
+  <div class="sh-kind k2 note"><b>불확실성이 큰 곳</b><p>창업 · 주식 투자 · 예술 창작</p><small>내일 시장 상황이 바뀌면, 완벽하게 익힌 과거의 지식이 쓸모없어질 수 있다</small></div>
+  <svg class="gw mid" data-nodrag aria-label="길을 다 익힌 격자 지도. 칸을 누르면 깃발이 옮겨진다"></svg>
+  <div class="sh-side" data-nodrag>
+    <p class="sh-rate"><span>배운 대로 걸었을 때 깃발 도착률</span><b class="mono">100%</b></p>
+    <div class="sh-btns"><button class="btn" data-act="move">규칙 바꾸기 — 깃발 옮기기</button><button class="btn" data-n="20">다시 연습 +20판</button><button class="btn" data-act="reset">원래대로</button></div>
+    <p class="sh-msg"></p>
+  </div>
+  <p class="sh-hint hand">빈 칸을 눌러 깃발을 옮겨도 됩니다</p>
+</section>
+
+<!-- 15 같은 공식 -->
+<section class="slide" id="match" data-title="같은 공식">
+  <p class="kicker">기계든 인간이든 · 학습 원리의 놀라운 공통점</p>
+  <h2 class="h-m mt-title">왼쪽 하나, 오른쪽 하나를 눌러 <span class="hl">짝</span>을 이어 보세요</h2>
+  <svg class="mt-lines" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="mt-col h" data-nodrag>
+    <p class="mt-head">사람이 천재가 될 때</p>
+    <button class="mc2" data-k="fb"><b>즉각적인 피드백</b><span>의식적인 연습의 핵심</span></button>
+    <button class="mc2" data-k="coach"><b>좋은 코치</b><span>혼자서는 약점을 모른다</span></button>
+    <button class="mc2" data-k="my"><b>미엘린이 감싼 회로</b><span>반복할수록 굵어지는 길</span></button>
+    <button class="mc2" data-k="tal"><b>타고난 재능</b><span>키·뇌세포 구조 같은 조건</span></button>
+  </div>
+  <div class="mt-col a" data-nodrag>
+    <p class="mt-head">AI가 최고가 될 때</p>
+    <button class="mc2" data-k="tal"><b>하드웨어 스펙</b><span>GPU · 최고의 AI 인프라</span></button>
+    <button class="mc2" data-k="my"><b>최적화된 가중치</b><span>신경망의 반복 학습</span></button>
+    <button class="mc2" data-k="fb"><b>보상 함수</b><span>강화학습의 점수표</span></button>
+    <button class="mc2" data-k="coach"><b>좋은 학습 데이터</b><span>쓰레기 데이터는 역효과</span></button>
+  </div>
+  <p class="mt-msg"></p>
+  <div class="mt-sum note"><p>피드백이 있는 의식적인 연습 + 타고난 재능 → <b class="hl">천재</b></p><p>좋은 데이터로 반복한 강화학습 + 최고의 AI 인프라 → <b class="hl">최고의 AI 모델</b></p></div>
+</section>
+
+<!-- 16 당신의 답 -->
+<section class="slide" id="end" data-title="당신의 답">
+  <p class="kicker">6장을 덮으며</p>
+  <h2 class="end-title">1만 시간을 버티면,<br>누구나 <em>천재</em>가 될까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="a"><b>된다</b><span>노력은 배신하지 않는다</span></button>
+    <button class="vb" data-v="b"><b>피드백이 있어야</b><span>코치·보상·좋은 데이터</span></button>
+    <button class="vb" data-v="c"><b>재능이 있어야</b><span>신체 조건·GPU</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>의식적인 연습</b>미엘린은 옳고 그름을 가리지 않는다. 피드백을 받고 고치는 연습만 실력이 된다.</div>
+    <div class="note"><b>강화학습</b>행동하고, 보상을 받고, 행동을 바꾸기를 반복한다. 보상이 엉뚱하면 엉뚱한 것을 완벽하게 배운다.</div>
+    <div class="note"><b>만능은 아니다</b>하드웨어(GPU)가 승부를 가르고, 규칙이 바뀌는 곳에서는 익힌 것이 쓸모없어질 수 있다.</div>
+  </div>
+  <a class="next-note" href="../ch07/"><small>다음 쪽지 · 7장</small><b>구글이 8명으로 세상을 바꾼 날 : 트랜스포머와 어텐션의 혁명</b><span class="mono">7장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch06.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

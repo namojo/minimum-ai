@@ -14,6 +14,10 @@
   D.tl = (o = {}) => gsap.timeline({ paused: true, defaults: { ease: 'power3.out', duration: 0.7 }, ...o });
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   D.clamp = clamp;
+  /** CSS 색 토큰을 읽는다: Deck.color('red') → '#E23D1F'. 캔버스·GSAP 에 넘길 색은 이걸로 얻는다. */
+  D.color = (name) => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
+  /** 반투명 색: Deck.rgba('ink', .2) → 'rgb(23 19 15 / 0.2)' */
+  D.rgba = (name, a) => `rgb(${D.color(name + '-rgb')} / ${a})`;
 
   /* ---------- 한글 타자: ㄱ → 기 → 긱 처럼 자모가 조립되며 찍힌다 ---------- */
   const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -234,7 +238,8 @@
     try {
       await Promise.race([
         Promise.all([document.fonts.load('900 40px Hahmlet', txt), document.fonts.load('700 40px Hahmlet', txt), document.fonts.load('300 40px Hahmlet', txt),
-          document.fonts.load('700 40px "JetBrains Mono"', 'A0'), document.fonts.load('700 40px "Nanum Gothic Coding"', txt), document.fonts.ready]),
+          document.fonts.load('700 40px "JetBrains Mono"', 'A0'), document.fonts.load('700 40px "Nanum Gothic Coding"', txt), document.fonts.load('900 40px "Pretendard Variable"', txt),
+          document.fonts.load('700 40px Gaegu', txt), document.fonts.ready]),
         new Promise((r) => setTimeout(r, 3500)),
       ]);
     } catch (e) { /* 폰트가 늦어도 진행 */ }

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8장. 한 문장이 AI를 깨운다 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 8장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 대리석을 깎아 천사를 꺼내고, 다섯 가지 재료로 프롬프트를 조립해 봅니다.">
+<meta property="og:title" content="8장. 한 문장이 AI를 깨운다 : 프롬프트가 중요한 진짜 이유">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 — 만져 보는 슬라이드">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23EC6337' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch08.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 2</b> 0과 1의 세계에서 피어난 지능의 꽃</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="키보드를 두드리는 두 손, 모니터 화면에서 꽃줄기가 피어오른다"></div>
+  <div class="ch-mark"><svg viewBox="0 0 240 210" aria-hidden="true"><path d="M58 52C96 18 196 22 214 92C230 158 150 196 92 186C34 176 14 120 34 82C50 52 92 34 140 36"/></svg><span><b>8</b>장</span></div>
+  <h1 class="cv-title typed caret" data-type="한 문장이\nAI를 {깨운다}"></h1>
+  <p class="cv-sub">프롬프트가 중요한 진짜 이유</p>
+  <div class="cv-term note mono"><span class="pr">&gt;</span><span class="cv-cmd"></span><i class="cur"></i><small>→ 키를 누르면 다음 장으로 넘어갑니다 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+  <p class="hand cv-hand">탁, 한 문장</p>
+  <svg class="pen cv-arrow" viewBox="0 0 200 120" aria-hidden="true"><path d="M4 120C40 112 100 84 130 16M106 24L131 13L134 40"/></svg>
+</section>
+
+<!-- 02 프롬프트의 어원 -->
+<section class="slide" id="origin" data-title="프롬프트의 어원">
+  <p class="kicker">우리는 매일 AI에게 질문을 던집니다 · 그런데 왜 하필 ‘프롬프트’일까</p>
+  <h2 class="h-l og-title">그 질문을 우리는<br><em>프롬프트</em>라고 부릅니다</h2>
+  <div class="og-eq">
+    <div class="og-part p1"><b class="mono">Pro~</b><span>밖으로</span></div>
+    <div class="og-plus mono">+</div>
+    <div class="og-part p2"><b class="mono">Emere</b><span>가져오다</span></div>
+    <svg class="pen og-lines" viewBox="0 0 860 200" aria-hidden="true"><path d="M150 4C170 80 300 120 410 150"/><path d="M700 4C680 80 560 120 450 150"/><path d="M412 136L432 156L404 168"/></svg>
+    <div class="og-word"><b class="mono" data-scr="Promptus">Promptus</b><small>라틴어 ‘프롬프투스’</small></div>
+  </div>
+  <div class="og-means">
+    <p class="m1"><span class="hl">눈앞에 내놓다</span></p>
+    <p class="or">혹은</p>
+    <p class="m2"><span class="hl">준비가 되어 있다</span></p>
+  </div>
+  <div class="og-term" data-nodrag>
+    <div class="bar"><i></i><i></i><i></i><span class="mono">명령 프롬프트</span></div>
+    <p class="mono"><span class="pr">C:\&gt;</span><span class="og-in"></span><i class="cur"></i></p>
+  </div>
+  <p class="hand og-hand">“입력, 언제든 받을게요”</p>
+  <svg class="pen og-arrow" viewBox="0 0 160 110" aria-hidden="true"><path d="M150 14C110 10 60 30 26 86M22 60L24 90L50 84"/></svg>
+  <p class="og-lead">커서(&gt;)와 함께 반짝이는 입력 포인터를 프롬프트라고 부르는 것도 그래서입니다. 컴퓨터가 사용자의 입력을 <span class="hl">받을 준비가 되어 있다는 신호</span>인 셈이죠.<small>글자 키를 눌러 보세요 — 커서가 받아 적습니다</small></p>
+</section>
+
+<!-- 03 프롬프터 -->
+<section class="slide" id="prompter" data-title="프롬프터">
+  <p class="kicker">같은 어원 · 프롬프터 Prompter</p>
+  <div class="print pm-print"><img class="ill" src="img/prompter.webp" alt="무대 옆 커튼 뒤에서 대본을 펼쳐 든 두 손, 조명 아래 선 배우의 뒷모습"></div>
+  <p class="hand pm-hand">여기, 프롬프터</p>
+  <svg class="pen pm-arrow" viewBox="0 0 150 120" aria-hidden="true"><path d="M140 10C90 20 50 50 30 104M14 82L30 108L52 88"/></svg>
+  <h2 class="h-l pm-title">대사를 잊었을 때,<br>내용을 <em>보여 주는</em> 것</h2>
+  <div class="pm-screen" aria-label="프롬프터 화면">
+    <div class="roll mono">
+      <p>발표자가 대사를 잊었을 때</p><p>화면으로 내용을 보여 주는 장치</p><p>— 프롬프터 Prompter</p><p>&nbsp;</p>
+      <p>발표자가 대사를 잊었을 때</p><p>화면으로 내용을 보여 주는 장치</p><p>— 프롬프터 Prompter</p><p>&nbsp;</p>
+    </div>
+    <i class="pm-mark"></i>
+  </div>
+  <ul class="pm-uses"><li>TED 강연</li><li>대통령 대국민 발표</li><li>아나운서의 뉴스 진행</li></ul>
+  <div class="pm-stage note"><b>연극의 프롬프터</b>배우가 대사를 잊었을 때 옆에서 작게 읊어 주며, 연기를 이어 갈 수 있도록 돕는 사람도 그렇게 부릅니다.</div>
+  <p class="pm-q">그렇다면 인공지능 시대에, 왜 이 프롬프트가 이토록 중요한 화두가 되었을까요?</p>
+</section>
+
+<!-- 04 대리석 -->
+<section class="slide" id="marble" data-title="대리석 안의 천사">
+  <p class="kicker">거대언어모델 LLM · 인류가 쌓아 온 방대한 지식을 학습한 덩어리</p>
+  <blockquote class="mb-quote">
+    <span class="qm mono">“</span>
+    <p class="mb-q">대리석 안에 이미 <span class="hl">천사</span>가 있었고,<br>나는 그가 자유로워질 때까지<br>돌을 깎아 냈을 뿐이다.</p>
+    <cite>— 미켈란젤로</cite>
+  </blockquote>
+  <div class="mb-meter"><span>깎아 낸 돌</span><b class="mono">0%</b><i><u></u></i></div>
+  <p class="mb-msg">오른쪽 돌덩이를 끌어서 깎아 보세요.</p>
+  <div class="mb-btns"><button class="btn" data-act="reset">다시 돌덩이로</button></div>
+  <div class="mb-work" data-nodrag>
+    <img class="ill mb-img" src="img/angel.webp" alt="날개를 반쯤 편 대리석 천사상의 뒷모습, 아래는 아직 깎지 않은 돌, 옆에 망치와 정">
+    <canvas class="mb-stone" width="960" height="640" aria-label="깎아 낼 수 있는 대리석 덩어리"></canvas>
+    <div class="mb-chips"></div>
+  </div>
+  <p class="hand mb-hand">정 한 번, 또 한 번</p>
+</section>
+
+<!-- 05 역할 ① 트리거 -->
+<section class="slide" id="trigger" data-title="역할 ① 트리거">
+  <p class="kicker">프롬프트의 세 가지 역할 · 첫째</p>
+  <nav class="roles" data-nodrag><button data-go="trigger"><i class="mono">1</i>트리거</button><button data-go="filter"><i class="mono">2</i>필터</button><button data-go="cowork"><i class="mono">3</i>공동 작업자</button></nav>
+  <h2 class="h-l tg-title">잠든 지능을 깨우는 <em>트리거</em></h2>
+  <p class="tg-lead">거대언어모델은 거대한 바다와 같습니다. 누군가 <span class="hl">바람을 일으키기 전까지는</span><br>잔잔한 수면 아래 모든 것을 숨기고 있을 뿐입니다.</p>
+  <div class="tg-sea" data-nodrag><canvas width="1920" height="560" aria-label="잔잔한 바다와 수면 아래 잠든 신경망"></canvas></div>
+  <div class="tg-ctl" data-nodrag><button class="btn" data-act="knock">똑똑 — 프롬프트 보내기</button><span class="tg-stat mono">깨어난 노드 <b>0</b> / <i>0</i></span></div>
+  <p class="hand tg-hand">수면 위를 휘저어 바람을 일으켜 보세요</p>
+  <div class="tg-note note"><b>방통을 제대로 쓰려면</b>삼국지에서 방통을 제대로 기용하지 못하면 그 잠재력을 끌어낼 수 없듯이, AI에게도 <span class="hl">역할을 주고 목표를 쥐여 주는 것</span>이 필요합니다.</div>
+</section>
+
+<!-- 06 역할 ② 필터 -->
+<section class="slide" id="filter" data-title="역할 ② 필터">
+  <p class="kicker">프롬프트의 세 가지 역할 · 둘째</p>
+  <nav class="roles" data-nodrag><button data-go="trigger"><i class="mono">1</i>트리거</button><button data-go="filter"><i class="mono">2</i>필터</button><button data-go="cowork"><i class="mono">3</i>공동 작업자</button></nav>
+  <h2 class="h-l ft-title">모호한 의도를 걸러 내는<br><em>필터</em></h2>
+  <div class="ft-card note" data-nodrag>
+    <small class="mono">프롬프트 · 예시</small>
+    <p class="ft-prompt"></p>
+    <label class="ft-row"><span>모호하게</span><input type="range" min="0" max="3" step="0.01" value="0" aria-label="프롬프트의 정교함"><span>정교하게</span></label>
+    <ol class="ft-ticks mono"><li>1</li><li>2</li><li>3</li><li>4</li></ol>
+  </div>
+  <p class="ft-body">AI는 확률적으로 다음 단어를 예측하고, 그 확률을 모아 답변을 만듭니다. 프롬프트가 모호하면 <span class="hl">가장 평균적이고 뻔한 대답</span>을, 정교해질수록 수조 개의 경우의 수 중에서 <span class="hl">의도와 가장 일치하는 좁은 길</span>을 찾아냅니다.</p>
+  <svg class="ft-fan" viewBox="0 0 1080 640" aria-label="프롬프트에서 뻗어 나가는 답의 갈래와, 답이 몰리는 곳을 그린 개념도">
+    <g class="ft-axis"><path class="ax" d="M840 20V620"/><path class="tk" d="M830 120H850M830 320H850M830 520H850"/></g>
+    <g class="ft-paths"></g>
+    <path class="ft-curve" d=""/>
+    <circle class="ft-src" cx="40" cy="320" r="16"/>
+    <g class="ft-lab"><text class="t-int" x="870" y="96">사용자의 의도</text><text class="t-avg" x="870" y="312">뻔한 대답</text><text class="t-avg2" x="870" y="344">(가장 평균적인)</text></g>
+  </svg>
+  <p class="ft-cap">개념도 · 선의 갈래와 쏠림은 설명을 위한 그림이며 실제 확률 계산이 아닙니다</p>
+  <p class="hand ft-hand">여기로 좁혀진다!</p>
+</section>
+
+<!-- 07 역할 ③ 공동 작업자 -->
+<section class="slide" id="cowork" data-title="역할 ③ 공동 작업자">
+  <p class="kicker">프롬프트의 세 가지 역할 · 셋째</p>
+  <nav class="roles" data-nodrag><button data-go="trigger"><i class="mono">1</i>트리거</button><button data-go="filter"><i class="mono">2</i>필터</button><button data-go="cowork"><i class="mono">3</i>공동 작업자</button></nav>
+  <h2 class="h-l cw-title">인간과 기계를 <em>공동 작업자</em>로</h2>
+  <div class="cw-pane old" data-nodrag>
+    <h3>과거의 소프트웨어</h3>
+    <p class="cw-sub">정해진 버튼을 누르면, 정해진 결과</p>
+    <div class="calc"><p class="mono scr">2 + 3 = <b>?</b></p><button class="key mono" data-act="eq">=</button></div>
+    <ol class="cw-log old-log mono"></ol>
+  </div>
+  <div class="cw-mid"><i></i><span class="mono">VS</span><i></i></div>
+  <div class="cw-pane ai" data-nodrag>
+    <h3>AI</h3>
+    <p class="cw-sub">같은 프롬프트에도, 매번 다른 결과</p>
+    <div class="ask"><p class="bub">신제품 텀블러 광고 문구 하나 써 줘</p><button class="btn" data-act="send">보내기</button></div>
+    <ol class="cw-log ai-log"></ol>
+    <small class="cw-foot">미리 써 둔 예시 답입니다 · 이 화면은 실제 AI를 부르지 않습니다</small>
+  </div>
+  <p class="hand cw-hand">파트너에 가깝다</p>
+  <div class="cw-shift"><span class="lb">이제 인간의 역할은</span><span class="w how"><s>‘어떻게’</s><svg class="pen strike" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 26C60 14 130 30 196 12"/></svg></span><span class="lb">만드는가에서</span><span class="w"><span class="hl">‘무엇을’</span>, <span class="hl">‘왜’</span></span><span class="lb">만들어야 하는가를 명확히 정의하는 것으로</span></div>
+</section>
+
+<!-- 08 다섯 가지 재료 -->
+<section class="slide" id="ingredients" data-title="다섯 가지 재료">
+  <p class="kicker">좋은 프롬프트에는 다섯 가지 재료가 있다</p>
+  <h2 class="h-l ig-title">좋은 프롬프트의<br><em>다섯 가지 재료</em></h2>
+  <p class="ig-def"><b>프롬프트</b> — AI에게 특정 과업을 수행하도록 전달하는 <span class="hl">입력값이자 지시</span></p>
+  <div class="ig-vs">
+    <div class="row s"><span class="tag">과거의 검색 엔진</span><span class="box mono">키워드</span><svg class="pen" viewBox="0 0 90 30" aria-hidden="true"><path d="M4 15H80M66 5L82 15L66 25"/></svg><b>정보를 찾아 준다</b></div>
+    <div class="row p"><span class="tag">프롬프트</span><span class="box mono">지시</span><svg class="pen" viewBox="0 0 90 30" aria-hidden="true"><path d="M4 15H80M66 5L82 15L66 25"/></svg><b>생성하고 추론하게 한다</b></div>
+  </div>
+  <div class="ig-shelf">
+    <div class="print ig-print"><img class="ill" src="img/ingredients.webp" alt="조리대 위에 나란히 놓인 유리병, 그릇, 병, 통, 봉투 다섯 가지와 그것을 집으려는 손"></div>
+    <div class="lbl l1"><i class="mono">1</i><b>페르소나</b><span>특정 역할</span></div>
+    <div class="lbl l2"><i class="mono">2</i><b>맥락</b><span>배경 정보와 목적</span></div>
+    <div class="lbl l3"><i class="mono">3</i><b>작업</b><span>구체적인 지시</span></div>
+    <div class="lbl l4"><i class="mono">4</i><b>제약 사항</b><span>지켜야 할 규칙</span></div>
+    <div class="lbl l5"><i class="mono">5</i><b>출력 형식</b><span>결과물의 형태</span></div>
+  </div>
+  <p class="hand ig-hand">다음 장에서 직접 넣어 봅니다 →</p>
+</section>
+
+<!-- 09 프롬프트 조리대 -->
+<section class="slide" id="kitchen" data-title="프롬프트 조리대">
+  <p class="kicker">재료를 넣고 빼 보세요 · 답이 어떻게 달라지는지</p>
+  <h2 class="h-l kt-title">프롬프트 <em>조리대</em></h2>
+  <p class="kt-score mono">재료 <b>0</b> / 5</p>
+  <div class="kt-jars" data-nodrag>
+    <button class="jar" data-k="0"><i class="mono">1</i><b>페르소나</b><span class="ck"></span></button>
+    <button class="jar" data-k="1"><i class="mono">2</i><b>맥락</b><span class="ck"></span></button>
+    <button class="jar" data-k="2"><i class="mono">3</i><b>작업</b><span class="ck"></span></button>
+    <button class="jar" data-k="3"><i class="mono">4</i><b>제약 사항</b><span class="ck"></span></button>
+    <button class="jar" data-k="4"><i class="mono">5</i><b>출력 형식</b><span class="ck"></span></button>
+  </div>
+  <div class="kt-prompt note">
+    <small class="mono">내가 쓴 프롬프트</small>
+    <div class="kt-text"></div>
+  </div>
+  <svg class="pen kt-arrow" viewBox="0 0 80 60" aria-hidden="true"><path d="M4 30H68M52 14L70 30L52 46"/></svg>
+  <div class="kt-answer">
+    <small class="mono">AI의 답 · 미리 써 둔 예시</small>
+    <div class="kt-out"></div>
+  </div>
+  <p class="hand kt-hand"></p>
+  <p class="kt-foot">예시 프롬프트는 책 본문 그대로입니다. 답은 미리 써 둔 예시이며, 이 화면은 실제 AI를 부르지 않습니다. 이모지 자리에는 그림 기호를 넣었습니다.</p>
+</section>
+
+<!-- 10 사고의 기술 -->
+<section class="slide" id="thinking" data-title="사고의 기술">
+  <p class="kicker">답을 아는 사람에서, 질문할 줄 아는 사람으로</p>
+  <div class="th-rule"></div>
+  <p class="th-l1"><span class="lb mono">과거</span><span class="old">답을 아는 사람<svg class="pen strike" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 28C120 10 260 30 396 10"/></svg></span>이 지식인</p>
+  <p class="th-l2"><span class="lb mono">이제</span><span class="new"><span class="hl">좋은 질문을 할 줄 아는 사람</span></span>이 <em>전문가</em></p>
+  <p class="th-l3">프롬프트는 단순히 AI를 부리는 기술이 아니라,<br>인간의 의도를 논리적으로 구조화하는 <b>‘사고의 기술’</b>입니다.</p>
+  <svg class="pen th-qm" viewBox="0 0 200 320" aria-hidden="true"><path d="M44 96C40 36 96 12 132 22C182 38 184 104 142 134C112 156 102 176 102 214"/><circle cx="102" cy="284" r="18"/></svg>
+  <div class="th-end">
+    <p class="th-q">오늘 당신은 인공지능이라는 거대한 대리석 앞에서<br>어떤 조각을 꿈꾸고 계십니까?</p>
+    <p class="th-dense">그 결과물의 깊이는 전적으로 당신이 건네는 프롬프트의 <span class="dw">밀도</span>에 달려 있습니다.</p>
+  </div>
+  <p class="hand th-hand">밀도 = 생각의 무게</p>
+</section>
+
+<!-- 11 1일 1AI 거대언어모델 -->
+<section class="slide" id="llm" data-title="거대언어모델">
+  <p class="kicker">1일 1AI · 거대언어모델 : AI가 말을 배우는 거대한 엔진</p>
+  <div class="lm-letters">
+    <div class="lt"><b class="mono">L</b><span><i class="mono">Large</i>거대</span></div>
+    <div class="lt"><b class="mono">L</b><span><i class="mono">Language</i>언어</span></div>
+    <div class="lt"><b class="mono">M</b><span><i class="mono">Model</i>모델</span></div>
+  </div>
+  <p class="lm-why">‘거대’라는 수식어는 파라미터가 <span class="hl">수십억에서 수조 개</span>에 달하기 때문</p>
+  <div class="lm-next" data-nodrag>
+    <p class="lm-lead">기본 원리는 의외로 단순합니다.<br><b>다음에 올 가능성이 가장 높은 단어를 예측하는 것</b>이 전부.</p>
+    <p class="lm-sent">오늘 날씨가 참 <span class="blank"><span class="w">&nbsp;</span></span></p>
+    <ul class="lm-bars"></ul>
+    <div class="lm-ctl"><button class="btn" data-act="pick">다음 단어 고르기</button><span class="lm-tally mono"></span></div>
+    <small class="lm-cap">세 단어는 책의 예시, 확률 막대는 시연용 숫자입니다</small>
+  </div>
+  <div class="lm-city">
+    <div class="bp"><b>트랜스포머</b><span>설계도 · 7장</span></div>
+    <svg class="lm-skyline" viewBox="0 0 1160 230" aria-hidden="true"></svg>
+    <div class="lm-gpt mono">G·P·<span class="t">T</span> = Generative Pre-trained <span class="t">Transformer</span></div>
+  </div>
+</section>
+
+<!-- 12 1일 1AI 프롬프트 엔지니어링 -->
+<section class="slide" id="engineering" data-title="프롬프트 엔지니어링">
+  <p class="kicker">1일 1AI · 프롬프트 엔지니어링 : AI 시대의 새로운 소통 기술</p>
+  <h2 class="h-l pe-title">프롬프트를 <em>설계</em>하는 기술</h2>
+  <div class="pe-tabs" data-nodrag>
+    <button class="tab" data-t="zero"><b>제로샷</b><span>예시 없이 바로 지시</span></button>
+    <button class="tab" data-t="few"><b>퓨샷 <i class="mono">Few-shot</i></b><span>예시를 몇 개 먼저</span></button>
+    <button class="tab" data-t="cot"><b>사고의 사슬 <i class="mono">CoT</i></b><span>“단계별로 생각해봐”</span></button>
+  </div>
+  <div class="pe-card note"><small class="mono pe-lab"></small><div class="pe-body"></div></div>
+  <div class="pe-side"><svg class="pe-dia" viewBox="0 0 420 300" aria-hidden="true"></svg><p class="pe-say"></p></div>
+  <div class="pe-chain">
+    <span class="c1">‘프롬프트 엔지니어’라는 새 직업이 등장했다는 소문</span>
+    <svg class="pen" viewBox="0 0 70 30" aria-hidden="true"><path d="M4 15H60M48 5L62 15L48 25"/></svg>
+    <span class="c2">모델이 스스로 의도를 잘 파악하도록 진화</span>
+    <svg class="pen" viewBox="0 0 70 30" aria-hidden="true"><path d="M4 15H60M48 5L62 15L48 25"/></svg>
+    <span class="c3"><span class="hl">모든 사람이 갖추어야 할 ‘사고의 기술’</span></span>
+  </div>
+</section>
+
+<!-- 13 인물 탐구 ① 겨울 -->
+<section class="slide" id="bengio" data-title="요슈아 벤지오">
+  <p class="kicker">인물 탐구 <b>요슈아 벤지오</b> AI의 겨울을 견딘 고집스러운 낙관주의자</p>
+  <div class="print bg-print"><img class="ill" src="img/bengio_young.webp" alt="1990년대의 젊은 요슈아 벤지오를 그린 손그림. 눈 내리는 창 옆 책상에 턱을 괴고 앉아 있고, 책상 위에 원고 더미가 놓여 있다"></div>
+  <canvas class="bg-snow" width="1920" height="1080" aria-hidden="true"></canvas>
+  <h2 class="h-xl bg-name">요슈아<br>벤지오</h2>
+  <p class="bg-en mono">Yoshua Bengio · 1964 ~</p>
+  <ol class="bg-tl">
+    <li><b class="mono">1964</b><span>프랑스 파리에서 태어나다. 모로코에서 프랑스로 이주한 유대인 가정, 가족은 다시 캐나다로</span></li>
+    <li><b class="mono">박사</b><span>캐나다 맥길 대학교에서 컴퓨터공학 박사학위</span></li>
+    <li><b class="mono">1986</b><span>힌튼의 역전파 논문을 읽고 “신경망으로 기계를 학습시킬 수 있다”는 생각에 매료되다</span></li>
+    <li class="w"><b class="mono">1990년대</b><span>신경망은 ‘끝난 유행’. 두 차례의 AI 겨울, 투고한 논문은 번번이 거절</span></li>
+  </ol>
+  <p class="hand bg-hand">거절, 또 거절</p>
+  <svg class="pen bg-arrow" viewBox="0 0 150 100" aria-hidden="true"><path d="M140 80C100 90 50 70 24 24M16 50L22 20L48 30"/></svg>
+  <div class="bg-trio note">
+    <svg viewBox="0 0 360 200" aria-hidden="true"><path class="ln" d="M60 150L180 46L300 150Z"/><circle cx="180" cy="46" r="20"/><circle cx="60" cy="150" r="20"/><circle cx="300" cy="150" r="20"/></svg>
+    <span class="n n1">벤지오</span><span class="n n2">힌튼</span><span class="n n3">얀 르쿤</span>
+    <p>그럼에도 포기하지 않고 끊임없이 협업한 세 사람<br><b>‘딥러닝의 3대 대부’</b></p>
+  </div>
+</section>
+
+<!-- 14 인물 탐구 ② 족적 -->
+<section class="slide" id="legacy" data-title="벤지오의 족적">
+  <p class="kicker">인물 탐구 <b>요슈아 벤지오</b> AI 역사에 남긴 놀랍도록 깊은 족적</p>
+  <h2 class="h-m lg-title">겨울을 끝내고, <span class="hl">다음 봄의 씨앗</span>을 심다</h2>
+  <p class="lg-hint mono">주황 점을 눌러 이어진 것을 따라가 보세요</p>
+  <div class="lg-graph" data-nodrag>
+    <svg class="lg-svg" viewBox="0 0 1680 640" aria-label="벤지오의 연구와 그 뒤를 이은 기술을 잇는 연표"></svg>
+  </div>
+  <p class="lg-cap">연도는 책 본문을 따랐습니다 · 가로 간격은 연도에 맞춰 그렸습니다</p>
+</section>
+
+<!-- 15 인물 탐구 ③ 파수꾼 -->
+<section class="slide" id="watch" data-title="기술의 파수꾼">
+  <p class="kicker">인물 탐구 <b>요슈아 벤지오</b> 영광의 순간 이후, 뜻밖의 행보</p>
+  <div class="print wt-print"><img class="ill" src="img/watchman.webp" alt="언덕 위에서 등불을 높이 든 사람의 뒷모습, 멀리 선으로 이어진 도시"></div>
+  <i class="wt-glow"></i>
+  <p class="wt-src mono">2023 · BBC 인터뷰</p>
+  <h2 class="wt-quote typed" data-type="“길을 잃은\n{기분}”"></h2>
+  <p class="wt-body">튜링상 이후, 그는 <span class="hl">자신이 만든 기술의 위험성</span>을 경고하기 시작했습니다. 자신의 업적에 대해 이렇게 고백하며, AI가 잘못된 손에 들어갈 위험성을 우려했죠.</p>
+  <div class="wt-now"><b class="mono">현재</b><span>캐나다 몬트리올 대학교 · AI 안전과 윤리 연구</span></div>
+  <div class="wt-end note">기술을 만든 사람이 그 기술의 <span class="hl">파수꾼</span>까지 자처하는 모습은, 어쩌면 진정한 과학자의 책임감이 무엇인지를 보여 주는 것일지도 모릅니다.</div>
+</section>
+
+<!-- 16 당신의 첫 문장 -->
+<section class="slide" id="end" data-title="당신의 첫 문장">
+  <p class="kicker">8장을 덮으며 — PART 2의 마지막 쪽지</p>
+  <h2 class="en-title">오늘 당신은 인공지능이라는 거대한 <em>대리석</em> 앞에서<br>어떤 조각을 꿈꾸고 계십니까?</h2>
+  <p class="en-ask">내일 AI에게 건넬 첫 문장에, 무엇부터 더해 볼까요?</p>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><i class="mono">1</i>페르소나</button>
+    <button class="vb" data-v="1"><i class="mono">2</i>맥락</button>
+    <button class="vb" data-v="2"><i class="mono">3</i>작업</button>
+    <button class="vb" data-v="3"><i class="mono">4</i>제약 사항</button>
+    <button class="vb" data-v="4"><i class="mono">5</i>출력 형식</button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>세 가지 역할</b>잠든 지능을 깨우는 트리거, 모호한 의도를 걸러 내는 필터, 인간과 기계를 잇는 공동 작업자.</div>
+    <div class="note"><b>다섯 가지 재료</b>페르소나 · 맥락 · 작업 · 제약 사항 · 출력 형식. 재료가 정교할수록 답의 길이 좁아집니다.</div>
+    <div class="note"><b>질문하는 사람이 전문가</b>프롬프트는 AI를 부리는 기술이 아니라, 의도를 구조화하는 ‘사고의 기술’.</div>
+  </div>
+  <a class="next-note note" href="../"><small>PART 2 끝</small><b>0과 1의 세계에서 피어난 지능의 꽃 — 두 번째 묶음을 덮습니다</b><span class="mono">목록으로 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch08.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

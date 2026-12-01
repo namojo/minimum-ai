@@ -7,19 +7,31 @@
 <meta name="description" content="『생존을 위한 최소한의 AI 교양』(조남호 지음, 골든래빗)의 각 장을 직접 눌러 보고, 돌려 보고, 물어보며 읽는 인터랙티브 슬라이드. 교보문고·알라딘·예스24 구매 안내.">
 <meta property="og:title" content="생존을 위한 최소한의 AI 교양 — 만져 보는 슬라이드">
 <meta property="og:description" content="모르면 당한다. 알면 부린다. 한 장(章)에 쪽지 한 묶음, 직접 만지며 읽는 AI 교양.">
-<meta property="og:image" content="https://namojo.github.io/minimum-ai/cover.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23EDE6D6'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23E23D1F'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://namojo.github.io/minimum-ai/">
+<meta property="og:site_name" content="생존을 위한 최소한의 AI 교양">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://namojo.github.io/minimum-ai/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="생존을 위한 최소한의 AI 교양 — 에니그마에서 신경망의 꽃까지 이어지는 한 줄의 펜 선">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="생존을 위한 최소한의 AI 교양 — 만져 보는 슬라이드">
+<meta name="twitter:description" content="모르면 당한다. 알면 부린다. 한 장(章)에 쪽지 한 묶음, 직접 만지며 읽는 AI 교양.">
+<meta name="twitter:image" content="https://namojo.github.io/minimum-ai/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23EC6337'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--paper:#EDE6D6;--card:#F6F1E4;--ink:#17130F;--soft:#6B6051;--red:#E23D1F;--lamp:#FFC65A;--hair:rgba(23,19,15,.16);
-  --serif:'Hahmlet','Noto Serif KR',serif;--sans:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;--mono:'JetBrains Mono',monospace}
+:root{--paper:#FFF6F3;--card:#FFFFFF;--ink:#32378C;--soft:#666BA6;--red:#EC6337;--lamp:#FFD27A;--hair:rgb(50 55 140 / .18);
+  --serif:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;--sans:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;--mono:'JetBrains Mono',monospace}
 *{box-sizing:border-box}
 html{background:var(--paper);scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font-family:var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;z-index:9;
+body::after{content:'';position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.16;z-index:9;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .26  0 0 0 .38 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,60px)}
 em{font-style:normal;color:var(--red)}
@@ -30,7 +42,7 @@ a{color:inherit}
 
 /* 머리 */
 .hero{position:relative;padding:clamp(48px,8vw,110px) 0 clamp(20px,4vw,50px);display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}
-h1{margin:22px 0 0;font:900 clamp(44px,7.4vw,104px)/1.14 var(--serif);letter-spacing:-.05em;min-height:3.42em}
+h1{margin:22px 0 0;font:900 clamp(44px,7.4vw,104px)/1.14 var(--serif);letter-spacing:-.06em;min-height:3.42em}
 h1 .caret{display:inline-block;width:.08em;height:.9em;margin-left:.06em;background:var(--red);vertical-align:-.08em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .lead{margin:26px 0 0;font:500 clamp(17px,1.7vw,22px)/1.65 var(--sans);color:var(--soft);max-width:30em}
@@ -47,19 +59,23 @@ h1 .caret{display:inline-block;width:.08em;height:.9em;margin-left:.06em;backgro
 .decks{padding:clamp(30px,5vw,60px) 0 0}
 .deck-grid{display:grid;gap:26px;margin-top:28px;grid-template-columns:repeat(3,1fr)}
 .deck-grid.one{grid-template-columns:1fr}
-.deck{display:flex;flex-direction:column;background:var(--ink);color:var(--paper);text-decoration:none;position:relative;
-  box-shadow:10px 10px 0 var(--red);transition:translate .2s,box-shadow .2s}
-.deck:hover{translate:-4px -4px;box-shadow:16px 16px 0 var(--red)}
-.deck .pic{background:var(--paper);overflow:hidden;aspect-ratio:3/2;position:relative}
+/* 카드는 그 PART 덱의 색·서체를 미리 보여 준다(PART 1 = 문틈의 쪽지, PART 2 = 연구 노트) */
+.deck{--c-bg:#fff;--c-ink:var(--ink);--c-acc:var(--red);--c-pic:#fff;--c-title:var(--sans);
+  display:flex;flex-direction:column;background:var(--c-bg);color:var(--c-ink);text-decoration:none;position:relative;
+  border:2px solid var(--c-ink);box-shadow:10px 10px 0 var(--c-acc);transition:translate .2s,box-shadow .2s}
+.deck.p1{--c-bg:#F7F2E8;--c-ink:#17130F;--c-acc:#E23D1F;--c-pic:#F7F2E8;--c-title:'Hahmlet','Noto Serif KR',serif}
+.deck.p2{--c-pic:#fff linear-gradient(rgb(143 160 216 / .35) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgb(143 160 216 / .35) 1px,transparent 1px) 0 0/28px 28px}
+.deck:hover{translate:-4px -4px;box-shadow:16px 16px 0 var(--c-acc)}
+.deck .pic{background:var(--c-pic);overflow:hidden;aspect-ratio:3/2;position:relative;border-bottom:2px solid var(--c-ink)}
 .deck .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
 .deck:hover .pic img{scale:1.06}
 .deck .txt{padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;flex:1}
-.deck small{font:700 14px var(--mono);color:var(--lamp);letter-spacing:.06em}
-.deck h3{margin:12px 0 0;font:900 clamp(20px,2vw,27px)/1.3 var(--serif);letter-spacing:-.04em}
+.deck small{font:700 14px var(--mono);color:var(--c-acc);letter-spacing:.06em}
+.deck h3{margin:12px 0 0;font:900 clamp(20px,2vw,27px)/1.3 var(--c-title);letter-spacing:-.04em}
 .deck p{margin:12px 0 0;font:500 15px/1.6 var(--sans);opacity:.72}
-.deck .go{align-self:flex-start;margin-top:auto;font:700 16px var(--mono);border:2px solid var(--paper);padding:11px 16px;transition:background .15s,border-color .15s}
+.deck .go{align-self:flex-start;margin-top:auto;font:700 16px var(--mono);border:2px solid var(--c-ink);padding:11px 16px;transition:background .15s,border-color .15s,color .15s}
 .deck .txt p+.go,.deck .txt h3+.go{margin-top:22px}
-.deck:hover .go{background:var(--red);border-color:var(--red)}
+.deck:hover .go{background:var(--c-acc);border-color:var(--c-acc);color:#fff}
 .deck-grid.one .deck{flex-direction:row}
 .deck-grid.one .deck .pic{flex:0 0 46%;aspect-ratio:auto;min-height:280px}
 .deck-grid.one .deck h3{font-size:clamp(26px,3.3vw,44px)}
@@ -70,10 +86,10 @@ h1 .caret{display:inline-block;width:.08em;height:.9em;margin-left:.06em;backgro
 .book{position:relative;justify-self:center;width:min(100%,380px);rotate:-4deg;transition:rotate .5s cubic-bezier(.2,.8,.2,1),translate .5s cubic-bezier(.2,.8,.2,1)}
 .book:hover{rotate:-1deg;translate:0 -8px}
 .book img{display:block;width:100%;height:auto;border-radius:2px 6px 6px 2px;
-  box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.25),16px 18px 0 rgba(23,19,15,.9),16px 18px 0 2px var(--ink),34px 44px 60px rgba(60,40,10,.28)}
+  box-shadow:inset 6px 0 8px -4px rgba(0,0,0,.25),16px 18px 0 rgb(50 55 140 / .9),16px 18px 0 2px var(--ink),34px 44px 60px rgb(50 55 140 / .28)}
 .book::before{content:'';position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.18) 45%,rgba(0,0,0,.08));z-index:1;border-radius:2px 0 0 2px}
 .seal{position:absolute;right:-34px;top:-38px;width:132px;height:132px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;
-  font:700 15px/1.25 var(--sans);rotate:12deg;z-index:2;box-shadow:0 8px 18px rgba(60,20,0,.25)}
+  font:700 15px/1.25 var(--sans);rotate:12deg;z-index:2;box-shadow:0 8px 18px rgb(50 55 140 / .25)}
 .seal b{display:block;font:900 30px/1.1 var(--serif);letter-spacing:-.04em}
 .buy h2{margin:16px 0 0;font:900 clamp(38px,5.6vw,80px)/1.14 var(--serif);letter-spacing:-.05em}
 .buy .sub{margin:22px 0 0;font:500 clamp(16px,1.6vw,20px)/1.7 var(--sans);color:var(--soft);max-width:31em}
@@ -101,12 +117,12 @@ h1 .caret{display:inline-block;width:.08em;height:.9em;margin-left:.06em;backgro
 .part-h b{display:block;font:700 13px var(--mono);color:var(--red);letter-spacing:.08em}
 .part-h>div:first-child>span{font:700 clamp(18px,1.9vw,24px)/1.4 var(--serif);letter-spacing:-.02em}
 .cells{display:flex;flex-wrap:wrap;padding-left:2px}
-.cell{width:42px;height:48px;border:2px solid var(--ink);margin-left:-2px;display:grid;place-items:center;font:700 16px var(--mono);color:rgba(23,19,15,.32);position:relative;text-decoration:none}
+.cell{width:42px;height:48px;border:2px solid var(--ink);margin-left:-2px;display:grid;place-items:center;font:700 16px var(--mono);color:rgb(50 55 140 / .32);position:relative;text-decoration:none}
 .cell.on{background:var(--ink);color:var(--paper);z-index:1;transition:background .15s}
 .cell.on:hover{background:var(--red)}
 .chs{list-style:none;margin:18px 0 0;padding:0;columns:2;column-gap:44px}
 .chs li{break-inside:avoid;display:flex;gap:12px;padding:7px 0;font:500 15px/1.5 var(--sans);color:var(--soft)}
-.chs li i{font:700 13px/1.75 var(--mono);font-style:normal;min-width:1.7em;color:rgba(23,19,15,.4)}
+.chs li i{font:700 13px/1.75 var(--mono);font-style:normal;min-width:1.7em;color:rgb(50 55 140 / .4)}
 .chs li.on{color:var(--ink);font-weight:700}
 .chs li.on i{color:var(--red)}
 .chs a{text-decoration:none;border-bottom:2px solid var(--red)}
@@ -140,7 +156,7 @@ footer kbd{font:700 13px var(--mono);border:1.5px solid var(--soft);padding:1px 
       <p class="lead rise">책의 각 장을 <b>직접 눌러 보고, 돌려 보고, 물어보며</b> 읽습니다. 에니그마의 자판을 두드리고, 기계에게 규칙을 가르치고, 70년의 봄과 겨울을 손으로 넘겨 보세요.</p>
       <div class="cta-row rise"><a class="cta fill" href="#decks">슬라이드 열기 ↓</a><a class="cta" href="#buy">책 구매 안내</a></div>
     </div>
-    <img class="hero-ill rise" src="ch01/img/cards.webp" alt="주홍 끈으로 묶은 쪽지 묶음과 만년필" width="1536" height="1024">
+    <img class="hero-ill rise" src="hero.webp" alt="펜으로 그린 점과 선이 노트 위에서 꽃으로 피어나는 그림" width="1536" height="1024">
   </header>
 
   <section class="decks" id="decks">
@@ -178,7 +194,7 @@ footer kbd{font:700 13px var(--mono);border:1.5px solid var(--soft);padding:1px 
 
   <footer>
     슬라이드 안에서 <kbd>→</kbd> <kbd>←</kbd> 로 넘기고, <kbd>F</kbd> 로 전체 화면. 휴대폰에서는 가로 화면을 권합니다.<br>
-    슬라이드 삽화는 AI로 생성한 2도 인쇄풍 그림이며, 실존 인물의 얼굴은 그리지 않았습니다. 책 표지와 서지 정보의 출처는 골든래빗입니다.
+    슬라이드 삽화는 AI로 생성한 그림입니다(PART 1은 2도 인쇄풍, PART 2는 펜 선 손그림). 실존 인물은 사진이 아닌 손그림 초상으로만 그렸습니다. 책 표지와 서지 정보의 출처는 골든래빗입니다.
   </footer>
 </div>
 <a class="float-buy" href="#buy" id="float-buy">책 구매 안내 ↓</a>
@@ -190,6 +206,11 @@ footer kbd{font:700 13px var(--mono);border:1.5px solid var(--soft);padding:1px 
     { n: 1, href: 'ch01/', img: 'ch01/img/corridor.webp', count: 16, blurb: '튜링, 에니그마, 이미테이션 게임, 그리고 학습하는 기계.' },
     { n: 2, href: 'ch02/', img: 'ch02/img/mainframe_cards.webp', count: 16, blurb: 'IF-THEN 규칙, 마이신, 암묵지, 그리고 스스로 규칙을 찾는 머신러닝.' },
     { n: 3, href: 'ch03/', img: 'ch03/img/cover_tree.webp', count: 16, blurb: '두 번의 겨울과 세 번의 봄, 엘리자, 전문가 시스템, 그리고 존 매카시.' },
+    { n: 4, href: 'ch04/', img: 'ch04/img/cover.webp', count: 16, blurb: '피츠와 맥컬록의 0과 1 뉴런, 로젠블랫의 퍼셉트론, XOR, 그리고 역전파.' },
+    { n: 5, href: 'ch05/', img: 'ch05/img/cover.webp', count: 15, blurb: '토큰으로 썰고 번호 붙이기, 컨텍스트 윈도우, 파라미터, 그리고 전문가 혼합.' },
+    { n: 6, href: 'ch06/', img: 'ch06/img/cover.webp', count: 16, blurb: '1만 시간의 법칙과 미엘린, 보상으로 길을 배우는 강화학습, 그리고 GPU.' },
+    { n: 7, href: 'ch07/', img: 'ch07/img/cover.webp', count: 12, blurb: '규칙의 벽, Attention is All You Need, 셀프 어텐션과 병렬 처리.' },
+    { n: 8, href: 'ch08/', img: 'ch08/img/cover.webp', count: 16, blurb: '대리석 안의 천사, 프롬프트의 다섯 가지 재료, 그리고 요슈아 벤지오.' },
   ];
   const PARTS = [
     ['기계는 정말 인간처럼 생각할 수 있을까?', [
@@ -219,7 +240,7 @@ footer kbd{font:700 13px var(--mono);border:1.5px solid var(--soft);padding:1px 
   const grid = document.getElementById('deck-grid');
   if (DECKS.length === 1) grid.classList.add('one');
   grid.innerHTML = DECKS.map((d) => `
-    <a class="deck rise" href="${d.href}">
+    <a class="deck rise p${partOf(d.n)}" href="${d.href}">
       <div class="pic"><img src="${d.img}" alt="" loading="lazy"></div>
       <div class="txt"><small>PART ${partOf(d.n)} · ${d.n}장 · 쪽지 ${d.count}장</small><h3>${titles[d.n - 1].replace(' : ', '<br>')}</h3><p>${d.blurb}</p><span class="go">열기 →</span></div>
     </a>`).join('');

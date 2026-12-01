@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4장. 열두 살 노숙 천재가 바꾼 세상 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 4장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 뉴런을 켜 보고, 퍼셉트론의 손잡이를 돌려 선을 긋고, 역전파로 XOR이 풀리는 순간을 지켜봅니다.">
+<meta property="og:title" content="4장. 열두 살 노숙 천재가 바꾼 세상 : 인공신경망은 이렇게 태어났다">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 2 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch04.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 2</b> 0과 1의 세계에서 피어난 지능의 꽃</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="도서관 바닥에 앉아 두꺼운 책을 읽는 소년의 뒷모습, 책에서 점과 선의 그물이 식물처럼 자라 오른다"></div>
+  <svg class="cv-net" viewBox="0 0 1920 1080" data-nodrag></svg>
+  <h1 class="cv-title typed caret" data-type="열두 살\n노숙 천재가\n바꾼 {세상}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300"><path d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>4</b>장</span></div>
+  <p class="cv-sub">인공신경망은 이렇게 태어났다</p>
+  <p class="hand cv-hand">↑ 연구 노트 1쪽 — 도서관에 숨어든 열두 살</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>위의 점을 건드리면 신호가 번집니다 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 1+1=2 -->
+<section class="slide" id="tome" data-title="1+1=2">
+  <p class="kicker">학교 폭력을 피해 숨어든 도서관에서</p>
+  <p class="tm-who"><b>12살</b> 월터 피츠<span class="mono">Walter Pitts</span></p>
+  <p class="tm-book">버트런드 러셀의 수학책 <b>《수학 원리》</b></p>
+  <div class="eq mono"><span class="eq-l">1+1=</span><span class="eq-r">2<svg viewBox="0 0 300 300"><path d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg></span></div>
+  <div class="riffle" data-nodrag>
+    <div class="rf-track"><i class="rf-fill"></i><button class="rf-knob" aria-label="쪽 넘기기"></button></div>
+    <p class="rf-read mono">p. <b>1</b> <span>/ 362</span></p>
+  </div>
+  <p class="hand tm-hand">이 한 줄을 증명하는 데만<br>무려 362쪽!</p>
+  <img class="ill tm-ill" src="img/tome.webp" alt="두꺼운 하드커버 책 한 권과 봉인된 편지 봉투, 만년필">
+  <p class="tm-what"><span class="hl">‘수학의 모든 진리가 논리적으로 설명될 수 있는가’</span>를 증명하려던 책. 오늘날과도 다른 난해한 논리 기호로 가득했습니다.</p>
+  <div class="tm-days"><b class="mono">3</b><span>일 만에<br>독파</span></div>
+  <div class="note tm-letter"><i class="mt sky"></i><b>저자에게 보낸 편지</b>소년은 러셀에게 직접 편지를 써서 책의 <span class="hl">논리적 오류</span>를 지적했습니다.</div>
+</section>
+
+<!-- 03 시카고로 -->
+<section class="slide" id="road" data-title="시카고로">
+  <p class="kicker">등록금도, 잠잘 곳도 없이</p>
+  <h2 class="h-l rd-title">돈 한 푼 없이,<br><em>시카고</em>로</h2>
+  <svg class="rd-map" viewBox="0 0 1920 1080">
+    <defs><mask id="rdm1" maskUnits="userSpaceOnUse"><path class="rd-m m1" pathLength="1" d="M300 720C320 830 470 850 560 712"/></mask>
+      <mask id="rdm2" maskUnits="userSpaceOnUse"><path class="rd-m m2" pathLength="1" d="M1222 610C1270 600 1310 520 1334 396"/></mask>
+      <mask id="rdm3" maskUnits="userSpaceOnUse"><path class="rd-m m3" pathLength="1" d="M1352 400C1384 560 1384 690 1344 796"/></mask></defs>
+    <path class="rd-p" mask="url(#rdm1)" d="M300 720C320 830 470 850 560 712"/>
+    <path class="rd-p" mask="url(#rdm2)" d="M1222 610C1270 600 1310 520 1334 396"/>
+    <path class="rd-p" mask="url(#rdm3)" d="M1352 400C1384 560 1384 690 1344 796"/>
+    <g class="rd-house h1"><path d="M240 700V640L300 594L360 640V700Z"/><path d="M286 700V666H314V700"/></g>
+    <g class="rd-uni"><path d="M1270 382H1410M1280 382V322M1310 382V322M1340 382V322M1370 382V322M1400 382V322M1266 322H1414L1340 274Z"/></g>
+    <g class="rd-end"><circle cx="1340" cy="818" r="20"/></g>
+  </svg>
+  <div class="print rd-print"><img class="ill" src="img/bench.webp" alt="공원 벤치에 책 더미를 옆에 두고 앉은 소년의 뒷모습, 발치에 작은 가방"></div>
+  <div class="rd-card c1"><b class="mono">1938 · 15세</b><span>아버지가 직업 학교에 강제로 보내려 하자 집을 뛰쳐나오다</span></div>
+  <p class="hand rd-hand">도서관에서 살다시피,<br>공원에서 노숙하며</p>
+  <div class="rd-card c2"><b>시카고 대학</b><span>객원 교수로 온 러셀의 강의를 들으며 대화를 나누고 —<br>철학자 <span class="hl">루돌프 카르납</span>은 이름 모를 소년이 자기 책의 논리적 오류를 완벽하게 잡아내자 깜짝 놀랍니다.</span></div>
+  <div class="rd-card c3"><b>신경과학자 워런 맥컬록에게</b><span>카르납이 이 비범한 소년을 소개하다</span></div>
+</section>
+
+<!-- 04 두 조각 -->
+<section class="slide" id="pair" data-title="퍼즐의 두 조각">
+  <p class="kicker">1일 1AI · 천재 소년과 신경과학자의 운명적 만남</p>
+  <h2 class="h-l pr-title">퍼즐의 <em>두 조각</em></h2>
+  <div class="pz pz-a"><svg viewBox="0 0 560 340"><path d="M10 10H470V128C520 104 552 138 552 170S520 236 470 212V330H10Z"/></svg><img class="pz-por" src="img/por_mcculloch.webp" alt="워런 맥컬록 초상(손그림)">
+    <div class="pz-t"><i class="mono">McCulloch</i><b>워런 맥컬록</b><small>신경과학자</small><p>‘뇌는 논리적으로 작동한다’ —<br>가설은 있는데, 증명할 <span class="hl">수학 도구</span>가 없다</p></div></div>
+  <div class="pz pz-b"><svg viewBox="0 0 560 340"><path d="M90 10H550V330H90V212C40 236 8 202 8 170S40 104 90 128Z"/></svg><img class="pz-por" src="img/por_pitts.webp" alt="월터 피츠 초상(손그림)">
+    <div class="pz-t"><i class="mono">Pitts</i><b>월터 피츠</b><small>수리논리학의 천재</small><p>누구에게도 뒤지지 않는 논리 실력 —<br>그런데 쏟아부을 <span class="hl">문제</span>가 없다</p></div></div>
+  <img class="ill pr-ill" src="img/table.webp" alt="커피잔 두 개와 신경세포 같은 그림이 그려진 종이들이 흩어진 식탁">
+  <p class="hand pr-hand">맥컬록의 집에서 함께 살며 연구</p>
+  <div class="pr-paper"><i class="mt"></i><b class="mono">1943</b><h3>〈신경 활동에 내재한<br>아이디어의 논리적 계산〉</h3><p><span class="pp mono">12</span>쪽짜리 논문</p></div>
+  <div class="pr-vn note"><b>존 폰 노이만</b>이 논문을 읽고 영감을 받은 ‘현대 컴퓨터의 아버지’. 맥컬록-피츠 모델을 참고해 <span class="hl">컴퓨터의 논리 회로 설계</span>에 반영했다고 알려져 있습니다.</div>
+</section>
+
+<!-- 05 뉴런 -->
+<section class="slide" id="neuron" data-title="0과 1의 뉴런">
+  <p class="kicker">1943년 논문의 핵심 · 뉴런을 0과 1로</p>
+  <h2 class="nr-title typed" data-type="입력이 임계치를 넘으면,\n출력 신호가 {발생한다}"></h2>
+  <div class="nr" data-nodrag>
+    <svg class="nr-svg" viewBox="0 0 1920 1080">
+      <path class="nr-den d0" pathLength="1" d="M330 480C520 480 600 560 760 612"/>
+      <path class="nr-den d1" pathLength="1" d="M330 640C500 640 600 640 760 640"/>
+      <path class="nr-den d2" pathLength="1" d="M330 800C520 800 600 720 760 668"/>
+      <path class="nr-axon" pathLength="1" d="M1000 640C1100 600 1180 680 1280 640S1420 620 1460 640"/>
+      <circle class="nr-pulse" r="12" cx="1000" cy="640"/>
+    </svg>
+    <button class="nr-in i0" data-i="0"><b class="mono">0</b><span>자극 1</span></button>
+    <button class="nr-in i1" data-i="1"><b class="mono">0</b><span>자극 2</span></button>
+    <button class="nr-in i2" data-i="2"><b class="mono">0</b><span>자극 3</span></button>
+    <div class="nr-soma"><small>합</small><b class="mono">0</b><span class="nr-cmp mono">0 &lt; 2</span></div>
+    <div class="nr-th"><button class="nr-tb" data-d="-1" aria-label="임계치 내리기">−</button><span>임계치 <b class="mono">2</b></span><button class="nr-tb" data-d="1" aria-label="임계치 올리기">+</button></div>
+    <div class="nr-out"><b class="mono">0</b><span>출력</span></div>
+    <div class="nr-tt"><h3>모든 경우 <span class="mono">2³ = 8</span></h3><ol class="mono"></ol></div>
+  </div>
+  <p class="hand nr-hand">켜지거나(1),<br>꺼지거나(0)</p>
+  <p class="nr-foot">입력 단자를 눌러 켜고 끄세요. 임계치 <b class="mono">3</b>이면 셋이 모두 켜져야, <b class="mono">1</b>이면 하나만 켜져도 신호가 나갑니다.</p>
+</section>
+
+<!-- 06 퍼셉트론 -->
+<section class="slide" id="perc" data-title="퍼셉트론">
+  <p class="kicker">1958년 · 코넬 항공연구소 · 심리학자 프랭크 로젠블랫</p>
+  <h2 class="h-l pc-title">스스로 배우는<br>기계를 <em>꿈꾸다</em></h2>
+  <figure class="pc-por"><img class="ill" src="img/por_rosenblatt.webp" alt="프랭크 로젠블랫 초상(손그림)"><figcaption>프랭크 로젠블랫<span class="mono">Frank Rosenblatt</span></figcaption></figure>
+  <img class="ill pc-ill" src="img/machine.webp" alt="둥근 다이얼과 케이블이 가득한 커다란 기계 캐비닛과, 세모 그림을 바라보는 카메라">
+  <div class="pc-card">
+    <h3><span class="t1">맥컬록-피츠 뉴런 <small>1943</small></span><span class="t2">퍼셉트론 <small>1958</small></span></h3>
+    <svg viewBox="0 0 760 260"></svg>
+    <p><span class="t1">입력마다 곱하는 값, 즉 목소리의 크기가 <b>고정</b>되어 있다</span><span class="t2">가중치가 <span class="hl">학습을 통해 스스로 조정</span>된다</span></p>
+  </div>
+  <p class="pc-def">각 입력 신호에 <b>‘가중치’</b>라는 값을 곱해 합산하고, 그 결과가 임계값을 넘으면 활성화된다 — 여기까지는 같다.<br>로젠블랫이 더한 <b>결정적인 차이</b>는 ↓</p>
+  <p class="hand pc-hand">‘인공지능의 조상’</p>
+</section>
+
+<!-- 07 다섯 명의 팀 -->
+<section class="slide" id="team" data-title="다섯 명의 팀">
+  <p class="kicker">퍼셉트론의 학습 규칙 · 책임 추궁과 보상</p>
+  <h2 class="h-l tm-h">목소리의 크기를<br><em>고쳐 듣는</em> 팀장</h2>
+  <div class="team" data-nodrag>
+    <svg class="tm-svg" viewBox="0 0 980 640"></svg>
+    <div class="tm-panel">
+      <div class="tm-btns"><button class="btn" data-act="one">회의 한 번</button><button class="btn" data-act="many">회의 100번</button><button class="btn" data-act="reset">처음부터</button></div>
+      <p class="tm-msg">처음엔 누가 유능한지 모르니, 다섯 명의 목소리를 <b>똑같은 크기</b>로 듣습니다. ‘회의 한 번’을 눌러 보세요.</p>
+      <div class="tm-chart"><svg viewBox="0 0 640 210"><path class="ax" d="M50 12V170H630"/><path class="half" d="M50 91H630"/><path class="ln" d=""/><text x="4" y="18">100%</text><text x="10" y="96">50%</text><text x="50" y="200">회의 횟수 →</text><text class="cnt" x="630" y="200" text-anchor="end">0번</text></svg><p>최근 20번 회의에서 팀이 <b>맞힌 비율</b></p></div>
+      <label class="tm-reveal"><input type="checkbox"> 팀원의 실제 실력 공개</label>
+      <small class="tm-src">시연용 가상 팀입니다 · 팀원의 실력(맞힐 확률)은 지어낸 값입니다. 틀렸을 때만 틀린 쪽 목소리는 0.8배, 맞은 쪽은 1.25배로 고치는 단순화한 규칙이 실제로 동작합니다.</small>
+    </div>
+  </div>
+</section>
+
+<!-- 08 선 하나로 -->
+<section class="slide" id="line" data-title="선 하나로 가르기">
+  <p class="kicker">손잡이를 돌려 퍼셉트론 하나로 점을 갈라 보세요</p>
+  <h2 class="h-l ln-title">직선 <em>하나</em>로<br>가를 수 있을까?</h2>
+  <div class="ln" data-nodrag>
+    <div class="ln-tabs"><button class="lt on" data-g="and"><b>AND</b><span>둘 다 참이어야 참</span></button><button class="lt" data-g="or"><b>OR</b><span>하나라도 참이면 참</span></button><button class="lt" data-g="xor"><b>XOR</b><span>서로 다를 때만 참</span></button></div>
+    <div class="ln-knobs">
+      <div class="kn" data-k="w1"><svg viewBox="0 0 120 120"><circle class="kb" cx="60" cy="60" r="46"/><path class="kt" d="M60 60V22"/><path class="karc" d="M22 98A54 54 0 1 1 98 98"/></svg><b>가중치 1</b><output class="mono">0.0</output></div>
+      <div class="kn" data-k="w2"><svg viewBox="0 0 120 120"><circle class="kb" cx="60" cy="60" r="46"/><path class="kt" d="M60 60V22"/><path class="karc" d="M22 98A54 54 0 1 1 98 98"/></svg><b>가중치 2</b><output class="mono">0.0</output></div>
+      <div class="kn" data-k="th"><svg viewBox="0 0 120 120"><circle class="kb" cx="60" cy="60" r="46"/><path class="kt" d="M60 60V22"/><path class="karc" d="M22 98A54 54 0 1 1 98 98"/></svg><b>임계값</b><output class="mono">0.0</output></div>
+    </div>
+    <p class="ln-f mono"></p>
+    <div class="ln-act"><button class="btn" data-act="learn">퍼셉트론이 스스로 찾기</button><p class="ln-score"><b class="mono">0</b> / 4 맞음</p></div>
+    <p class="ln-msg"></p>
+    <svg class="ln-plot" viewBox="0 0 640 640"></svg>
+    <p class="ln-leg"><i class="p1"></i>참(1)이어야 하는 점 <i class="p0"></i>거짓(0)이어야 하는 점 <i class="rg"></i>퍼셉트론이 1이라고 답하는 쪽</p>
+  </div>
+  <p class="hand ln-hand">손잡이를 끌어 돌려 보세요</p>
+</section>
+
+<!-- 09 바둑판 운동장 -->
+<section class="slide" id="field" data-title="바둑판 운동장">
+  <p class="kicker">XOR 문제 · 선형 분리 불가능</p>
+  <div class="fd" data-nodrag><svg class="fd-svg" viewBox="0 0 1200 640"></svg></div>
+  <p class="hand fd-hand"><span class="t1">선 왼쪽은 1반, 오른쪽은 2반 — 쉽다!</span><span class="t2">마우스를 움직여 선을 비틀어 보세요</span></p>
+  <div class="fd-side">
+    <h2 class="fd-title"><span class="t1">운동장에<br>선 하나</span><span class="t2">바둑판처럼<br><em>섞여</em> 있다면?</span></h2>
+    <p class="fd-cnt"><span>잘못 갈린 학생</span><b class="mono">0</b><i>명</i></p>
+    <p class="fd-txt">선을 아무리 비틀어 그어도, 직선 하나로는 두 반을 갈라낼 수 없습니다.</p>
+  </div>
+  <div class="cafe note"><i class="mt sky"></i>
+    <b>기묘한 카페 약속 = XOR</b>
+    <div class="cf-grid"><span></span><span class="h">친구 안 옴</span><span class="h">친구 옴</span><span class="h">나 안 옴</span><span class="c">불성립</span><span class="c y">성사</span><span class="h">나 옴</span><span class="c y">성사</span><span class="c">불성립</span></div>
+    <p>둘 중 한 명만 오면 성사, 둘 다 오거나 둘 다 안 오면 불성립. <span class="hl">둘이 서로 다를 때만 참</span>.</p>
+  </div>
+  <p class="fd-foot">1950년대의 단순한 연산 논리로는 사람의 얼굴을 인식하거나 세상의 복잡한 문제를 처리하기가 불가능했다는 뜻입니다.</p>
+</section>
+
+<!-- 10 겨울 -->
+<section class="slide" id="winter" data-title="첫 번째 겨울">
+  <p class="kicker">1일 1AI · XOR 문제 — 퍼셉트론을 무너뜨린 논리 퍼즐</p>
+  <h2 class="h-l wt-title"><span class="mono">1969</span> 첫 번째 <em>겨울</em></h2>
+  <div class="wt-book"><i class="mt sky"></i><span class="mono">PERCEPTRONS</span><small>M. Minsky · S. Papert</small><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="64"/><path d="M36 100H164M100 36V164"/></svg></div>
+  <p class="wt-who">MIT의 <b>마빈 민스키</b>와 <b>시모어 페퍼트</b>, 책 《퍼셉트론즈》에서 이 한계를 <span class="hl">수학적으로 증명</span></p>
+  <svg class="wt-chart" viewBox="0 0 1180 420">
+    <path class="ax" d="M40 10V350H1160"/>
+    <g class="yrs"></g>
+    <path class="cv cv1" pathLength="1" d="M40 320C140 312 200 170 264 130C360 70 500 66 548 100C580 130 600 300 660 322C720 332 900 332 1020 330"/>
+    <path class="cv cv2" pathLength="1" d="M1020 330C1060 320 1080 160 1110 100C1130 60 1145 50 1160 46"/>
+    <g class="snow"></g>
+    <path class="br" d="M572 44V28H1048V44"/><text class="br-t" x="810" y="18" text-anchor="middle">약 17년</text>
+    <text class="cap" x="1160" y="414" text-anchor="end">곡선은 흐름을 보여 주는 개념도이며 실제 데이터가 아닙니다</text>
+    <text class="yl" x="56" y="30">신경망 연구에 대한 관심</text>
+  </svg>
+  <div class="wt-mk m58"><b class="mono">1958</b>퍼셉트론</div>
+  <div class="wt-mk m69"><b class="mono">1969</b>《퍼셉트론즈》</div>
+  <div class="wt-mk m74"><b class="mono">1974</b>웨어보스의 역전파<small>아무도 주목하지 않았다</small></div>
+  <div class="wt-mk m86"><b class="mono">1986</b>힌튼 · 루멜하트 등</div>
+  <p class="wt-cold">학계의 관심은 급격히 식었고, <span class="hl">연구 자금도 말라붙었습니다</span>.<small>3장에서 다룬 ‘첫 번째 AI 겨울’을 앞당긴 결정적 사건 중 하나</small></p>
+  <div class="wt-knew note"><b>그들도 알고 있었다</b>층을 여러 개 쌓으면 XOR을 풀 수 있다는 사실 자체는. 다만 그 층을 <span class="hl">학습시킬 방법</span>이 없었기에, 실질적으로 불가능하다고 판단했습니다.</div>
+</section>
+
+<!-- 11 층을 쌓으면 -->
+<section class="slide" id="layers" data-title="다층 퍼셉트론">
+  <p class="kicker">이 한계를 극복하는 아이디어 · 다층 퍼셉트론</p>
+  <h2 class="h-l ly-title">퍼셉트론을 <em>여러 층</em>으로</h2>
+  <div class="ly" data-nodrag>
+    <svg class="ly-net" viewBox="0 0 760 560"></svg>
+    <svg class="ly-plot" viewBox="0 0 520 520"></svg>
+  </div>
+  <p class="ly-cap"><span class="t1">층을 하나 더 쌓으면 선이 두 개 — 두 선 사이의 띠가 XOR의 ‘참’을 정확히 감쌉니다.</span><span class="t2">은닉 뉴런(가운데 동그라미)을 눌러 각자 긋는 선을 확인해 보세요. 값은 사람이 손으로 넣어 준 예시입니다.</span></p>
+  <img class="ill ly-ill" src="img/blueprint.webp" alt="바닥에 펼친 집 설계도 옆에 손대지 않은 벽돌 더미와 빈 손수레">
+  <div class="ly-q note"><i class="mt"></i><b>그런데, 이 값은 누가 정하지?</b>층이 여러 개라면 각 층의 가중치를 어떻게 조절할 것인가. <span class="hl">집의 설계도는 완성됐는데, 그 집을 짓는 공법을 아무도 모르는</span> 상황이었습니다.</div>
+</section>
+
+<!-- 12 거위 -->
+<section class="slide" id="goose" data-title="몸짓으로 전달하기">
+  <p class="kicker">1974년 · 하버드 대학 폴 웨어보스 · 오류 역전파 Error Backpropagation</p>
+  <h2 class="h-l gs-title">틀린 답은 <em>뒤로</em><br>되돌려 보낸다</h2>
+  <div class="gs" data-nodrag>
+    <div class="gs-card"><img src="img/goose.webp" alt="거위 한 마리"><span>제시어</span></div>
+    <svg class="gs-svg" viewBox="0 0 1500 420"></svg>
+    <div class="gs-ans"><b>?</b><span>정답 맞히기</span></div>
+    <div class="gs-blames"></div>
+    <div class="gs-ctl"><button class="btn" data-act="fwd">① 몸짓 전달</button><button class="btn" data-act="back" disabled>② 되감기 · 책임 나누기</button><button class="btn" data-act="again" disabled>③ 고쳐서 다시</button></div>
+    <p class="gs-msg">다섯 명이 일렬로 서서, 단어를 몸동작으로만 전달합니다. 첫 번째 사람에게 보여 준 제시어는 <b>거위</b>.</p>
+  </div>
+  <p class="hand gs-hand">마지막 사람만 혼내지 않는다!</p>
+  <small class="gs-src">책임 비율 중 15%·20%는 책의 예, 나머지는 시연용 예시 값입니다.</small>
+</section>
+
+<!-- 13 역전파 -->
+<section class="slide" id="bp" data-title="역전파로 XOR 풀기">
+  <p class="kicker">1986년 · 제프리 힌튼과 데이비드 루멜하트 등, 역전파를 세상에 증명하다</p>
+  <h2 class="h-l bp-title">층을 쌓고, 오차를 <em>거꾸로</em></h2>
+  <div class="bp" data-nodrag>
+    <svg class="bp-net" viewBox="0 0 640 520"></svg>
+    <div class="bp-map"><canvas width="100" height="100"></canvas><svg viewBox="0 0 500 500"></svg><p class="mono"><span>입력 1 →</span><span>입력 2 →</span></p></div>
+    <div class="bp-side">
+      <p class="bp-ep"><span>학습</span><b class="mono">0</b><i>회</i></p>
+      <svg class="bp-loss" viewBox="0 0 520 170"><path class="ax" d="M44 10V140H514"/><path class="ln" d=""/><text x="0" y="20">오차</text><text x="44" y="164">학습 횟수 →</text></svg>
+      <ol class="bp-outs mono"></ol>
+      <div class="bp-btns"><button class="btn" data-act="run">▶ 학습</button><button class="btn" data-act="seed">가중치 새로 뽑기</button></div>
+      <label class="bp-hid"><input type="checkbox" checked> 은닉층 쓰기 <span>(끄면 단층 퍼셉트론)</span></label>
+    </div>
+  </div>
+  <p class="bp-msg">▶ 학습을 누르면 네 점을 보고(순전파 →), 틀린 만큼을 거꾸로 보내(← 역전파) 모든 가중치를 조금씩 고칩니다.</p>
+</section>
+
+<!-- 14 세 층 -->
+<section class="slide" id="net" data-title="인공신경망의 세 층">
+  <p class="kicker">이로써 완성된 개념 · 인공 신경망</p>
+  <h2 class="h-l nt-title">입력, 은닉, <em>출력</em></h2>
+  <img class="ill nt-dog" src="img/dog.webp" alt="고개를 갸웃한 강아지">
+  <svg class="nt-svg" viewBox="0 0 1920 1080"></svg>
+  <div class="nt-out"><b class="mono">98%</b><span>확률로 강아지입니다</span></div>
+  <div class="nt-lb l1"><b>입력층</b><span>Input Layer</span><p>이미지나 소리처럼 눈으로 보고 귀로 듣는 데이터를 받아들이는 문</p></div>
+  <div class="nt-lb l2"><b>은닉층</b><span>Hidden Layer</span><p>역전파가 작동하는 곳. 학습을 통해 <span class="hl">데이터의 특징</span>을 찾아낸다 — 다층 퍼셉트론의 자리</p></div>
+  <div class="nt-lb l3"><b>출력층</b><span>Output Layer</span><p>최종 판단을 내린다</p></div>
+  <blockquote class="nt-q"><span>“우리가 드디어 뇌가 학습하는 방식을 알아낸 것 같다.”</span><small>— 제프리 힌튼, 논문 발표 당시 동료들에게</small></blockquote>
+  <p class="hand nt-hand">그런데 요즘의 힌튼은 —<br>“인간의 뇌는 역전파와는 조금 다른<br>방식으로 학습할지도 모른다”</p>
+</section>
+
+<!-- 15 피츠의 말년 -->
+<section class="slide" id="pitts" data-title="피츠의 말년">
+  <p class="kicker">1일 1AI · 천재 소년의 그 뒤</p>
+  <img class="ill pt-ill" src="img/ashes.webp" alt="빈 책상 위 펼친 공책에서 종이가 떠올라 연기로 흩어진다">
+  <div class="pt-scraps">
+    <p class="sc s1"><b>MIT의 핵심 연구원</b>정식 학위가 하나도 없었음에도. 영화 〈굿 윌 헌팅〉의 주인공처럼.</p>
+    <p class="sc s2"><b>점차 고립되다</b>동료들과의 갈등과 심리적 어려움에 시달렸습니다.</p>
+    <p class="sc s3"><b>불태운 노트</b>자신의 연구 노트와 미발표 논문들을 불태워 버렸다는 이야기도 전해집니다.</p>
+    <p class="sc s4"><b class="mono">46세</b>세상을 떠나다. 공교롭게도 맥컬록도 같은 해에.</p>
+  </div>
+  <h2 class="pt-title">재능과 기회가<br><em>반드시 함께</em> 오는 것은 아니다</h2>
+  <p class="pt-sub">정식 학위 하나 없이 현대 AI의 초석을 놓은 사람이 남긴, 씁쓸한 교훈.</p>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="4장을 덮으며">
+  <p class="kicker">4장을 덮으며 — 열린 질문</p>
+  <h2 class="end-title">인간의 뇌도 <em>역전파</em>로 배울까?</h2>
+  <div class="vote" data-nodrag><button class="vb" data-v="y"><b>비슷할 것이다</b><span>오차를 거꾸로 보내며 배운다</span></button><button class="vb" data-v="n"><b>다른 방식일 것이다</b><span>뇌는 뇌만의 방법이 있다</span></button></div>
+  <p class="vote-out"></p>
+  <p class="chain-lead">12페이지짜리 논문에서 퍼셉트론, 역전파까지 — 이 연결 고리 중 하나라도 없었다면 지금의 AI는 없었습니다.</p>
+    <div class="recap">
+    <div class="note"><b>0과 1의 뉴런</b><span class="mono">1943</span> 맥컬록과 피츠의 12쪽 논문. 입력이 임계치를 넘으면 신호가 나간다.</div>
+    <i class="lk"></i><div class="note"><b>스스로 고치는 가중치</b><span class="mono">1958</span> 로젠블랫의 퍼셉트론. 하지만 직선 하나뿐이라 XOR에서 멈췄다.</div>
+    <i class="lk"></i><div class="note"><b>층을 쌓고, 오차를 거꾸로</b><span class="mono">1986</span> 다층 퍼셉트론과 역전파. 챗GPT까지 이어진 학습법.</div>
+  </div>
+  <a class="next-note" href="../ch05/"><small>다음 쪽지 · 5장</small><b>AI는 언어를 어떻게 씹어삼키나 : 토큰과 파라미터의 비밀</b><span class="mono">5장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch04.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

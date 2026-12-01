@@ -1,0 +1,37 @@
+/* PART 2 「연구 노트」 — deck.css 다음에 불러 색·서체·바탕을 덮어쓴다.
+   책 표지의 색(분홍빛 흰색 · 남색 · 주황)을 쓴다. 모눈종이 위에 남색 펜으로 그리고 주황 형광펜으로 칠한다. */
+:root{
+  --paper:#FFF6F3; --paper2:#FCE8E0; --desk:#F2DFD7;
+  --card:#FFFFFF; --card2:#FFFBF8;
+  --ink:#32378C; --ink-rgb:50 55 140; --soft:#666BA6;
+  --hair:rgb(var(--ink-rgb) / .2);
+  --red:#EC6337; --red-rgb:236 99 55;          /* 강조 = 주황 형광펜 */
+  --sky:#8FA0D8; --sky-rgb:143 160 216;        /* 보조색(연한 파랑) — PART 2 전용 */
+  --shade-rgb:50 55 140;
+  --night:#23275F; --lamp:#FFD27A;
+  --serif:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;   /* 제목도 고딕 */
+  --hand:'Gaegu','Nanum Pen Script','Malgun Gothic',cursive;                            /* 손글씨 메모 */
+}
+/* 모눈종이 */
+.slide{background-color:var(--paper);
+  background-image:linear-gradient(rgb(var(--ink-rgb) / .075) 1.5px,transparent 1.5px),linear-gradient(90deg,rgb(var(--ink-rgb) / .075) 1.5px,transparent 1.5px);
+  background-size:40px 40px;background-position:-1px -1px}
+.slide.night{background-color:var(--night);
+  background-image:linear-gradient(rgb(255 255 255 / .06) 1.5px,transparent 1.5px),linear-gradient(90deg,rgb(255 255 255 / .06) 1.5px,transparent 1.5px)}
+.grain{opacity:.14}
+.riso{text-shadow:none}
+
+/* 글자 */
+.h-xl,.h-l{font-weight:900;letter-spacing:-.055em}
+.h-m{font-weight:800;letter-spacing:-.04em}
+.kicker{color:var(--soft)}
+/* 주황은 큰 글자에만 쓴다. 작은 글자의 강조는 .hl(형광펜)로 한다 */
+.hl{background:linear-gradient(transparent 46%,rgb(var(--red-rgb) / .36) 46%,rgb(var(--red-rgb) / .36) 92%,transparent 92%) no-repeat 0 0 / var(--hl,100%) 100%;
+  padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hand{font-family:var(--hand);font-weight:700;color:var(--red);letter-spacing:0;line-height:1.25}
+
+/* 쪽지 = 노트에 붙인 흰 카드 */
+.note{background:var(--card);border:2.5px solid var(--ink);border-radius:4px;box-shadow:7px 7px 0 rgb(var(--ink-rgb) / .13)}
+.note b{font-family:var(--sans);font-weight:900;letter-spacing:-.04em}
+.btn{background:var(--card);border-radius:6px}
+.btn.on{background:var(--ink);color:var(--card)}

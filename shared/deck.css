@@ -1,8 +1,14 @@
 /* 생존을 위한 최소한의 AI 교양 — 공통 무대 */
 :root{
-  --paper:#EDE6D6; --paper2:#E1D8C3; --desk:#CDC3AC;
-  --ink:#17130F; --soft:#6B6051; --hair:rgba(23,19,15,.16);
-  --red:#E23D1F; --night:#12100D; --lamp:#FFC65A;
+  /* 색은 반드시 이 토큰으로만 쓴다(장별 CSS·JS 에 색 값을 직접 적지 않는다).
+     반투명은 rgb(var(--ink-rgb) / .16) 처럼 -rgb 토큰으로 만든다. JS 에서는 Deck.color('red') 로 읽는다. */
+  --paper:#F7F2E8; --paper2:#EDE5D5; --desk:#E2DACA;      /* 종이 바탕 · 한 톤 어두운 종이 · 무대 밖 */
+  --card:#FEFBF4; --card2:#FFFDF8;                        /* 쪽지·패널 · 더 밝은 쪽지 */
+  --ink:#17130F; --ink-rgb:23 19 15; --soft:#6B6051;      /* 글자·선 · 보조 글자 */
+  --hair:rgb(var(--ink-rgb) / .16);                       /* 가는 선 */
+  --red:#E23D1F; --red-rgb:226 61 31;                     /* 강조(기계의 말) */
+  --shade-rgb:60 40 10;                                   /* 그림자 색조 */
+  --night:#12100D; --lamp:#FFC65A;                        /* 밤 장면(예외) */
   --serif:'Hahmlet','Noto Serif KR','Batang',serif;
   --sans:'Pretendard Variable',Pretendard,-apple-system,'Malgun Gothic',sans-serif;
   --mono:'JetBrains Mono','Nanum Gothic Coding','D2Coding',monospace;
@@ -11,7 +17,7 @@
 html,body{height:100%;margin:0}
 body{background:var(--desk);color:var(--ink);font-family:var(--sans);overflow:hidden;transition:background .8s;
   -webkit-font-smoothing:antialiased;word-break:keep-all}
-body.is-night{background:#070605}
+body.is-night{background:color-mix(in srgb,var(--night) 55%,#000)}
 #viewport{position:fixed;inset:0;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);
   background:var(--paper);box-shadow:0 30px 120px rgba(0,0,0,.28);overflow:hidden;opacity:0;transition:opacity .5s}
@@ -21,7 +27,7 @@ body.ready #stage{opacity:1}
 /* overflow:hidden 만으로는 포커스 이동·글자 끌기로 안쪽이 스크롤되어 화면이 밀릴 수 있다 */
 #viewport,#stage,.slide{overflow:clip}
 .slide.night{background:var(--night);color:var(--paper)}
-.grain{position:absolute;inset:0;z-index:20;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+.grain{position:absolute;inset:0;z-index:20;pointer-events:none;mix-blend-mode:multiply;opacity:.3;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .26  0 0 0 .38 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 /* 글자 */
@@ -36,7 +42,7 @@ ol,ul{list-style:none}
 .body{font:500 38px/1.55 var(--sans);letter-spacing:-.01em}
 .mono{font-family:var(--mono)}
 em{font-style:normal;color:var(--red)}
-.riso{text-shadow:6px 5px 0 rgba(226,61,31,.42)}
+.riso{text-shadow:6px 5px 0 rgb(var(--red-rgb) / .42)}
 .typed.caret::after{content:'';display:inline-block;width:.08em;height:.92em;margin-left:.08em;background:var(--red);vertical-align:-.08em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .ill{position:absolute;mix-blend-mode:multiply;user-select:none;pointer-events:none;-webkit-user-drag:none}
@@ -45,7 +51,7 @@ em{font-style:normal;color:var(--red)}
 .print{position:absolute;overflow:hidden;mix-blend-mode:multiply}
 .print .ill{mix-blend-mode:normal;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover}
 .note b{display:block;font:900 34px/1.3 var(--serif);letter-spacing:-.03em;margin-bottom:8px}
-.note{background:#F6F1E4;box-shadow:0 2px 0 rgba(23,19,15,.08),0 18px 40px rgba(60,40,10,.16);padding:26px 32px;border-radius:2px}
+.note{background:var(--card);box-shadow:0 2px 0 rgb(var(--ink-rgb) / .08),0 18px 40px rgb(var(--shade-rgb) / .16);padding:26px 32px;border-radius:2px}
 .btn{font:700 26px/1 var(--mono);color:inherit;background:transparent;border:3px solid currentColor;padding:18px 26px;cursor:pointer;
   border-radius:2px;transition:transform .12s,background .15s,color .15s;box-shadow:5px 5px 0 var(--red)}
 .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}

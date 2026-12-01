@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7장. 구글이 8명으로 세상을 바꾼 날 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 7장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 낱말을 눌러 어텐션의 형광펜을 칠해 보고, 차례차례 읽기와 한꺼번에 보기를 견줘 봅니다.">
+<meta property="og:title" content="7장. 구글이 8명으로 세상을 바꾼 날 : 트랜스포머와 어텐션의 혁명">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 — 만져 보는 슬라이드">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M12 40h40' stroke='%23EC6337' stroke-width='14' stroke-linecap='round' opacity='.7'/%3E%3Cpath d='M14 26h36' stroke='%2332378C' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch07.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 2</b> 0과 1의 세계에서 피어난 지능의 꽃</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="커다란 종이 앞에 선 여덟 사람의 뒷모습, 한 사람이 형광펜으로 문장을 칠한다"></div>
+  <h1 class="cv-title typed caret" data-type="구글이 {8명}으로\n세상을 바꾼 날"></h1>
+  <p class="cv-sub">트랜스포머와 <span class="hl">어텐션</span>의 혁명</p>
+  <div class="seal cv-seal"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M106 16C160 14 188 58 184 104C180 154 138 186 92 182C44 178 14 140 18 94C22 50 62 18 120 26"/></svg><span><b>7</b>장</span></div>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 넘기세요<small>형광펜이 칠해지는 곳은 직접 눌러 볼 수 있습니다</small></div>
+</section>
+
+<!-- 02 두 개의 트랜스포머 -->
+<section class="slide" id="two" data-title="두 개의 트랜스포머">
+  <p class="kicker">21세기 IT 역사를 바꾼 한 단어</p>
+  <h2 class="tw-word" data-split="트랜스포머"></h2>
+  <div class="tw-switch" data-nodrag>
+    <i class="tw-hl"></i>
+    <button class="tw-tab on" data-v="film">영화 속 트랜스포머</button>
+    <button class="tw-tab" data-v="ai">우리가 이야기할 트랜스포머</button>
+  </div>
+  <div class="tw-panels">
+    <div class="tw-p film">
+      <p class="tw-row"><b class="mono">1980년대</b><span>미국 완구 회사 하스브로가 일본의 변신 로봇 장난감 판권을 사들여 만든 시리즈</span></p>
+      <p class="tw-row"><b class="mono">2007년</b><span>마이클 베이 감독이 실사 영화로 만들면서 전 세계에 알려졌다</span></p>
+      <p class="tw-hand hand">자동차가 로봇으로 변신해 지구를 지키는 그 영화!</p>
+    </div>
+    <div class="tw-p ai">
+      <p class="tw-row"><b class="mono">2017년</b><span>구글 연구원 <b class="big">8명</b>의 손을 통해 세상에 나왔다</span></p>
+      <p class="tw-big">챗GPT, 제미나이 같은 똑똑한 AI를 탄생시킨<br><span class="hl">인공지능 두뇌의 설계도</span></p>
+    </div>
+  </div>
+  <div class="tw-art">
+    <img class="ill tw-robot" src="img/robot.webp" alt="자동차로 변신하는 중인 장난감 로봇">
+    <svg class="tw-plan" viewBox="0 0 760 560" aria-hidden="true">
+      <path class="sh" d="M120 40H560L640 120V520H120Z"/><path class="sh" d="M560 40V120H640"/>
+      <path class="ln" d="M190 150H460M190 190H400"/>
+      <rect class="bx" x="210" y="250" width="160" height="90" rx="10"/><rect class="bx" x="410" y="250" width="160" height="90" rx="10"/>
+      <rect class="bx hot" x="300" y="390" width="180" height="90" rx="10"/>
+      <path class="ar" d="M290 340C300 370 330 380 350 390M490 340C480 370 450 380 430 390"/>
+      <path class="ln" d="M190 210H520"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 03 자연어 처리 70년 -->
+<section class="slide" id="nlp" data-title="자연어 처리">
+  <p class="kicker">자연어 처리 · Natural Language Processing, NLP</p>
+  <h2 class="h-l nl-title">사람의 말을 알아듣는 기계,<br>오래된 숙제</h2>
+  <p class="nl-def">AI가 사람의 말을 이해하고 사람처럼 말하게 하려는 연구 분야. 한국어·영어 같은 <b>자연어</b>는 파이썬·자바·수학 기호 같은 <b>형식 언어</b>와 달리 불완전하고 모호합니다.</p>
+  <img class="ill nl-ill" src="img/cipher.webp" alt="암호 기계에서 흘러나온 종이 띠가 책장으로 바뀐다">
+  <div class="nl-quote note"><i class="mt"></i><b><span class="mono">1947</span> · 수학자 워런 위버</b>“러시아어로 된 문장은 사실 영어인데<br>기묘한 부호로 <span class="hl">암호화</span>된 것과 같다”<small>에니그마를 풀었던 암호 해독 기술을 번역에 써 보자는 생각</small></div>
+  <svg class="nl-axis" viewBox="0 0 1920 300" aria-hidden="true">
+    <path class="ax" d="M120 60H1810"/><path class="arw" d="M1790 48L1812 60L1790 72"/>
+    <g class="ticks"></g>
+    <path class="lead" d="M256 60V-40"/>
+    <circle class="pt p47" cx="256.5" cy="60" r="11"/><circle class="pt p54" cx="393" cy="60" r="11"/><circle class="pt p17" cx="1621.5" cy="60" r="13"/>
+  </svg>
+  <p class="nl-54"><b class="mono">1954</b>조지타운대와 IBM, 러시아어 문장을 영어로 자동 번역하는 데 성공 — 자연어 처리가 독립 연구 분야로</p>
+  <div class="nl-eras">
+    <div class="era e1"><b>규칙 기반</b><span class="mono">1950~80년대</span><small>문법 규칙을 직접 코딩</small></div>
+    <div class="era e2"><b>통계 기반</b><span class="mono">1990~2000년대</span><small>단어 출현 빈도와 패턴 분석</small></div>
+    <div class="era e3"><b>딥러닝 기반</b><span class="mono">2017년~</span><small>트랜스포머 등장 이후</small></div>
+  </div>
+  <p class="nl-hand hand">70년 넘게 이어진 연구</p>
+</section>
+
+<!-- 04 규칙의 벽 -->
+<section class="slide" id="rules" data-title="규칙의 벽">
+  <p class="kicker">말의 규칙은 너무 복잡했다</p>
+  <h2 class="h-l rl-title">규칙만으로는<br>말이 안 통했다</h2>
+  <div class="rt note" data-nodrag>
+    <div class="rt-pick"><span>입력 문장</span><button class="rt-s on" data-s="0">나는 사과를 먹었어</button><button class="rt-s" data-s="1">사과를 내가 먹었어</button></div>
+    <div class="rt-chips"></div>
+    <p class="rt-rule"><b>번역 규칙</b> 영어처럼 어순이 고정돼 있다고 보고 — 첫 낱말은 주어, 둘째는 목적어, 끝은 동사</p>
+    <div class="rt-slots"><div class="slot" data-k="s"><i>주어</i><b></b></div><div class="slot" data-k="o"><i>목적어</i><b></b></div><div class="slot" data-k="v"><i>동사</i><b></b></div></div>
+    <div class="rt-out"><span class="mono rt-en"></span><span class="rt-stamp"></span></div>
+    <div class="rt-mean"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="ap" d="M60 30C40 18 18 30 22 56C26 80 48 86 60 78C72 86 94 80 98 56C102 30 80 18 60 30Z"/><path class="ap" d="M60 30C60 20 64 12 72 8"/><path class="bite" d="M98 44C88 44 84 54 90 62C94 66 98 64 99 60"/></svg><p><b>두 문장의 뜻은 같다</b>내가 사과를 먹었다</p></div>
+    <small class="rt-foot">규칙 번역기의 동작과 영어 출력은 이해를 돕기 위한 시연입니다.</small>
+  </div>
+  <div class="rl-card c1 note"><i class="mt"></i><b>발음의 예외</b>
+    <p class="pr"><span class="mono">Cycle</span> → 사이클</p>
+    <p class="pr"><span class="mono">Bi + cycle</span> → <span class="wrong">바이사이클<i></i></span> <span class="hand fix">바이시클</span></p>
+  </div>
+  <div class="rl-card c2 note"><i class="mt"></i><b>한 낱말, 여러 뜻</b>
+    <p class="pr">‘<span class="hl">배</span>가 아프다’ — 과일? 선박? 신체?</p>
+    <p class="pr"><span class="mono">bank</span> — 은행? 강둑?</p>
+    <small>문맥을 보지 않으면 알 수 없다 · 1일 1AI</small>
+  </div>
+  <p class="rl-hand hand">예외가 너무 많아!</p>
+</section>
+
+<!-- 05 긴 문장 -->
+<section class="slide" id="long" data-title="길어지면 길을 잃는다">
+  <p class="kicker">문장이 길어질수록 엉뚱한 결과를 내놓았다</p>
+  <p class="ln-sent"><span class="w">내가</span> <span class="w">어제</span> <span class="w">극장에서</span> <span class="w">봤던,</span> <span class="w">꽤</span> <span class="w">재미있었지만</span> <span class="w">조금</span> <span class="w">황당하기도</span> <span class="w">한</span><br><span class="w q">이상한</span> <span class="w">그</span> <span class="w t2">영화를</span> <span class="w t1">동생도</span> <span class="w">보았다고</span> <span class="w">한다.</span></p>
+  <svg class="ln-arcs" viewBox="0 0 1920 1080" aria-hidden="true"><path class="a1" d=""/><path class="a2" d=""/></svg>
+  <p class="ln-hand hand">‘이상한’ 건 동생? 영화?</p>
+  <p class="ln-q mono">?</p>
+  <div class="fb" data-nodrag>
+    <p class="fb-lead">그 시절 AI가 할 수 있던 건 고작 <b>빈칸 맞히기</b> 정도</p>
+    <form class="fb-form"><span class="mono">I will do my (</span><input class="mono" maxlength="12" autocomplete="off" spellcheck="false" aria-label="빈칸에 들어갈 단어" placeholder="    "><span class="mono">)</span><button class="btn" type="submit">맞혀 보기</button></form>
+    <div class="fb-out"><div class="fb-bar"><i></i><span class="mono">best · 88%</span></div><p class="fb-msg"></p></div>
+  </div>
+  <div class="ln-side note"><b>AI의 고민</b>‘이상한’이 ‘동생’을 꾸미는지 ‘영화’를 꾸미는지 판단하지 못했습니다.</div>
+</section>
+
+<!-- 06 논문 -->
+<section class="slide" id="paper" data-title="Attention is All You Need">
+  <p class="kicker">2017년 6월 · 구글 연구팀이 발표한 논문</p>
+  <div class="pp-sheet"><i class="mt a"></i><i class="mt b"></i>
+    <p class="pp-t" aria-label="Attention is All You Need"><span class="pw" data-w="Attention">Attention</span><span class="pw" data-w="is">is</span><span class="pw" data-w="All">All</span><span class="pw" data-w="You">You</span><span class="pw" data-w="Need">Need</span><span class="pw" data-w="Love">Love</span><i class="pp-hl"></i></p>
+    <p class="pp-ko hand">“어텐션만 있으면 돼”</p>
+    <div class="pp-lines"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="pp-flip" data-nodrag><button class="btn" data-act="flip">원곡 제목으로</button></div>
+  <p class="pp-beat">비틀즈의 명곡 <span class="mono">‘All You Need is Love’</span>를 패러디한 제목</p>
+  <div class="pp-eight"><svg viewBox="0 0 520 70" aria-hidden="true"></svg><p><b>구글 연구원 8명</b>이 쓴 논문 한 편</p></div>
+  <div class="pp-core"><svg viewBox="0 0 220 120" aria-hidden="true"><path d="M10 20C70 10 150 30 196 92"/><path d="M170 86L198 96L196 66"/></svg><p>이 논문에서 제안한<br>핵심 구조 = <b class="big">트랜스포머</b></p></div>
+</section>
+
+<!-- 07 차례차례 vs 한꺼번에 -->
+<section class="slide" id="order" data-title="순서대로 vs 한꺼번에">
+  <p class="kicker">기존 방식과 트랜스포머는 문장을 읽는 법이 달랐다</p>
+  <h2 class="h-l od-title">차례차례 읽기,<br>한꺼번에 보기</h2>
+  <div class="od-ctl" data-nodrag>
+    <div class="od-pick"><button class="od-s on" data-s="0">나는 밥을 먹었다.</button><button class="od-s" data-s="1">긴 문장</button></div>
+    <div class="od-go"><button class="btn" data-act="go">▶ 읽기</button></div>
+  </div>
+  <div class="lane seq">
+    <p class="lane-h"><b>기존 방식</b> 앞 낱말을 처리한 정보를 바탕으로 다음 낱말을</p>
+    <div class="lane-w"></div><svg class="lane-svg" aria-hidden="true"></svg>
+    <p class="lane-n"><b class="mono">0</b><span>차례</span></p>
+  </div>
+  <div class="lane par">
+    <p class="lane-h"><b>트랜스포머</b> 문장 전체를 한꺼번에, 낱말끼리 서로</p>
+    <div class="lane-w"></div><svg class="lane-svg" aria-hidden="true"></svg>
+    <p class="lane-n"><b class="mono">0</b><span>차례</span></p>
+  </div>
+  <p class="od-msg"></p>
+  <small class="od-foot">단순화한 개념도입니다. 낱말 하나를 처리하는 데 한 차례가 걸린다고 놓고 셉니다.</small>
+</section>
+
+<!-- 08 상무님 -->
+<section class="slide" id="boss" data-title="셀프 어텐션">
+  <p class="kicker">셀프 어텐션 · Self-Attention</p>
+  <h2 class="h-l bs-title">잔소리는 흘려듣고,<br>지시는 기억한다</h2>
+  <p class="bs-def">문장 전체를 한꺼번에 보면서 낱말들끼리 서로 얼마나 연관되는지 <span class="hl">점수를 매기는 것</span> — 이것을 셀프 어텐션이라고 합니다.</p>
+  <img class="ill bs-ill" src="img/office.webp" alt="책상 앞에 앉은 사람의 뒷모습 위로 빈 말풍선이 잔뜩 떠 있고, 하나만 주황색이다">
+  <div class="bs-pad note" data-nodrag>
+    <i class="mt"></i>
+    <h3>상무님 말씀 받아 적기 <small>예시로 지어낸 말</small></h3>
+    <ol class="bs-lines"></ol>
+    <div class="bs-ctl"><p class="bs-msg">꼭 기억해야 할 말을 <b>형광펜으로 칠해</b> 보세요. 줄 위를 끌면 칠해집니다.</p><div class="bs-btns"><button class="btn" data-act="keep">기억할 것만 남기기</button><button class="btn" data-act="reset">다시</button></div></div>
+  </div>
+</section>
+
+<!-- 09 어텐션 -->
+<section class="slide" id="attn" data-title="형광펜을 치는 기계">
+  <p class="kicker">트랜스포머의 핵심 · 중요한 것만 형광펜으로 칠해라</p>
+  <h2 class="h-l at-title">낱말을 누르면,<br>기계가 형광펜을 칩니다</h2>
+  <div class="at-ctl" data-nodrag>
+    <div class="at-row"><span>문장</span><button class="at-p on" data-p="0">긴 문장</button><button class="at-p" data-p="1">나는 밥을 먹었다.</button><button class="at-p" data-p="2">사과를 내가 먹었어</button></div>
+    <div class="at-row"><span>누가 칠할까</span><button class="at-m on" data-m="machine">기계의 형광펜</button><button class="at-m" data-m="me">내가 먼저 칠하기</button></div>
+  </div>
+  <div class="at-stage" data-nodrag>
+    <svg class="at-arcs" aria-hidden="true"></svg>
+    <div class="at-sent"></div>
+    <p class="at-hint hand">여기부터 눌러 보세요 ↓</p>
+    <svg class="marker" viewBox="0 0 60 150" aria-hidden="true"><path class="mk-tip" d="M18 6H42L46 30H14Z"/><path class="mk-body" d="M12 30H48V140C48 146 44 148 40 148H20C16 148 12 146 12 140Z"/><path class="mk-band" d="M12 60H48"/></svg>
+  </div>
+  <div class="at-read">
+    <p class="at-msg"></p>
+    <div class="at-cmp"><button class="btn" data-act="compare">기계와 견줘 보기</button><button class="btn" data-act="clear">지우기</button></div>
+  </div>
+  <div class="at-mx" data-nodrag>
+    <div class="mx-text"><p class="mx-cap"><b>모든 낱말 쌍의<br>점수표</b>문장 전체를 한꺼번에</p><p class="mx-lab">가로줄 = 누른 낱말<br>칸이 진할수록 더 주목</p></div>
+    <div class="mx-body"><div class="mx-grid"></div><i class="mx-row"></i></div>
+  </div>
+  <p class="at-hand hand">한 줄을 눌러도 OK</p>
+  <small class="at-foot">형광펜의 진하기, % 숫자, 점수표는 이해를 돕기 위해 지어낸 <b>시연용 값</b>입니다.</small>
+</section>
+
+<!-- 10 호텔 뷔페 주방 -->
+<section class="slide" id="kitchen" data-title="병렬 처리">
+  <p class="kicker">트랜스포머의 또 하나의 장점 · 병렬 처리</p>
+  <h2 class="h-l kt-title">요리사 한 명,<br>요리사 수십 명</h2>
+  <div class="print kt-print"><img class="ill" src="img/kitchen.webp" alt="호텔 주방에서 여러 요리사가 동시에 재료를 손질하는 뒷모습"></div>
+  <div class="kt-mom"><img class="ill" src="img/multitask.webp" alt="전화를 받으며 드라마를 보며 다리미질하는 사람의 뒷모습"><p class="hand">전화 받으며, 드라마 보며, 다리미질까지!</p></div>
+  <div class="kt-dev note" data-nodrag>
+    <div class="kt-ctl">
+      <p class="kt-lab">요리사 수</p>
+      <div class="kt-k"><button data-k="1" class="on">1</button><button data-k="2">2</button><button data-k="4">4</button><button data-k="8">8</button><button data-k="16">16</button></div>
+      <p class="kt-mode">가내 수공업</p>
+      <div class="kt-go"><button class="btn" data-act="go">손질 시작</button></div>
+    </div>
+    <div class="kt-board"><div class="kt-hats"></div><div class="kt-items"></div></div>
+    <div class="kt-time"><b class="mono">0</b><span>차례</span><small class="kt-best"></small></div>
+    <small class="kt-foot">단순 계산 시연 · 재료 16개(이름은 예시), 한 사람이 재료 하나에 한 차례씩</small>
+  </div>
+  <p class="kt-end">이 어마어마한 속도 덕분에 <span class="hl">인터넷에 있는 모든 글</span>을 읽고 학습할 수 있게 됐습니다.</p>
+</section>
+
+<!-- 11 그 뒤 -->
+<section class="slide" id="heirs" data-title="트랜스포머의 후예">
+  <p class="kicker">논문이 대박이 나자</p>
+  <div class="gpt" data-nodrag>
+    <button class="gl" data-i="0"><b class="mono">G</b><span class="mono">Generative</span><small>생성형</small></button>
+    <button class="gl" data-i="1"><b class="mono">P</b><span class="mono">Pre-trained</span><small>사전 학습</small></button>
+    <button class="gl t" data-i="2"><b class="mono">T</b><span class="mono"><i class="hl">Transformer</i></span><small>트랜스포머</small></button>
+  </div>
+  <p class="gpt-cap">오늘날 우리가 쓰는 챗GPT의 GPT는 이 세 낱말의 약자입니다. <span class="hand">T가 바로 그것!</span></p>
+  <div class="tree">
+    <svg viewBox="0 0 860 560" aria-hidden="true">
+      <path class="br" d="M300 142C300 180 150 170 150 214"/><path class="br" d="M300 142C300 180 450 170 450 214"/>
+      <path class="br" d="M150 290C150 340 300 330 300 384"/><path class="br" d="M450 290C450 340 300 330 300 384"/>
+      <path class="br dash" d="M434 70C560 64 630 80 640 150"/><path class="br dash" d="M640 230C640 270 640 290 640 316"/>
+    </svg>
+    <div class="nd root"><b>트랜스포머</b><span class="mono">2017</span></div>
+    <div class="nd bert"><b class="mono">BERT</b><span>구글</span></div>
+    <div class="nd gptn"><b class="mono">GPT</b><span>오픈AI</span></div>
+    <div class="nd era"><b>생성형 AI 시대의 포문</b></div>
+    <div class="nd side s1"><b>캐릭터.AI</b><span>AI로 가상의 친구를</span></div>
+    <div class="nd side s2"><b>코히어 <i class="mono">Cohere</i></b><span>기업용 AI</span></div>
+    <p class="tree-h hand">연구원들은 각자 새로운 길로</p>
+  </div>
+  <div class="thanks">
+    <p class="th-old">“옵티머스 프라임, 지구를 지켜줘서 고마워요!”<i></i></p>
+    <p class="th-new">“고마워, <span class="hl">트랜스포머</span>! 네 덕분에 세상이 달라지고 있어!”</p>
+  </div>
+</section>
+
+<!-- 12 마지막 -->
+<section class="slide" id="end" data-title="쪽지를 닫으며">
+  <p class="kicker">7장을 덮으며</p>
+  <h2 class="end-title">구글의 8명이 바꾼 것 중,<br>당신에게 가장 크게 와닿는 것은?</h2>
+  <div class="vote" data-nodrag><button class="vb" data-v="a"><b>어텐션</b><span>중요한 것끼리 잇는 눈</span></button><button class="vb" data-v="p"><b>병렬 처리</b><span>한꺼번에 해치우는 손</span></button></div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><i class="mt"></i><b>자연어 처리의 벽</b>어순, 예외, 여러 뜻. 규칙만으로는 사람의 말을 다 담지 못했고, 긴 문장에서 길을 잃었다.</div>
+    <div class="note"><i class="mt"></i><b>셀프 어텐션</b>문장 전체를 한꺼번에 보고, 낱말끼리 연관 점수를 매겨 중요한 것에 형광펜을 친다.</div>
+    <div class="note"><i class="mt"></i><b>병렬 처리, 그리고 GPT</b>수십 명의 요리사처럼 동시에. 그 위에서 BERT와 GPT가 태어났다.</div>
+  </div>
+  <a class="next-note note" href="../ch08/"><small>다음 쪽지 · 8장</small><b>한 문장이 AI를 깨운다 : 프롬프트가 중요한 진짜 이유</b><span class="mono">8장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch07.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
