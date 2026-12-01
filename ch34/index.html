@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>34장. 오픈소스 AI의 두 얼굴 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 34장을 직접 만져 보며 읽는 인터랙티브 슬라이드. AI를 풀어 주면 누가 고쳐 주는지 돌려 보고, 민감한 문서를 담장 안에서 처리하고, 오픈소스 AI 시장이 매년 불어나는 계산과 ‘오픈 가중치’의 레시피 상자를 열어 봅니다.">
+<meta property="og:title" content="34장. 오픈소스 AI의 두 얼굴 : 라마와 미스트랄이 바꾼 것들">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 6 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch34.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 6</b> AI 산업 지형도</p>
+  <img class="ill cv-ill" src="img/cover.webp" alt="광장의 긴 탁자 위에 펼친 레시피 공책에서 쪽들이 날아올라, 저마다의 작업대에서 요리하는 사람들에게 퍼져 간다. 먼 뒤쪽에는 무거운 상자를 지고 가파른 계단을 오르는 사람">
+  <svg class="cv-fly" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h1 class="cv-title typed caret" data-type="오픈소스\nAI의\n{두 얼굴}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>34</b>장</span></div>
+  <p class="cv-sub">라마와 미스트랄이 바꾼 것들</p>
+  <p class="hand cv-hand">공책을 건드리면 레시피가 퍼져 나갑니다</p>
+  <p class="cv-count mono"><b>0</b> 쪽 퍼짐</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>그림 속 공책 위로 마우스를 움직여 보세요 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 공짜 점심 -->
+<section class="slide" id="lunch" data-title="공짜 점심">
+  <p class="kicker">맛집의 비밀 레시피가 갑자기 인터넷에 공개된다면?</p>
+  <h2 class="lu-title">공짜 점심 같은 건<br><em>없다</em>?</h2>
+  <figure class="lu-por p1"><img class="ill" src="img/por_friedman.webp" alt="밀턴 프리드먼을 그린 손그림 초상"><figcaption>밀턴 프리드먼<span class="mono">Milton Friedman</span><small>경제학자</small></figcaption></figure>
+  <div class="lu-bub b1 note"><i class="mt sky"></i><b>“공짜 점심 같은 건 없다”</b>호언장담했지만 —</div>
+  <svg class="lu-tray" viewBox="0 0 640 420" aria-hidden="true">
+    <path class="tr" d="M40 250C40 232 54 222 74 222H566C586 222 600 232 600 250L582 330C578 346 566 352 550 352H90C74 352 62 346 58 330Z"/>
+    <path class="pl" d="M150 262C150 234 220 214 320 214S490 234 490 262 420 306 320 306 150 290 150 262Z"/>
+    <g class="bk"><path d="M226 150H414V262H226Z"/><path d="M320 150V262"/><path d="M244 176H302M244 200H302M244 224H290M338 176H396M338 200H396M338 224H384"/></g>
+    <text class="lm" x="320" y="136" text-anchor="middle">라마 · 공짜</text>
+    <g class="tag"><path class="tg" d="M432 92L560 64L578 140L450 168Z"/><circle cx="452" cy="112" r="7"/><path class="st" d="M452 112C430 120 410 140 396 160"/><text x="512" y="126" text-anchor="middle" transform="rotate(-12 512 120)">수조 원</text></g>
+  </svg>
+  <p class="lu-cap"><b class="mono">2024</b>년, IT 업계에서는 이보다 훨씬 더 황당한 일이 벌어졌습니다.</p>
+  <figure class="lu-por p2"><img class="ill" src="img/por_zuckerberg.webp" alt="마크 저커버그를 그린 손그림 초상"><figcaption>마크 저커버그<span class="mono">Mark Zuckerberg</span><small>메타</small></figcaption></figure>
+  <div class="lu-bub b2 note"><i class="mt"></i><b>“가져다 쓰세요”</b><span class="hl">수조 원을 들여 만든 최첨단 AI 모델</span>인 <b class="nm">라마</b>를 전 세계에 그냥 풀어 버렸습니다.</div>
+  <p class="hand lu-hand">가격표가 떨어졌다!</p>
+</section>
+
+<!-- 03 메타의 본질 -->
+<section class="slide" id="sneer" data-title="메타의 본질">
+  <p class="kicker">저커버그의 참신한 도전 · 메타가 AI를 공짜로 푼 이유</p>
+  <p class="sn-lead">처음 메타가 오픈소스로 AI를 풀기 시작하자, 실리콘밸리의 반응은 <b>싸늘했습니다</b>.</p>
+  <blockquote class="sn-q"><span class="q">“</span>저커버그가 드디어 메타버스에 이어<br>또 <span class="sn-money">돈을 버리기로</span> 했구나<span class="q">”</span><svg class="sn-strike" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 38C120 22 260 44 380 26S540 30 594 20"/></svg></blockquote>
+  <p class="hand sn-hand">하지만 하버드를 중퇴한 게<br>공부를 못해서가 아니니까요</p>
+  <img class="ill sn-ill" src="img/playground.webp" alt="미끄럼틀과 그네가 있는 큰 놀이터에서 사람들이 놀고, 가장자리에서 공구 상자를 든 사람들이 놀이 기구를 고치고 있다">
+  <div class="sn-core note"><i class="mt sky"></i><small class="mono">메타의 본질</small><b>AI를 파는 회사가 아니다</b><p><span class="hl">페이스북과 인스타그램</span>이라는 거대한 놀이터를 운영하며 <span class="hl">광고 수익</span>을 올리는 회사</p></div>
+  <div class="sn-think"><svg viewBox="0 0 760 300" preserveAspectRatio="none" aria-hidden="true"><path d="M60 40C60 22 74 10 92 10H668C686 10 700 22 700 40V214C700 232 686 244 668 244H200L120 292L140 244H92C74 244 60 232 60 214Z"/></svg><small>저커버그가 깨달은 것</small><p>“내가 만든 AI가 <b>표준</b>이 된다면, 전 세계의 개발자들이 알아서 <span class="hl">내 놀이터를 더 좋게 고쳐</span>주겠구나”</p></div>
+</section>
+
+<!-- 04 풀어 주면 -->
+<section class="slide" id="fly" data-title="풀어 주면 누가 고칠까">
+  <p class="kicker">‘공짜’의 계산 · 닫아 둘 때와 풀어 줄 때</p>
+  <h2 class="fl-title">풀어 주면<br>누가 <em>고쳐 줄까</em>?</h2>
+  <div class="fl" data-nodrag>
+    <svg class="fl-svg" viewBox="0 0 900 600"></svg>
+    <div class="fl-panel">
+      <div class="fl-tabs"><button class="ft" data-m="closed"><b>닫아 두기</b><span>사내 개발자만</span></button><button class="ft on" data-m="open"><b>풀어 주기</b><span>누구나 가져다 쓰게</span></button></div>
+      <div class="fl-btns"><button class="btn" data-act="run">▶ 1년 돌려 보기</button><button class="btn" data-act="reset">처음부터</button></div>
+      <div class="fl-read"><p><span>지난 주</span><b class="mono fl-wk">0</b><i>주</i></p><p><span>함께 고치는 개발자</span><b class="mono fl-dev">12</b><i>명</i></p><p><span>고쳐진 곳</span><b class="mono fl-fix">0</b><i>곳</i></p></div>
+      <svg class="fl-chart" viewBox="0 0 700 250"><path class="ax" d="M60 14V200H690"/><path class="ln lc" d=""/><path class="ln lo" d=""/><text x="0" y="22">고친 곳</text><text x="60" y="236">주 →</text><text class="end" x="690" y="236" text-anchor="end">52주</text><text class="tc" x="0" y="0"></text><text class="to" x="0" y="0"></text></svg>
+      <p class="fl-msg"></p>
+    </div>
+  </div>
+  <div class="fl-l4 note"><i class="mt"></i><small class="mono">2025 · 라마 4 시리즈</small><b>가성비의 끝판왕</b>엄밀한 의미의 오픈소스는 아닐지라도, <span class="hl">MoE 아키텍처</span>로 효율성을 극대화하며 오픈소스 AI 진영의 정점에 섰습니다.<i class="go">MoE는 33장에서</i></div>
+  <small class="fl-src">시연용 모형 · 개발자 수와 고칠 확률은 지어낸 값이고, 주마다 누가 고치는지는 이 화면에서 실제로 뽑아 셉니다</small>
+</section>
+
+<!-- 05 미스트랄 -->
+<section class="slide" id="mistral" data-title="미스트랄의 탄생">
+  <p class="kicker">유럽에서 불어온 신선한 바람 · 미스트랄의 탄생</p>
+  <h2 class="ms-title"><span class="mono">70</span>억이 <span class="mono">300</span>억을<br><em>가볍게</em> 누르다</h2>
+  <p class="ms-sea">미국이 라마라는 거대한 바다를 만들 때, 유럽에서는 <b>미스트랄 <span class="mono">Mistral</span></b>이라는 날카로운 바람이 불어왔습니다.</p>
+  <div class="ms-who">
+    <p class="ms-from">구글 딥마인드와 메타 출신의 세 명이 창립</p>
+    <p class="nm"><b>아르튀르 망슈</b><span class="mono">Arthur Mensch</span></p>
+    <p class="nm"><b>기욤 랑플</b><span class="mono">Guillaume Lample</span></p>
+    <p class="nm"><b>티모테 라크루아</b><span class="mono">Timothée Lacroix</span></p>
+  </div>
+  <div class="ms-date"><b class="mono">2023.9</b><span>첫 AI 모델 출시</span></div>
+  <div class="ms-piles" data-nodrag>
+    <svg class="ms-svg" viewBox="0 0 1000 600"></svg>
+    <p class="ms-key"><i></i>한 점 = 파라미터 <b class="mono">1억</b> 개</p>
+  </div>
+  <p class="hand ms-hand">덩치는 약 4.3분의 1</p>
+  <small class="ms-src">점의 수는 책의 파라미터 수(70억 · 300억) 그대로 · 4.3분의 1은 단순 계산 · 책은 성능 점수를 밝히지 않아 그리지 않았습니다</small>
+</section>
+
+<!-- 06 내 땅에 지은 집 -->
+<section class="slide" id="home" data-title="AI 주권">
+  <p class="kicker">AI 주권 <span class="mono">AI Sovereignty</span> · EU의 AI 모델로 자리매김한 미스트랄</p>
+  <h2 class="hm-title">내 땅에 지은 집과<br>남의 집 <em>월세</em></h2>
+  <img class="ill hm-ill" src="img/house.webp" alt="왼쪽에는 자기 땅에 직접 지은 작은 집과 열쇠를 든 주인, 오른쪽에는 상자를 들고 큰 건물의 셋방으로 들어가는 세입자">
+  <div class="hm-c c0 note"><i class="mt sky"></i><small>남의 집에 월세로</small><p><b class="mono">챗GPT</b>가 <span class="hl">미국 서버</span>에, <b class="mono">라마</b>가 <span class="hl">캘리포니아 클라우드</span>에 데이터를 쌓는 동안</p></div>
+  <div class="hm-c c1 note"><i class="mt"></i><small>내 땅에 지은 집</small><p>“유럽의 데이터는 <span class="hl">유럽 안에서</span> 처리되어야 한다”<br>— EU의 AI 규제 흐름과 절묘하게 박자를 맞춘 등장</p></div>
+  <div class="hm-stamp"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><small>미스트랄이 기업들에게 던진 메시지</small><b>“당신만의 지능을<br>직접 소유하라”</b></div>
+  <p class="hand hm-hand">‘AI 주권’이라는 담론을 대표하는<br>EU의 AI 모델</p>
+</section>
+
+<!-- 07 동양의 폭풍 -->
+<section class="slide" id="east" data-title="Qwen과 GLM">
+  <p class="kicker">동양에서 불어오는 거대한 폭풍 · Qwen과 GLM의 등장</p>
+  <h2 class="ea-title">파도는 동양에서<br><em>더 크게</em></h2>
+  <div class="ea-card qw" data-nodrag>
+    <i class="mt sky"></i>
+    <p class="ea-who">알리바바 · <span class="mono">Qwen</span></p>
+    <h3>쿠웬</h3>
+    <p class="ea-tag">다재다능한 <span class="hl">팔방미인</span></p>
+    <svg class="ea-orbit" viewBox="0 0 560 360" aria-hidden="true"></svg>
+    <p class="ea-ko"><b>한국어</b>를 포함한 다국어 능력이 매우 뛰어나 — 별도의 한국어 학습이 없어도 제대로 응답하고 뉘앙스를 이해합니다. 한국 스타트업이 한국형 모델을 만들 때 <span class="hl">가장 선호하는 기초 모델</span> 중 하나.</p>
+  </div>
+  <div class="ea-card glm" data-nodrag>
+    <i class="mt"></i>
+    <p class="ea-who">지푸 AI · <span class="mono">Zhipu AI</span> · 칭화대 스타트업으로 시작</p>
+    <h3><span class="mono">GLM</span></h3>
+    <p class="ea-tag"><span class="hl">추론의 정석</span></p>
+    <svg class="ea-tree" viewBox="0 0 560 300" aria-hidden="true"></svg>
+    <p class="ea-ko">복잡한 논리 구조를 파악하는 데 탁월 — 최근 공개된 <b class="mono">GLM-4</b> 시리즈는 오픈소스임에도 유료 모델인 <b class="mono">GPT-4</b> 성능에 <span class="hl">육박한다</span>는 평가를 받았습니다.</p>
+  </div>
+  <p class="ea-foot">딥씨크 못지않은 <span class="hl">소프트웨어 최적화라는 마법</span>으로 한계를 극복하고 있는 것이 중국의 오픈소스 AI 모델들입니다. <small>(33장)</small></p>
+  <p class="hand ea-hand">소름 끼칠 정도의 약진</p>
+</section>
+
+<!-- 08 각축전 -->
+<section class="slide" id="match" data-title="저마다의 장점">
+  <p class="kicker">유럽과 미국, 아시아 · 저마다의 장점으로 벌이는 각축전</p>
+  <h2 class="mt-title">이 일엔<br><em>어느 모델</em>?</h2>
+  <div class="mc" data-nodrag>
+    <div class="mc-deck"></div>
+    <div class="mc-bins">
+      <div class="mc-bin" data-k="llama"><small>메타 · 미국</small><b>라마</b><span class="mono">Llama</span><p class="got"></p></div>
+      <div class="mc-bin" data-k="mistral"><small>미스트랄 · 유럽</small><b>미스트랄</b><span class="mono">Mistral</span><p class="got"></p></div>
+      <div class="mc-bin" data-k="qwen"><small>알리바바 · 중국</small><b>쿠웬</b><span class="mono">Qwen</span><p class="got"></p></div>
+      <div class="mc-bin" data-k="glm"><small>지푸 AI · 중국</small><b><span class="mono">GLM</span></b><span class="mono">GLM</span><p class="got"></p></div>
+    </div>
+    <div class="mc-side"><p class="mc-score"><b class="mono">0</b><span>/ 8 맞음</span></p><p class="mc-msg">위의 카드를 끌어 알맞은 모델에 놓으세요.</p><button class="btn" data-act="reset">다시 섞기</button></div>
+  </div>
+  <p class="hand mc-hand">카드를 끌어다 놓아 보세요</p>
+  <small class="mc-src">정답은 모두 이 장 본문의 설명 · 모델의 성격을 옮긴 것이며 성능 순위가 아닙니다</small>
+</section>
+
+<!-- 09 담장 안에서 -->
+<section class="slide" id="wall" data-title="지능 자립">
+  <p class="kicker">시장의 지각변동 · 지능의 외주가 아니라 지능 자립으로</p>
+  <h2 class="wl-title">민감한 문서는<br>담장 <em>밖으로</em> 못 나간다</h2>
+  <div class="wl" data-nodrag>
+    <svg class="wl-svg" viewBox="0 0 1160 600"></svg>
+    <div class="wl-docs"></div>
+  </div>
+  <div class="wl-side">
+    <div class="wl-tabs"><button class="wt on" data-c="law">미국의 대형 로펌</button><button class="wt" data-c="bank">한국의 금융권</button></div>
+    <p class="wl-story"></p>
+    <div class="wl-read"><p><span>AI로 처리한 문서</span><b class="mono r-ai">0</b></p><p class="bad"><span>담장 밖으로 나간 민감 문서</span><b class="mono r-out">0</b></p><p><span>AI 도움 없이 남은 문서</span><b class="mono r-left">6</b></p></div>
+    <div class="wl-btns"><button class="btn" data-act="install">사내 서버에 오픈소스 모델 들이기</button><button class="btn" data-act="reset">처음부터</button></div>
+    <p class="wl-msg"></p>
+  </div>
+  <small class="wl-src">시연용 · 문서는 지어낸 예시이며, 끌어다 놓은 문서가 담장을 넘었는지는 이 화면에서 실제로 셉니다</small>
+</section>
+
+<!-- 10 어깨 위에서 -->
+<section class="slide" id="vertical" data-title="버티컬 AI">
+  <p class="kicker">버티컬 AI 스타트업의 전성기를 연 것도 오픈소스 모델 덕분</p>
+  <h2 class="vt-title">거인의 <em>어깨</em> 위에서</h2>
+  <img class="ill vt-ill" src="img/shoulders.webp" alt="땅에 앉은 커다란 돌 거인의 어깨와 팔 위에 작은 법률 사무소, 진료소, 공장이 지어져 있고 사람들이 사다리를 오른다">
+  <div class="vt-tags"><span>법률</span><span>의료</span><span>제조</span></div>
+  <p class="vt-desc">특정 도메인에 특화된 지식을 가진 작은 회사들이, <span class="hl">거대한 오픈소스 모델의 어깨 위에</span> 올라타서 자신들만의 정교한 서비스를 만들고 있습니다.</p>
+  <div class="vt-q">
+    <p class="old"><small>이제까지의 경쟁</small><span>누가 더 <b>큰 모델</b>을 만들었는가<svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 34C120 20 250 42 380 26S540 34 596 22"/></svg></span></p>
+    <p class="new"><small>이제의 싸움</small><span>누가 오픈소스를 활용해<br><em>고객의 문제</em>를 잘 해결하는가</span></p>
+  </div>
+</section>
+
+<!-- 11 130조의 영토 -->
+<section class="slide" id="market" data-title="130조의 영토">
+  <p class="kicker">130조의 영토 · 숫자가 말하는 오픈소스의 미래</p>
+  <h2 class="mk-title">해마다<br><em>불어나는</em> 영토</h2>
+  <div class="mk" data-nodrag>
+    <svg class="mk-svg" viewBox="0 0 1100 620"></svg>
+    <div class="mk-ctl">
+      <p class="mk-rl">매년 성장률 <b class="mono">35%</b></p>
+      <div class="mk-track"><i class="mk-fill"></i><i class="mk-bk"></i><button class="mk-knob" aria-label="성장률"></button></div>
+      <p class="mk-ends mono"><span>10%</span><span>50%</span></p>
+      <div class="mk-btns"><button class="btn" data-act="play">▶ 한 해씩 키우기</button></div>
+    </div>
+    <div class="mk-read"><p><span>2032년</span><b class="mono mk-out">0</b><i>억 달러</i></p><p class="x"><span>1,000억 달러를 처음 넘는 해</span><b class="mono mk-y">—</b></p></div>
+  </div>
+  <div class="mk-book note"><i class="mt sky"></i><small>조사기관들에 따르면</small>전 세계 오픈소스 AI 모델 시장규모는 <b class="mono">2024</b>년 약 <span class="hl">150억 달러(약 20조 원)</span>. 매년 <span class="hl">35%가 넘는</span> 폭발적인 성장을 거듭해 <b class="mono">2032</b>년에는 <span class="hl">1,000억 달러(약 130조 원)</span>를 돌파할 것으로 예측합니다.</div>
+  <p class="hand mk-hand">주황 조각 = 그해 새로 불어난 몫</p>
+  <small class="mk-src">막대는 책의 숫자(2024년 150억 달러, 매년 성장률)로 한 단순 계산이며 예측이 아닙니다</small>
+</section>
+
+<!-- 12 공유된 지능 -->
+<section class="slide" id="hub" data-title="공유된 지능">
+  <p class="kicker">단순히 소프트웨어 판매량이 늘어나는 것이 아니다</p>
+  <h2 class="hb-title"><span class="mono">200</span>만 개가 넘는<br><em>공유된 지능</em></h2>
+  <div class="hb-field"><canvas width="1000" height="520"></canvas><p class="hb-cnt"><b class="mono">0</b><span>개의 오픈소스 AI 모델</span></p><p class="hb-key"><i></i>한 점 = 모델 <b class="mono">1,000</b>개</p></div>
+  <p class="hb-hf">AI 개발자들의 성지로 자리 잡은 <b>허깅페이스 <span class="mono">Hugging Face</span></b> — 매일 <span class="hl">수만 명의 개발자</span>가 이 공유된 지능을 더욱 날카롭게 다듬고 있습니다.</p>
+  <div class="hb-eco">
+    <p class="hb-eh">거대한 오픈소스 AI 생태계</p>
+    <div class="hb-l l0"><b>오픈소스 모델</b><span>지능 그 자체</span></div>
+    <div class="hb-l l1"><b>전용 AI 인프라</b><span>모델을 구동하기 위한</span></div>
+    <div class="hb-l l2"><b>최적화 컨설팅</b><span>이를 최적화하는</span></div>
+    <div class="hb-l l3"><b>산업별 응용서비스</b><span>산업별로 특화된</span></div>
+  </div>
+  <small class="hb-src">점은 모델 수(200만 개)를 1,000개씩 묶은 그림 · 깜박이는 점은 다듬는 손길을 나타낸 연출입니다</small>
+</section>
+
+<!-- 13 두 얼굴 -->
+<section class="slide" id="faces" data-title="두 얼굴">
+  <p class="kicker">오픈소스의 한계와 미래 · 모든 경쟁은 소비자에게 이롭다</p>
+  <h2 class="fc-title">같은 사실의<br><em>두 얼굴</em></h2>
+  <div class="fc" data-nodrag>
+    <div class="coin" data-i="0"><div class="cn">
+      <div class="fa f"><small>앞면</small><b>누구나<br>가져다 쓸 수 있다</b><p>라마와 미스트랄, 쿠웬과 <span class="mono">GLM</span> — 지능을 공유하는 가치</p></div>
+      <div class="fa k"><small>뒷면</small><b>그만큼 품질 관리가<br>불균일할 때가 있다</b><p>누구나 가져다 쓸 수 있는 만큼</p></div>
+    </div></div>
+    <div class="coin" data-i="1"><div class="cn">
+      <div class="fa f"><small>앞면</small><b>내 서버에서<br>직접 소유한다</b><p>개인정보와 주권을 지키는 거버넌스</p></div>
+      <div class="fa k"><small>뒷면</small><b>직접 서버를 구축하고<br>배포해야 한다</b><p>기술적 자산이 부족한 중소기업이나 개인에게는 여전히 <span class="hl">높은 문턱</span></p></div>
+    </div></div>
+  </div>
+  <p class="hand fc-hand">동전을 좌우로 끌어 뒤집어 보세요</p>
+  <div class="fc-river note"><i class="mt sky"></i><small>그럼에도 불구하고</small><b>거스를 수 없는 거대한 강물</b><p>수천 개의 연구소가 <span class="hl">라마의 뼈대 위에</span> 창의적인 살을 붙여 커스텀 모델을 쏟아내고, 미스트랄이 유럽에서 중심을 잡아 주며 <span class="hl">든든한 거버넌스의 방패</span>가 되어 줍니다.</p><p class="end">경쟁의 끝에 기다리는 것 — <b class="in">소비자의 선택권</b>과 <b class="in">AI의 비용 절감</b></p></div>
+  <p class="fc-air">AI가 <em>공기</em>처럼 흔해지고, <em>물</em>처럼 당연해지는 시대</p>
+</section>
+
+<!-- 14 리눅스 -->
+<section class="slide" id="linux" data-title="리눅스">
+  <p class="kicker">1일 1AI · 오픈소스 : ‘공짜’의 경제학</p>
+  <div class="lx-def note"><i class="mt"></i><small>오픈소스란</small>소프트웨어의 <b class="in">소스 코드</b>를 누구에게나 공개하여, 누구나 자유롭게<div class="lx-free"><span>사용</span><span>수정</span><span>배포</span></div>할 수 있게 하는 방식</div>
+  <img class="ill lx-por" src="img/por_torvalds.webp" alt="리누스 토르발스를 그린 손그림 초상">
+  <h2 class="lx-name">리누스 토르발스</h2>
+  <p class="lx-en mono">Linus Torvalds</p>
+  <p class="lx-who"><b class="mono">1991</b>년, 핀란드의 대학생이 만든 <b>리눅스 <span class="mono">Linux</span></b> 운영체제</p>
+  <p class="lx-hist">오픈소스의 역사는 AI보다 훨씬 오래되었습니다. 전 세계 개발자들이 <span class="hl">무상으로 기여하여</span> 발전시킨 대표적인 성공 사례.</p>
+  <div class="lx-grid"><svg viewBox="0 0 520 520" aria-hidden="true"></svg><p class="lx-pct"><span>전 세계 서버의 약</span><b class="mono">0</b><i>%</i></p></div>
+  <div class="lx-uses"><span>안드로이드 스마트폰의 기반 운영체제</span><span>구글, 아마존, 메타 등 빅테크 서버 대부분</span></div>
+  <small class="lx-src">한 칸 = 서버 100대 중 1대를 나타낸 그림 · 비율(약 90%)은 책의 숫자</small>
+</section>
+
+<!-- 15 레시피 상자 -->
+<section class="slide" id="recipe" data-title="오픈 가중치">
+  <p class="kicker">1일 1AI · AI 분야의 ‘오픈소스’는 전통적인 오픈소스와 조금 다르다</p>
+  <h2 class="rc-title">레시피는 주고,<br><em>재료</em>는 감춘다</h2>
+  <div class="rc" data-nodrag>
+    <div class="rc-tabs"><button class="rt" data-k="linux"><small>전통적인 오픈소스</small><b>리눅스</b></button><button class="rt on" data-k="llama"><small>메타</small><b>라마</b></button><button class="rt" data-k="ds"><small>33장</small><b>딥씨크</b></button></div>
+    <svg class="rc-svg" viewBox="0 0 1120 500"></svg>
+  </div>
+  <div class="rc-verdict note"><i class="mt sky"></i><small class="mono rc-vk"></small><b class="rc-vb"></b><p class="rc-vp"></p></div>
+  <small class="rc-src">상자 칸은 책의 설명을 레시피에 빗댄 그림 · ‘?’는 책이 밝히지 않은 칸입니다</small>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="34장을 덮으며">
+  <p class="kicker">34장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">당신의 회사라면, 지능을<br><em>빌려 쓸까, 소유할까</em>?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>빌려 쓴다</b><span>남의 서버의 AI를 구독한다</span></button>
+    <button class="vb" data-v="1"><b>직접 소유한다</b><span>오픈소스 모델을 내 서버에</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>공짜 점심의 계산</b>메타는 수조 원짜리 라마를 풀어 표준을 노렸다. 전 세계의 개발자가 놀이터를 고쳐 준다.</div>
+    <div class="note"><b>지능 자립</b>미스트랄의 AI 주권, 쿠웬과 GLM의 약진, 담장 안의 로펌과 금융권, 어깨 위의 버티컬 AI.</div>
+    <div class="note"><b>두 얼굴, 하나의 강물</b>품질의 불균일과 배포의 문턱에도, 결국 소비자의 선택권과 비용 절감으로.</div>
+  </div>
+  <a class="next-note note" href="../ch35/"><small>다음 쪽지 · 35장</small><b>대한민국 AI의 미래 : 소버린 AI라는 이름의 양날의 검</b><span class="mono">35장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch34.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
