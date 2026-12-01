@@ -23,7 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23EC6337'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{--paper:#FFF6F3;--card:#FFFFFF;--ink:#32378C;--soft:#666BA6;--red:#EC6337;--lamp:#FFD27A;--hair:rgb(50 55 140 / .18);
@@ -59,12 +59,11 @@ h1 .caret{display:inline-block;width:.08em;height:.9em;margin-left:.06em;backgro
 .decks{padding:clamp(30px,5vw,60px) 0 0}
 .deck-grid{display:grid;gap:26px;margin-top:28px;grid-template-columns:repeat(3,1fr)}
 .deck-grid.one{grid-template-columns:1fr}
-/* 카드는 그 PART 덱의 색·서체를 미리 보여 준다(PART 1 = 문틈의 쪽지, PART 2 = 연구 노트) */
+/* 카드는 덱의 「연구 노트」 모눈종이를 미리 보여 준다(모든 PART 공통) */
 .deck{--c-bg:#fff;--c-ink:var(--ink);--c-acc:var(--red);--c-pic:#fff;--c-title:var(--sans);
   display:flex;flex-direction:column;background:var(--c-bg);color:var(--c-ink);text-decoration:none;position:relative;
   border:2px solid var(--c-ink);box-shadow:10px 10px 0 var(--c-acc);transition:translate .2s,box-shadow .2s}
-.deck.p1{--c-bg:#F7F2E8;--c-ink:#17130F;--c-acc:#E23D1F;--c-pic:#F7F2E8;--c-title:'Hahmlet','Noto Serif KR',serif}
-.deck.p2{--c-pic:#fff linear-gradient(rgb(143 160 216 / .35) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgb(143 160 216 / .35) 1px,transparent 1px) 0 0/28px 28px}
+.deck{--c-pic:#fff linear-gradient(rgb(143 160 216 / .35) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgb(143 160 216 / .35) 1px,transparent 1px) 0 0/28px 28px}
 .deck:hover{translate:-4px -4px;box-shadow:16px 16px 0 var(--c-acc)}
 .deck .pic{background:var(--c-pic);overflow:hidden;aspect-ratio:3/2;position:relative;border-bottom:2px solid var(--c-ink)}
 .deck .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
@@ -194,7 +193,7 @@ footer kbd{font:700 13px var(--mono);border:1.5px solid var(--soft);padding:1px 
 
   <footer>
     슬라이드 안에서 <kbd>→</kbd> <kbd>←</kbd> 로 넘기고, <kbd>F</kbd> 로 전체 화면. 휴대폰에서는 가로 화면을 권합니다.<br>
-    슬라이드 삽화는 AI로 생성한 그림입니다(PART 1은 2도 인쇄풍, PART 2는 펜 선 손그림). 실존 인물은 사진이 아닌 손그림 초상으로만 그렸습니다. 책 표지와 서지 정보의 출처는 골든래빗입니다.
+    슬라이드 삽화는 AI로 생성한 펜 선 손그림입니다. 실존 인물은 사진이 아닌 손그림 초상으로만 그렸습니다. 책 표지와 서지 정보의 출처는 골든래빗입니다.
   </footer>
 </div>
 <a class="float-buy" href="#buy" id="float-buy">책 구매 안내 ↓</a>
@@ -203,14 +202,20 @@ footer kbd{font:700 13px var(--mono);border:1.5px solid var(--soft);padding:1px 
 (() => {
   // 완성된 장 — 새 장을 추가할 때 여기에 한 줄을 더한다
   const DECKS = [
-    { n: 1, href: 'ch01/', img: 'ch01/img/corridor.webp', count: 16, blurb: '튜링, 에니그마, 이미테이션 게임, 그리고 학습하는 기계.' },
-    { n: 2, href: 'ch02/', img: 'ch02/img/mainframe_cards.webp', count: 16, blurb: 'IF-THEN 규칙, 마이신, 암묵지, 그리고 스스로 규칙을 찾는 머신러닝.' },
-    { n: 3, href: 'ch03/', img: 'ch03/img/cover_tree.webp', count: 16, blurb: '두 번의 겨울과 세 번의 봄, 엘리자, 전문가 시스템, 그리고 존 매카시.' },
+    { n: 1, href: 'ch01/', img: 'ch01/img/cover.webp', count: 16, blurb: '튜링, 에니그마, 이미테이션 게임, 그리고 학습하는 기계.' },
+    { n: 2, href: 'ch02/', img: 'ch02/img/cover.webp', count: 16, blurb: 'IF-THEN 규칙, 마이신, 암묵지, 그리고 스스로 규칙을 찾는 머신러닝.' },
+    { n: 3, href: 'ch03/', img: 'ch03/img/cover.webp', count: 16, blurb: '두 번의 겨울과 세 번의 봄, 엘리자, 전문가 시스템, 그리고 존 매카시.' },
     { n: 4, href: 'ch04/', img: 'ch04/img/cover.webp', count: 16, blurb: '피츠와 맥컬록의 0과 1 뉴런, 로젠블랫의 퍼셉트론, XOR, 그리고 역전파.' },
     { n: 5, href: 'ch05/', img: 'ch05/img/cover.webp', count: 15, blurb: '토큰으로 썰고 번호 붙이기, 컨텍스트 윈도우, 파라미터, 그리고 전문가 혼합.' },
     { n: 6, href: 'ch06/', img: 'ch06/img/cover.webp', count: 16, blurb: '1만 시간의 법칙과 미엘린, 보상으로 길을 배우는 강화학습, 그리고 GPU.' },
     { n: 7, href: 'ch07/', img: 'ch07/img/cover.webp', count: 12, blurb: '규칙의 벽, Attention is All You Need, 셀프 어텐션과 병렬 처리.' },
     { n: 8, href: 'ch08/', img: 'ch08/img/cover.webp', count: 16, blurb: '대리석 안의 천사, 프롬프트의 다섯 가지 재료, 그리고 요슈아 벤지오.' },
+    { n: 9, href: 'ch09/', img: 'ch09/img/cover.webp', count: 14, blurb: '확률적 앵무새, 왕 − 남자 + 여자, 1,536차원의 우주, 그리고 벡터 데이터베이스.' },
+    { n: 10, href: 'ch10/', img: 'ch10/img/cover.webp', count: 15, blurb: '텍스트의 감옥, 하나의 좌표계, 크로스 어텐션, 그리고 CLIP과 제로샷.' },
+    { n: 11, href: 'ch11/', img: 'ch11/img/cover.webp', count: 15, blurb: '지식의 절벽, 디지털 사서, 청킹과 리랭킹, 그리고 환각.' },
+    { n: 12, href: 'ch12/', img: 'ch12/img/cover.webp', count: 14, blurb: '연습장에 적어 가며, 단계별로 생각해봐 한 문장, 다수결, 그리고 사고의 나무.' },
+    { n: 13, href: 'ch13/', img: 'ch13/img/cover.webp', count: 16, blurb: '파운데이션 모델, 천재에게 전공을, LoRA 포스트잇, 그리고 파국적 망각.' },
+    { n: 14, href: 'ch14/', img: 'ch14/img/cover.webp', count: 16, blurb: '천식의 역설, 화이트박스와 블랙박스, 회로 추적, 그리고 ‘왜?’라고 물을 권리.' },
   ];
   const PARTS = [
     ['기계는 정말 인간처럼 생각할 수 있을까?', [
@@ -286,7 +291,7 @@ footer kbd{font:700 13px var(--mono);border:1.5px solid var(--soft);padding:1px 
     if (reduce) { draw(fr[fr.length - 1]); return; }
     const id = setInterval(() => { draw(fr[k++]); if (k >= fr.length) clearInterval(id); }, 55);
   };
-  (document.fonts && document.fonts.load ? document.fonts.load('900 40px Hahmlet', plain) : Promise.resolve()).then(start, start);
+  (document.fonts && document.fonts.load ? document.fonts.load('900 40px "Pretendard Variable"', plain) : Promise.resolve()).then(start, start);
 
   const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: 0.12 });
   document.querySelectorAll('.rise').forEach((el) => io.observe(el));
