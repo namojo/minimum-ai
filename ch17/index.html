@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17장. 인터넷 없이도 AI가 작동한다 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 17장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 질문의 왕복 여행을 끊어 보고, 판단을 기다리는 차를 달려 보고, GPU에서 쓸데없는 기능을 걷어내 NPU를 만들어 봅니다.">
+<meta property="og:title" content="17장. 인터넷 없이도 AI가 작동한다 : 온디바이스 AI와 에지 컴퓨팅의 시대">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 4 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch17.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 4</b> 지능, 마침내 몸을 입고 현실로 걸어 나오다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="낯선 외국 골목의 갈림길에서 배낭을 멘 여행자가 스마트폰을 내려다본다. 폰 위에서 작은 칩이 주황빛으로 빛나고, 멀리 하늘의 구름으로 이어지는 점선은 끊겨 있다"></div>
+  <svg class="cv-fx" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h1 class="cv-title typed caret" data-type="인터넷 없이도\nAI가 {작동한다}"></h1>
+  <p class="cv-sub">온디바이스 AI와 에지 컴퓨팅의 시대</p>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>17</b>장</span></div>
+  <p class="hand cv-hand">신호는 끊겼는데, 폰 속 칩은 아직 생각 중 →</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>폰 위의 칩에 마우스를 올려 보세요 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 질문의 긴 여행 -->
+<section class="slide" id="trip" data-title="질문의 긴 여행">
+  <p class="kicker">해외여행 중에 인터넷이 뚝 끊겨 당황했던 기억, 없으신가요?</p>
+  <h2 class="h-l tr-title">질문 하나의<br><em>긴 여행</em></h2>
+  <svg class="tr-map" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="tr-sea" d="M640 760q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0M700 800q30-16 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0"/>
+    <path class="tr-out" pathLength="1" d="M470 520C640 250 1080 170 1420 450"/>
+    <path class="tr-back" pathLength="1" d="M1420 560C1080 330 700 400 470 640"/>
+    <g class="tr-cut"><path d="M846 312l26 26M872 312l-26 26"/><path class="tr-gap" d="M820 296l16 40M884 292l-14 42"/></g>
+    <circle class="tr-pk" r="13" cx="-40" cy="-40"/>
+    <g class="tr-gpu"></g>
+  </svg>
+  <div class="tr-phone" data-nodrag>
+    <div class="ph-top"><i></i><span class="ph-sig mono">● ● ● ●</span></div>
+    <p class="ph-app">번역기</p>
+    <p class="ph-q">길을 잃었어요.<br>역은 어느 쪽인가요?</p>
+    <p class="ph-a"></p>
+  </div>
+  <img class="ill tr-dc" src="img/datacenter.webp" alt="길게 늘어선 서버 랙과 천장의 케이블 다발, 문이 열린 랙 안에 GPU 보드가 층층이 꽂힌 데이터센터">
+  <ol class="tr-legs">
+    <li class="l1"><b class="mono">①</b>내 폰을 떠나</li>
+    <li class="l2"><b class="mono">②</b>지구 반대편의 데이터센터로</li>
+    <li class="l3"><b class="mono">③</b>거대한 GPU들의 연산</li>
+    <li class="l4"><b class="mono">④</b>다시 돌아오는 긴 여행</li>
+  </ol>
+  <div class="tr-ctl" data-nodrag>
+    <div class="btnw"><button class="btn" data-act="send">질문 보내기</button></div>
+    <label class="sw"><input type="checkbox" class="tr-off"><i></i><span>인터넷 끊기</span></label>
+  </div>
+  <p class="tr-msg">‘질문 보내기’를 눌러 질문이 어디까지 다녀오는지 따라가 보세요.</p>
+  <p class="hand tr-hand">바다 건너, 지구 반대편까지!</p>
+  <small class="tr-src">번역 문장은 이 노트에서 만든 예시입니다.</small>
+  <div class="note tr-q"><i class="mt sky"></i>아무리 <span class="hl">빛의 속도</span>로 데이터가 오간다 해도, 거리가 주는 한계는 명확합니다.</div>
+</section>
+
+<!-- 03 판단을 기다리는 차 -->
+<section class="slide" id="car" data-title="판단을 기다리는 차">
+  <p class="kicker">1분 1초가 급한 자율주행차가 갑자기 인터넷이 끊겨 판단을 멈춘다면?</p>
+  <h2 class="cr-title">판단을 <em>기다리는</em> 동안에도<br>차는 달린다</h2>
+  <div class="cr-cards">
+    <div class="note cr-story t1"><i class="mt"></i><b>샌프란시스코, 정전</b>정전이 발생하자 <span class="hl">수천 대의 웨이모 자율주행차</span>들이 교차로에서 멈춰 버려, 도로 전체가 마비되는 사건이 있었습니다.</div>
+    <div class="note cr-split t2"><i class="mt sky"></i><b>그래서 일을 나눈다</b><p><span class="mono">차 안</span> 앞에 사람이 갑자기 나타났을 때의 긴급 판단 — 차량 내부의 에지 AI가 <span class="hl">밀리초 단위로</span></p><p><span class="mono">클라우드</span> 전체 교통 흐름 최적화, 지도 업데이트 같은 대규모 분석</p></div>
+  </div>
+  <div class="cr" data-nodrag>
+    <div class="cr-modes">
+      <button class="cm on" data-m="edge"><b>차 안에서 판단</b><span>에지 AI</span></button>
+      <button class="cm" data-m="cloud"><b>클라우드에 묻기</b><span>먼 데이터센터</span></button>
+      <button class="cm" data-m="off"><b>클라우드 · 끊김</b><span>인터넷이 끊긴다면</span></button>
+    </div>
+    <div class="cr-sl">
+      <label class="sl" data-k="v"><span>속도</span><input type="range" min="30" max="100" step="5" value="60"><output class="mono">60 km/h</output></label>
+      <label class="sl" data-k="lat"><span>클라우드 왕복</span><input type="range" min="0.1" max="1" step="0.05" value="0.5"><output class="mono">0.50 초</output></label>
+    </div>
+    <div class="btnw cr-go"><button class="btn" data-act="go">▶ 앞에 사람이 갑자기!</button></div>
+    <svg class="cr-road" viewBox="0 0 1680 330"></svg>
+    <div class="cr-out">
+      <p class="co co1"><span>판단을 기다리며 달린 거리</span><b class="mono">—</b></p>
+      <p class="co co2"><span>멈출 때까지 달린 거리</span><b class="mono">—</b></p>
+      <p class="cr-msg">모드를 고르고 ▶를 눌러 보세요. 화면은 실제보다 <b>2배 느리게</b> 흘러갑니다.</p>
+    </div>
+  </div>
+  <small class="cr-src">시연용 가정값 · 에지 판단 0.01초, 클라우드 왕복 지연은 손잡이 값, 제동 감속도 초속 7m씩. 판단 대기 거리 = 속도 × 지연 시간, 제동 거리 = 속도² ÷ (2 × 감속도)로 실제로 계산합니다.</small>
+</section>
+
+<!-- 04 내 사진은 어디로 -->
+<section class="slide" id="privacy" data-title="내 사진은 어디로">
+  <p class="kicker">여기에 개인정보 문제도 있습니다</p>
+  <h2 class="pv-title">나중에<br>알게 된다면<br><em>어떨까요?</em></h2>
+  <svg class="pv-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="pv-phone"><i></i><p>내 폰의 사진첩</p></div>
+  <div class="pv-srv"><b>외부 서버</b><span>분석을 위해 전송된 것들</span></div>
+  <div class="pv-bin"><b>AI 학습 자료</b><span class="mono">0건</span></div>
+  <p class="pv-a"><span class="hl">내 사생활이 담긴 사진들</span>이 분석을 위해 외부 서버로 전송된다거나,</p>
+  <p class="pv-b"><span class="hl">회사의 기밀 정보가 담긴 질문</span>이 AI 학습에 활용된다는 것을.</p>
+  <div class="pv-cracks">
+    <div class="note pk k1"><b class="mono">거리</b>지구 반대편까지 갔다 오는 왕복 여행</div>
+    <div class="note pk k2"><b class="mono">연결</b>인터넷이 끊기면 판단도 멈춘다</div>
+    <div class="note pk k3"><b class="mono">개인정보</b>내 정보가 밖으로 나간다</div>
+  </div>
+  <p class="hand pv-hand">클라우드 방식의 AI에는<br>이런 한계들이 분명히 존재합니다</p>
+</section>
+
+<!-- 05 종합병원과 구급상자 -->
+<section class="slide" id="clinic" data-title="종합병원과 구급상자">
+  <p class="kicker">▸ 종합병원과 구급상자 : 에지 컴퓨팅이 등장한 이유</p>
+  <h2 class="h-l cl-title">가벼운 상처에<br><em>종합병원</em> 갈 일은 없다</h2>
+  <img class="ill cl-ill" src="img/hospital.webp" alt="멀리 보이는 커다란 도시 종합병원과, 앞쪽 길바닥에 열려 있는 작은 구급상자">
+  <div class="note cl-c c1"><i class="mt sky"></i><small class="mono">CLOUD</small><b>클라우드 컴퓨팅<br>= 대도시의 종합병원</b>모든 장비를 갖춰 복잡한 수술이나 정밀 검사에는 최고. 하지만 가벼운 찰과상에도 <span class="hl">왕복 몇 시간에 대기 시간까지</span>.</div>
+  <div class="note cl-c c2"><i class="mt"></i><small class="mono">EDGE</small><b>에지 컴퓨팅<br>= 동네 병원, 가방 속 구급상자</b>데이터가 발생하는 <span class="hl">끄트머리, 가장자리</span>에서 즉시 처리하는 기술 철학.</div>
+  <svg class="cl-trip" viewBox="0 0 1920 1080" aria-hidden="true"><path class="cl-far" pathLength="1" d=""/></svg>
+  <p class="hand cl-hand">작은 일은 내 스마트폰에서도!</p>
+  <div class="cl-edge"><span class="mono">Edge</span><b>에지</b><i>= 말 그대로 가장자리</i></div>
+</section>
+
+<!-- 06 데이터가 태어난 곳 -->
+<section class="slide" id="edge" data-title="데이터가 태어난 곳">
+  <p class="kicker">1일 1AI · 에지 컴퓨팅 : 데이터가 태어난 곳에서 처리하다</p>
+  <h2 class="h-l ed-title">데이터가 <em>태어난</em><br>바로 그 자리에서</h2>
+  <svg class="ed-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="ed-src s0"><b>공장의 센서</b></div>
+  <div class="ed-src s1"><b>자율주행차의 카메라</b></div>
+  <div class="ed-src s2"><b>병원의 의료 기기</b></div>
+  <div class="ed-src s3"><b>우리 손안의 스마트폰</b></div>
+  <div class="ed-dc"><b>중앙 데이터센터</b><span>네트워크의 한가운데</span></div>
+  <div class="ed-zb"><p class="mono"><b>175</b>ZB</p><span>IDC에 따르면, 전 세계에서 생성되는 데이터의 양<br>— 2025년 기준 연간 약 175제타바이트</span></div>
+  <div class="ed-calc">
+    <p><span class="mono">1 ZB</span> = <b>10억</b> 테라바이트</p>
+    <p class="r2"><span class="mono">175 ZB</span> = <b class="mono n">1,750억</b> 테라바이트<small>단순 계산</small></p>
+  </div>
+  <p class="ed-end">이 모든 데이터를 중앙으로 보내 처리하는 것은 물리적으로 불가능에 가깝습니다. 그래서 <span class="hl">태어난 바로 그 자리에서 처리하고, 꼭 필요한 결과만 중앙으로</span>.</p>
+  <p class="hand ed-hand">‘에지’ = 네트워크의 끝단</p>
+</section>
+
+<!-- 07 스마트 공장 -->
+<section class="slide" id="factory" data-title="스마트 공장의 카메라">
+  <p class="kicker">스마트 공장의 수천 대 카메라가 찍는 고해상도 영상을 모두 클라우드로 보낸다면?</p>
+  <h2 class="fc-title">평범한 영상은<br><em>카메라 옆</em>에서 거른다</h2>
+  <p class="fc-lead">카메라 바로 옆에 있는 에지 서버가 평범한 영상은 걸러내고, <span class="hl">사고 징후나 이상 현상이 있는 장면만</span> 골라 처리한다면? 속도는 빨라지고 비용은 획기적으로 줄어듭니다.</p>
+  <div class="fc" data-nodrag>
+    <div class="fc-grid"></div>
+    <p class="fc-gcap">카메라 <b class="mono">24</b>대만 보여 줍니다 · 한 칸 = 한 대</p>
+    <svg class="fc-svg" viewBox="0 0 1920 1080"></svg>
+    <div class="fc-edge"><b>에지 서버</b><span>카메라 바로 옆</span></div>
+    <div class="fc-cloud"><b>클라우드</b><span>먼 데이터센터</span></div>
+    <div class="fc-meter"><p><span>전용 통신망 사용률</span><b class="mono">0%</b></p><i><s></s></i></div>
+    <div class="fc-cost"><p><span>서버 비용</span><b class="mono">0</b></p><i><s></s></i><small>모두 보낼 때를 100으로 둔 상대값</small></div>
+    <div class="fc-ctl">
+      <div class="fc-modes"><button class="fm on" data-m="cloud">전부 클라우드로</button><button class="fm" data-m="edge">에지에서 거르기</button></div>
+      <label class="sl fc-n"><span>카메라 수</span><input type="range" min="100" max="3000" step="100" value="1000"><output class="mono">1,000대</output></label>
+    </div>
+    <p class="fc-msg"></p>
+  </div>
+  <small class="fc-src">시연용 모의 공장 · 통신망 한계는 카메라 400대 분량, 사고 징후·이상 현상이 있는 장면은 3%로 가정했습니다. 사용률과 비용은 이 가정으로 실제 계산합니다.</small>
+</section>
+
+<!-- 08 걷어낸 칩 -->
+<section class="slide" id="npu" data-title="걷어낸 칩, NPU">
+  <p class="kicker">이 기적을 가능하게 만든 핵심 · NPU Neural Processing Unit</p>
+  <h2 class="np-title">꼭 필요한 것만<br>남기고 <em>걷어낸</em> 칩</h2>
+  <ul class="np-roles">
+    <li><b class="mono">CPU</b>범용 계산</li>
+    <li><b class="mono">GPU</b>병렬 그래픽 처리 — 그래픽에도 쓰이는 만큼 <span class="hl">불필요한 기능이 많다</span></li>
+    <li><b class="mono">NPU</b>오직 AI 추론만을 위해 설계한 ‘신경망 처리 장치’</li>
+  </ul>
+  <div class="np" data-nodrag>
+    <svg class="np-chip" viewBox="0 0 640 640"></svg>
+    <p class="np-name mono">GPU</p>
+    <div class="np-gauge">
+      <p><span>같은 AI 연산에 드는 전력</span><b class="mono">100%</b></p><i><s></s></i>
+      <p class="np-heat"><span>열</span><b>뜨거움</b></p>
+      <div class="np-bat"><svg viewBox="0 0 120 200"><rect class="bb" x="14" y="22" width="92" height="166" rx="14"/><rect class="bc" x="42" y="8" width="36" height="16" rx="5"/><rect class="bl" x="26" y="34" width="68" height="142" rx="6"/></svg><p>배터리가 생명인<br>모바일 기기</p></div>
+    </div>
+    <div class="btnw np-reset"><button class="btn" data-act="reset">처음부터 · GPU</button></div>
+    <p class="np-msg">칩 안의 <b>그래픽용 기능</b> 블록을 눌러 하나씩 걷어내 보세요.</p>
+  </div>
+  <p class="hand np-hand">GPU는 모바일 기기엔<br>부담스러운 손님</p>
+  <div class="note np-who"><i class="mt sky"></i>애플의 <b class="in">애플 실리콘</b>과 퀄컴의 <b class="in">스냅드래곤</b>이 이 NPU를 품고 <span class="hl">손안의 AI 혁명</span>을 주도하고 있습니다.</div>
+  <small class="np-src">블록의 크기와 전력 비율은 원리를 보여 주는 개념도이며 실제 칩의 수치가 아닙니다.</small>
+</section>
+
+<!-- 09 초당 수조 번 -->
+<section class="slide" id="tops" data-title="초당 수조 번">
+  <p class="kicker">1일 1AI · NPU : AI 전용 두뇌 칩 · TOPS Tera Operations Per Second</p>
+  <svg class="tp-watch" viewBox="0 0 700 700" aria-hidden="true"></svg>
+  <h2 class="tp-title">주머니 속 칩의<br><em>1초</em></h2>
+  <div class="tp-num" data-nodrag>
+    <p class="tp-big mono"><b>40</b><span>TOPS</span></p>
+    <input class="tp-range" type="range" min="40" max="70" step="1" value="40" aria-label="TOPS">
+    <p class="tp-scale mono"><span>40</span><span>2024년 기준 최신 스마트폰 NPU</span><span>70</span></p>
+  </div>
+  <div class="tp-calc">
+    <p class="c1">1초 동안 <b class="mono">40조</b> 번의 연산</p>
+    <p class="c2">사람이 1초에 한 번씩 계산한다면 <b class="mono">약 127만 년</b><small>단순 계산 · 1년 = 365.25일</small></p>
+  </div>
+  <p class="tp-gpu">불과 5년 전 <span class="hl">데이터센터급 GPU에 버금가는</span> 성능이 주머니 안에.</p>
+  <div class="tp-tags"><span>애플의 뉴럴 엔진</span><span>퀄컴 스냅드래곤의 헥사곤 NPU</span><span>삼성 엑시노스의 NPU</span><span>구글 텐서 칩의 TPU</span></div>
+  <div class="note tp-shift"><i class="mt"></i><b>평가 기준이 바뀌었다</b>예전에는 <s>CPU의 클럭 속도</s>가 성능의 지표였지만, 이제는 <span class="hl">초당 몇 조 번의 AI 연산</span>을 수행하는가. 퀄컴·엔비디아·인텔 같은 칩셋 강자들도 가세했습니다.</div>
+</section>
+
+<!-- 10 거실을 선점하라 -->
+<section class="slide" id="living" data-title="거실을 선점하라">
+  <p class="kicker">▸ 빅테크의 전쟁 : 누가 당신의 주머니를 먼저 점령하는가</p>
+  <p class="lv-year mono">2001</p>
+  <h2 class="lv-title">마이크로소프트가<br><em>거실</em>에 들어간 이유</h2>
+  <img class="ill lv-ill" src="img/living.webp" alt="소파와 TV, TV장 위의 게임 콘솔과 컨트롤러가 놓인 거실">
+  <div class="lv-two">
+    <p class="a"><small>표면적으로는</small>소니의 플레이스테이션 독주를 막는 것</p>
+    <p class="b"><small>본질적으로는</small>모든 가정의 거실이라는 <span class="hl">사적 공간을 선점</span>하기 위한 전략</p>
+  </div>
+  <svg class="lv-path" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="lv-sp p1"><b>업무 공간</b><span>윈도우로 지배</span></div>
+  <div class="lv-sp p2"><b>가정의 거실</b><span>엑스박스 = 집집마다 놓인<br>에지 컴퓨팅 기기</span></div>
+  <div class="lv-sp p3"><b>당신의 주머니</b><span>가장 사적인 데이터가<br>머무는 플랫폼</span></div>
+  <p class="lv-end">온디바이스 AI 시장은 단순한 기기 판매를 넘어, 사용자의 가장 사적인 데이터가 머무는 <span class="hl">플랫폼을 선점하려는 전쟁</span>입니다.</p>
+</section>
+
+<!-- 11 두 개의 전략 -->
+<section class="slide" id="rivals" data-title="두 개의 전략">
+  <p class="kicker">AI 시대에 이 각축전은 더욱 심화되었다</p>
+  <div class="rv-a">
+    <p class="rv-who"><b>애플</b><span>애플 인텔리전스</span></p>
+    <blockquote class="rv-q">“당신의 데이터는<br>당신의 기기를<br><em>떠나지 않는다</em>”</blockquote>
+    <svg class="rv-hy" viewBox="0 0 760 300" aria-hidden="true"></svg>
+    <p class="rv-hyt">온디바이스에서 처리하기 어려운 복잡한 연산만 <b>‘프라이빗 클라우드 컴퓨트’</b>라는 독자적인 보안 서버로 — <span class="hl">하이브리드 전략</span></p>
+  </div>
+  <i class="rv-div"></i>
+  <div class="rv-b" data-nodrag>
+    <p class="rv-who"><b>삼성전자 × 구글</b><span>‘연결성’의 영토</span></p>
+    <p class="rv-s24">세계 최초의 AI 폰으로 여겨지는 <b>갤럭시 S24 시리즈</b>를 시작으로, 구글의 <b>제미나이</b> 모델을 온디바이스에 최적화해 탑재</p>
+    <svg class="rv-home" viewBox="0 0 820 470"></svg>
+    <div class="btnw rv-go"><button class="btn" data-act="home">퇴근합니다</button></div>
+    <p class="rv-msg">강점은 스마트폰을 넘어 TV·세탁기·IoT 기기로 이어지는 거대한 생태계. ‘퇴근합니다’를 눌러 보세요.</p>
+  </div>
+</section>
+
+<!-- 12 비행기 안에서도 -->
+<section class="slide" id="offline" data-title="끊겨도 생각하는 지능">
+  <p class="kicker">▸ AI가 공기처럼 존재하는 일상 : 온디바이스가 주는 진짜 가치</p>
+  <h2 class="of-title">진짜 가치는<br><em>자율성</em></h2>
+  <p class="of-lead">인터넷이 끊겨도 스스로 생각할 수 있는 지능,<br>내 정보가 어디론가 새어나가지 않는다는 안도감.</p>
+  <div class="of" data-nodrag>
+    <div class="of-sw">
+      <div class="of-where"><button class="ow on" data-w="cloud">클라우드 AI</button><button class="ow" data-w="device">온디바이스 AI</button></div>
+      <label class="sw of-air"><input type="checkbox"><i></i><span>비행기 모드 · 깊은 산속</span></label>
+    </div>
+    <div class="of-phone">
+      <div class="ph-top"><i></i><span class="of-sig mono">● ● ● ●</span></div>
+      <button class="of-f" data-f="0"><b>실시간 통역</b><span>상대방의 말이 끝나기도 전에</span><em></em></button>
+      <button class="of-f" data-f="1"><b>사진 속 피사체 지우기</b><span>불필요한 사람을 지운다</span><em></em></button>
+      <button class="of-f" data-f="2"><b>수면·식단·심박수 분석</b><span>24시간 실시간</span><em></em></button>
+      <button class="of-f" data-f="3"><b>세상의 모든 지식 묻기</b><span>도서관 사서의 몫</span><em></em></button>
+    </div>
+    <svg class="of-svg" viewBox="0 0 1920 1080"></svg>
+    <div class="of-vault"><b>나만의 금고</b><span>내 기기 안</span></div>
+    <div class="of-srv"><b>외부 서버</b><span>기록이 남는 곳</span></div>
+    <div class="of-chips"></div>
+    <p class="of-msg">기능을 눌러 써 보세요. 위의 두 스위치를 바꿔 가며.</p>
+  </div>
+  <small class="of-src">기능 목록은 본문의 예를 모은 것이고, 걸리는 시간은 시연용 연출입니다.</small>
+</section>
+
+<!-- 13 지능의 분권화 -->
+<section class="slide" id="spread" data-title="지능의 분권화">
+  <p class="kicker">한때 모든 것을 중앙으로 집중시키는 클라우드의 시대에 감탄했지만</p>
+  <h2 class="h-l sp-title">지능의 <em>분권화</em></h2>
+  <svg class="sp-net" viewBox="0 0 1920 1080" data-nodrag></svg>
+  <div class="sp-ctl" data-nodrag>
+    <span class="a">중앙으로</span>
+    <div class="sp-track"><i class="sp-fill"></i><button class="sp-knob" aria-label="중앙 집중에서 분권으로"></button></div>
+    <span class="b">각자의 손끝으로</span>
+  </div>
+  <div class="note sp-c c1"><small>클라우드 기반 AI</small><b>세상의 모든 지식을 알려주는 도서관 사서</b></div>
+  <div class="note sp-c c2"><small>온디바이스 AI</small><b>오직 나만을 아는 전담 의사이자 비서</b></div>
+  <div class="note sp-care"><i class="mt sky"></i><b>초개인화된 라이프케어</b>수면 패턴·식단·심박수를 24시간 실시간으로 분석해 질병의 징후를 미리 포착하고 운동 루틴을 제안하면서도, 그 정보가 <span class="hl">회사나 보험사에 흘러가지 않습니다</span>.</div>
+  <p class="sp-end">이것은 기술의 퇴보가 아니라, 더 성숙하고 민주적인 ‘지능의 분권화’입니다.</p>
+  <p class="hand sp-hand">손잡이를 끌어 보세요</p>
+</section>
+
+<!-- 14 라우터 -->
+<section class="slide" id="router" data-title="라우터가 나눈다">
+  <p class="kicker">그래서 기업들은 LLM과 SLM의 장점을 함께 쓰는 하이브리드 방식으로</p>
+  <h2 class="ro-title">쉬운 일은 <em>작은 모델</em>에게,<br>어려운 일은 큰 모델에게</h2>
+  <div class="ro" data-nodrag>
+    <div class="ro-pol"><button class="rp" data-p="llm">모두 LLM에게</button><button class="rp" data-p="slm">모두 SLM에게</button><button class="rp on" data-p="route">라우터가 나눠서</button></div>
+    <div class="btnw ro-go"><button class="btn" data-act="run">요청 8개 보내기</button></div>
+    <svg class="ro-svg" viewBox="0 0 1680 400"></svg>
+    <div class="ro-res">
+      <p><span>비용</span><b class="mono r-cost">—</b></p>
+      <p><span>기다린 시간</span><b class="mono r-time">—</b></p>
+      <p><span>제대로 못 푼 요청</span><b class="mono r-fail">—</b></p>
+    </div>
+    <p class="ro-msg">정책을 고르고 ‘요청 8개 보내기’를 눌러 보세요.</p>
+  </div>
+  <p class="hand ro-hand">라우터 = 경로 결정 시스템</p>
+  <div class="note ro-ops"><i class="mt"></i><b>이것을 LLMOps라고 부릅니다</b><span class="mono">LLM Operations</span> 엄밀히 말해 LLMOps는 이런 경로 최적화뿐만 아니라, AI 모델의 학습부터 배포, 실시간 모니터링, 데이터 피드백 루프 구축 등 <span class="hl">AI 서비스의 전 생애주기</span>를 효율적으로 관리하는 체계 전체를 뜻합니다.</div>
+  <small class="ro-src">간단한 문구 작성·날씨·수학 증명·법률 상담은 본문의 예, 나머지 요청과 비용·시간(SLM 1, LLM 10 / SLM 1, LLM 4)은 시연용 값입니다.</small>
+</section>
+
+<!-- 15 아폴로 11호 -->
+<section class="slide" id="apollo" data-title="32kg의 작은 거인">
+  <p class="kicker">뒤에서 다룰 온디바이스 AI에서 그 핵심은 SLM입니다</p>
+  <svg class="ap-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h2 class="ap-title"><span class="mono">32</span>kg의<br><em>작은 거인</em></h2>
+  <img class="ill ap-ill" src="img/apollo.webp" alt="버튼과 숫자판이 달린 옛날 항법 컴퓨터 상자와, 그 옆에서 달을 향해 날아가는 우주선">
+  <p class="ap-a">인류가 달에 도착할 수 있도록 해 준 <b>아폴로 11호의 컴퓨터</b>는 32kg의 무게였지만, <span class="hl">지금의 전자계산기만도 못한 성능</span>이었습니다.</p>
+  <p class="ap-b">그 작은 메모리와 CPU 크기로도 인류의 위대한 도약을 완벽히 가이드했으니 — 어찌 보면 <b>인류 최초의 전설적인 SLM</b>.</p>
+  <blockquote class="note ap-q"><i class="mt sky"></i>우리에게 필요한 것은 모델의 덩치가 아니라 <span class="hl">‘좁은 공간에서도 달까지 직진하는 핵심 기능’</span>에 집중한 작은 모델 아닐까요?</blockquote>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="17장을 덮으며">
+  <p class="kicker">17장을 덮으며 — 열린 질문</p>
+  <h2 class="end-title">가장 사적인 AI를,<br>어디에 <em>두시겠습니까?</em></h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="d"><b>내 기기 안에</b><span>인터넷이 끊겨도, 나만의 금고처럼</span></button>
+    <button class="vb" data-v="c"><b>클라우드에</b><span>세상의 모든 지식과 함께</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>에지 컴퓨팅</b>데이터가 태어난 끄트머리에서 바로 처리한다. 가벼운 상처엔 종합병원 대신 구급상자.</div>
+    <div class="note"><b>NPU와 온디바이스 AI</b>AI 연산에 꼭 필요한 기능만 남긴 칩. 손안에서 초당 수조 번, 인터넷 없이도.</div>
+    <div class="note"><b>지능의 분권화</b>쉬운 일은 기기에서, 어려운 일은 클라우드에서. 경쟁이 아니라 협업이다.</div>
+  </div>
+  <a class="next-note note" href="../ch18/"><small>다음 쪽지 · 18장</small><b>‘배가 나왔어’를 컴퓨터는 어떻게 이해할까 : 데이터에 영혼을 불어넣는 온톨로지</b><span class="mono">18장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch17.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

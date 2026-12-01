@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18장. ‘배가 나왔어’를 컴퓨터는 어떻게 이해할까 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 18장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 맥락으로 ‘배’의 뜻을 가리고, 포르피리우스의 나무를 타고 오르고, 흩어진 수사 기록을 점과 선으로 엮고, 지식 그래프로 AI의 거짓말을 멈춰 봅니다.">
+<meta property="og:title" content="18장. ‘배가 나왔어’를 컴퓨터는 어떻게 이해할까 : 데이터에 영혼을 불어넣는 온톨로지">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 4 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch18.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 4</b> 지능, 마침내 몸을 입고 현실로 걸어 나오다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="벽에 붙인 커다란 종이 앞에 선 연구자의 뒷모습. 돛단배, 배, 커피잔, 펼친 책 같은 작은 그림들을 주황 선으로 별자리처럼 잇고 있다"></div>
+  <svg class="cv-net" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h1 class="cv-title typed caret" data-type="‘배가 나왔어’를\n컴퓨터는 어떻게\n{이해할까}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>18</b>장</span></div>
+  <p class="cv-sub">데이터에 영혼을 불어넣는 온톨로지</p>
+  <p class="hand cv-hand">낱말과 낱말 사이에 숨은 선을 잇는 연구 노트</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>위쪽 낱말에 마우스를 올리면 관계의 선이 이어집니다 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 배가 나왔어 -->
+<section class="slide" id="bae" data-title="배가 나왔어">
+  <p class="kicker">우리가 일상에서 무심코 던지는 문장 하나</p>
+  <h2 class="ba-title">“<span class="ba-b">배</span>가 나왔어”</h2>
+  <div class="ba" data-nodrag>
+    <svg class="ba-svg" viewBox="0 0 1920 1080"></svg>
+    <p class="ba-ask">앞뒤 상황을 골라 보세요 <small>(여러 개 골라도 됩니다)</small></p>
+    <div class="ba-cues"></div>
+    <div class="ba-m m0" data-k="stomach"><div class="print ba-pic"><img class="ill" src="img/bae3.webp" alt="배를 두드리며 웃는 사람"></div><b>배 <i class="mono">Stomach</i></b><span class="ba-sc mono">0</span></div>
+    <div class="ba-m m1" data-k="boat"><div class="print ba-pic"><img class="ill" src="img/bae3.webp" alt="항구를 떠나는 돛단배"></div><b>배 <i class="mono">Boat</i></b><span class="ba-sc mono">0</span></div>
+    <div class="ba-m m2" data-k="pear"><div class="print ba-pic"><img class="ill" src="img/bae3.webp" alt="잎이 달린 둥근 배"></div><b>배 <i class="mono">Pear</i></b><span class="ba-sc mono">0</span></div>
+    <p class="ba-msg">사람은 앞뒤 상황, 즉 <b>맥락</b>을 통해 <b>0.1초</b> 만에 그 ‘배’가 어떤 의미인지 파악합니다.</p>
+    <div class="ba-pc note"><i class="mt sky"></i><b>그런데 컴퓨터의 눈에는</b><p class="ba-code mono"></p><p class="ba-pct">어떤 ‘배’든 똑같은 <span class="mono">BC30</span> — 컴퓨터에게 데이터는 그저 <span class="hl">무미건조한 기호의 나열</span>일 뿐입니다.</p></div>
+  </div>
+  <p class="hand ba-hand">뜻은 낱말 속이 아니라<br>낱말 사이의 선에 있다</p>
+  <small class="ba-src">낱말과 뜻을 잇는 선은 책의 장면(웃음·항구·과일 바구니)을 바탕으로 만든 시연용 · 오른쪽 숫자는 실제 유니코드 값</small>
+</section>
+
+<!-- 03 아리스토텔레스 -->
+<section class="slide" id="onto" data-title="2,300년 전의 스승">
+  <p class="kicker">철학의 방에서 태어나 AI의 두뇌가 된 기술</p>
+  <figure class="on-por"><div class="print on-pic"><img class="ill" src="img/por_aristotle.webp" alt="아리스토텔레스 흉상(손그림)"></div><figcaption>아리스토텔레스<span>무려 <b class="mono">2,300</b>년 전, 인류 역사상 가장 위대한 스승 중 한 명</span></figcaption></figure>
+  <div class="on-word">
+    <p class="on-w w1"><b class="mono">Onto</b><span class="hand">존재하는 것들을</span></p>
+    <p class="on-w w2"><b class="mono">Logia</b><span class="hand">분류하고 설명하다</span></p>
+    <p class="on-eq">= 온톨로지 <span class="mono">Ontology</span></p>
+  </div>
+  <blockquote class="on-q note"><i class="mt"></i>“이 세상에 존재하는 것들을 어떻게 분류하고 설명해야 그 본질을 알 수 있을까?”</blockquote>
+  <p class="on-two">사물 하나하나를 따로 보는 대신, 그들이 맺고 있는 <span class="on-k">위계</span>와 <span class="on-k">관계</span>에 주목했습니다.</p>
+  <div class="on-lad">
+    <svg class="on-lsvg" viewBox="0 0 900 420"><path class="on-rail" pathLength="1" d="M40 400L860 30"/><path class="on-rail" pathLength="1" d="M110 410L880 64"/></svg>
+    <p class="on-r r0"><b>소크라테스</b>는 <b>인간</b>이다.</p>
+    <p class="on-r r1"><b>인간</b>은 <b>동물</b>이다.</p>
+    <p class="on-r r2"><b>동물</b>은 <b>생물</b>이다.</p>
+    <p class="on-con"><span class="mono">∴</span> 소크라테스는 <span class="hl">생물</span>이다</p>
+  </div>
+  <p class="hand on-hand">관계의 사다리 = 삼단논법의 기초</p>
+  <small class="on-src">아리스토텔레스는 논리학을 설명한 《오르가논》에서 서양 논리학의 기초로 삼단논법을 확립했습니다.</small>
+</section>
+
+<!-- 04 포르피리우스의 나무 -->
+<section class="slide" id="tree" data-title="포르피리우스의 나무">
+  <p class="kicker">중세 철학자 포르피리우스 · 분류를 나무 모양으로 정리하다</p>
+  <h2 class="h-l tr-title">포르피리우스의 <em>나무</em></h2>
+  <div class="tr" data-nodrag>
+    <svg class="tr-svg" viewBox="0 0 1060 700"></svg>
+    <div class="tr-card">
+      <p class="tr-sel"><b>소크라테스</b><span class="tr-kind">개체</span></p>
+      <ol class="tr-chain"></ol>
+      <div class="tr-props"><h3>물려받은 속성</h3><ul></ul></div>
+      <div class="tr-qs"><span>물어보기</span><button class="tq" data-c="생물">생물인가?</button><button class="tq" data-c="동물">동물인가?</button><button class="tq" data-c="식물">식물인가?</button></div>
+      <p class="tr-ans"></p>
+    </div>
+  </div>
+  <p class="tr-map"><span class="mono">class</span> 클래스 = 줄기와 가지 · <span class="mono">property</span> 속성 = 가지에 달린 성질 · 오늘날 컴퓨터 공학이 데이터를 계층적으로 정리하는 개념의 모태</p>
+  <p class="hand tr-hand">가지 끝의 개체는<br>줄기의 속성을 물려받는다</p>
+  <small class="tr-src">나무의 점을 눌러 보세요 · 소크라테스·인간·동물·생물은 책의 예, 나머지 가지와 모든 속성은 시연용</small>
+</section>
+
+<!-- 05 정보의 늪 -->
+<section class="slide" id="swamp" data-title="정보의 늪">
+  <p class="kicker">인터넷의 혼란 · 정보의 홍수를 넘어 정보의 늪으로</p>
+  <h2 class="sw-title">분류 기호 없이<br>책 <em>1억 권</em></h2>
+  <p class="sw-lead">제목만 보고 책을 찾아야 하는 도서관. ‘사과’를 검색했더니 —</p>
+  <div class="sw" data-nodrag>
+    <div class="sw-bar"><span class="sw-q mono">사과</span><div class="sw-tabs"><button class="swt on" data-m="word">글자로 찾기</button><button class="swt" data-m="tag">꼬리표로 찾기</button></div><p class="sw-cnt"><b class="mono">9</b> / 9건</p></div>
+    <div class="sw-tags"><span>꼬리표 고르기</span><button class="tg" data-t="식물">식물</button><button class="tg" data-t="빨간색">빨간색</button><button class="tg" data-t="먹는 것">먹는 것</button><button class="tg" data-t="회사">회사</button><button class="tg" data-t="말과 행동">말과 행동</button></div>
+    <div class="sw-docs"></div>
+    <p class="sw-msg"></p>
+  </div>
+  <img class="ill sw-ill" src="img/swamp.webp" alt="늪에 잠겨 기울어진 서가와 둥둥 뜬 책들, 앞에는 빈 화살표 표지판 하나">
+  <small class="sw-src">문서 아홉 건과 꼬리표는 시연용 · ‘식물이며, 빨간색이고, 먹는 것’이라는 꼬리표는 책의 예</small>
+</section>
+
+<!-- 06 시맨틱 웹 -->
+<section class="slide" id="web" data-title="시맨틱 웹">
+  <p class="kicker">웹의 창시자가 꾼 원대한 꿈 · 시맨틱 웹</p>
+  <figure class="wb-por"><div class="print wb-pic"><img class="ill" src="img/por_bernerslee.webp" alt="팀 버너스리 초상(손그림)"></div><figcaption>팀 버너스리<span class="mono">Tim Berners-Lee</span></figcaption></figure>
+  <h2 class="h-l wb-title">기계가 웹페이지를<br><em>스스로 읽고</em> 이해한다면</h2>
+  <div class="wb-tagcard"><i class="mt sky"></i><small>단어가 있다는 표시가 아니라, 데이터에 다는 꼬리표</small>“이 문서의 <b>사과</b>는 <span class="hl">식물이며, 빨간색이고, 먹는 것이다</span>.”</div>
+  <div class="wb-ask"><small>명령</small><p>“<span class="a0">영국</span> <span class="a1">소설가</span> 중 <span class="a2">추리 소설</span>을 쓴 사람을 찾아줘”</p></div>
+  <svg class="wb-map" viewBox="0 0 1920 1080">
+    <path class="wb-road" pathLength="1" d="M130 800C300 790 420 830 560 820S760 900 900 880 1080 740 1220 760 1420 860 1560 830 1720 700 1800 680"/>
+    <g class="wb-post p0"><path d="M520 820V690"/><path class="bd" d="M466 640H640L668 668L640 696H466Z"/><text x="554" y="681" text-anchor="middle">영국</text></g>
+    <g class="wb-post p1"><path d="M1060 830V690"/><path class="bd" d="M990 640H1170L1198 668L1170 696H990Z"/><text x="1080" y="681" text-anchor="middle">소설가</text></g>
+    <g class="wb-post p2"><path d="M1520 840V700"/><path class="bd" d="M1446 650H1640L1668 678L1640 706H1446Z"/><text x="1543" y="691" text-anchor="middle">추리물</text></g>
+    <g class="wb-pin"><circle cx="1800" cy="664" r="22"/><path d="M1800 686V720"/></g>
+  </svg>
+  <p class="hand wb-hand">거대한 데이터 늪 위에 놓인<br>‘표지판이 달린 지도’</p>
+  <p class="wb-cap">단순히 키워드를 맞추는 수준을 넘어, <b>“영국 — 소설가 — 추리물”</b>이라는 온톨로지 관계를 따라가 찾아냅니다.</p>
+</section>
+
+<!-- 07 팔란티어 -->
+<section class="slide" id="palantir" data-title="팔란티어">
+  <p class="kicker">데이터로 범인을 잡는다 · 팔란티어는 어떻게 세상을 꿰뚫어보는가</p>
+  <h2 class="h-l pl-title">세상을 <em>꿰뚫어</em><br>보는 구슬</h2>
+  <div class="print pl-orb"><img class="ill" src="img/orb.webp" alt="나무 받침대 위의 둥근 수정 구슬, 안에 점과 선의 그물이 떠 있다"></div>
+  <p class="pl-name">영화 〈반지의 제왕〉에서 백색의 마법사 사루만이 쓰는, <span class="hl">시공간을 초월해서 세상을 보게 하는</span> 마법 구슬의 이름 — <b>팔란티어</b></p>
+  <div class="pl-why note"><i class="mt sky"></i><b>창업자 피터 틸 <span class="mono">Peter Thiel</span></b>미국에서 벌어진 9.11 테러 이후, 정보기관들이 <span class="hl">엄청난 양의 데이터를 가지고도</span> 테러범을 막지도 잡지도 못하는 광경을 목격했습니다.</div>
+  <img class="ill pl-ill" src="img/screens.webp" alt="모니터 네 대가 제각각 다른 기록을 띄운 책상 앞에서 머리를 감싼 수사관의 뒷모습">
+  <div class="pl-tags"><span class="t0">전화 기록</span><span class="t1">엑셀 파일</span><span class="t2b">호텔 예약 명부</span><span class="t3">CCTV 영상</span></div>
+  <p class="pl-cap">CIA 수사관들은 이 기록들을 <b>각기 다른 화면</b>에 띄워 놓고, <span class="hl">머릿속으로 억지 퍼즐</span>을 맞추고 있었습니다.</p>
+</section>
+
+<!-- 08 고담 -->
+<section class="slide" id="gotham" data-title="객체와 관계">
+  <p class="kicker">팔란티어의 소프트웨어 ‘고담 Gotham’ · 모든 데이터를 객체와 관계로 재정의하다</p>
+  <h2 class="gt-title">흩어진 화면을<br><em>점과 선</em>으로</h2>
+  <div class="gt" data-nodrag>
+    <div class="gt-screens"></div>
+    <div class="gt-board"><svg class="gt-svg" viewBox="0 0 880 620"></svg><p class="gt-empty">← 왼쪽 화면의 기록을 엮어 보세요</p></div>
+    <div class="gt-ctl"><button class="btn" data-act="weave">온톨로지로 엮기</button><button class="btn" data-act="path" disabled>홍길동 → 위험 지역 호텔</button><button class="btn" data-act="reset">처음부터</button></div>
+    <p class="gt-stat"><span>기록 속 언급</span><b class="mono n1">0</b><i>→ 점</i><b class="mono n2">0</b><i>· 선</i><b class="mono n3">0</b></p>
+    <p class="gt-msg">수사관의 책상 위, 네 개의 화면이 따로 놉니다. ‘온톨로지로 엮기’를 눌러 보세요.</p>
+    <p class="gt-legend"><i class="lg p"></i>사람 <i class="lg l"></i>장소 <i class="lg o"></i>물건 <i class="lg t"></i>전화번호</p>
+  </div>
+  <small class="gt-src">시연용 기록 · 홍길동·강남역·검은색 세단·010-1234-5678, ‘가지고 있다’·‘있다’ 두 관계, A의 송금과 B의 호텔 예약은 책의 예 · 엮은 뒤 점 두 개를 차례로 누르면 그 사이 경로를 찾습니다</small>
+</section>
+
+<!-- 09 연결하는 시대 -->
+<section class="slide" id="era" data-title="연결하는 시대">
+  <p class="kicker">온톨로지 시스템이 풀어낸 실마리들</p>
+  <svg class="er-thread" viewBox="0 0 1920 1080"><path pathLength="1" d="M330 236C560 330 740 170 960 226S1380 320 1590 232"/></svg>
+  <div class="er-c c0"><i class="pin"></i><b>오사마 빈라덴</b>의 은신처를 찾아내는 데 결정적인 역할</div>
+  <div class="er-c c1"><i class="pin"></i><b>멕시코 마약 카르텔</b> 소탕</div>
+  <div class="er-c c2"><i class="pin"></i>거대 금융 사기 사건 <b>‘메이도프 사건’</b>의 실마리</div>
+  <p class="er-old">데이터를 쌓아두고<br><span class="er-s">단순 검색하는<svg viewBox="0 0 600 60" preserveAspectRatio="none"><path pathLength="1" d="M6 38C160 26 380 44 594 22"/></svg></span> 시대가 아니라</p>
+  <h2 class="er-new"><em>연결하고 이해하는</em><br>시대가 왔다</h2>
+  <svg class="er-fig" viewBox="0 0 700 380" aria-hidden="true"><g class="er-pile"></g><path class="er-arr" pathLength="1" d="M236 196C290 170 330 170 380 192M362 176L382 193L358 206"/><g class="er-net"></g><text class="er-lb" x="120" y="372" text-anchor="middle">쌓아 두기</text><text class="er-lb on" x="560" y="372" text-anchor="middle">엮어 두기</text></svg>
+  <p class="hand er-hand">점이 선을 만나면<br>맥락이 선명해진다</p>
+</section>
+
+<!-- 10 안전벨트 -->
+<section class="slide" id="belt" data-title="AI의 안전벨트">
+  <p class="kicker">AI의 거짓말을 멈추게 하는 방법 · 온톨로지가 챗GPT의 안전벨트가 되다</p>
+  <h2 class="bt-title">AI의 <em>안전벨트</em></h2>
+  <div class="bt" data-nodrag>
+    <div class="bt-chat">
+      <p class="bt-u">세종대왕이 아이폰으로 넷플릭스를 보며 화를 냈다는 기록을 찾아줘</p>
+      <div class="bt-modes"><button class="bm" data-m="parrot"><b>앵무새처럼</b><span>확률대로 이어 쓰기</span></button><button class="bm" data-m="kg"><b>지도 먼저 확인</b><span>지식 그래프 대조</span></button></div>
+      <p class="bt-a"><span class="bt-txt"></span></p>
+      <small class="bt-tag"></small>
+    </div>
+    <div class="bt-kg">
+      <h3>답하기 전에 펼쳐 보는 온톨로지 지도</h3>
+      <p class="bt-tr t0"><b>세종대왕</b><i>— 생존 시기 —</i><span class="mono">1397년~1450년</span></p>
+      <p class="bt-tr t1"><b>아이폰</b><i>— 출시 연도 —</i><span class="mono yr">2007년</span></p>
+      <div class="bt-line"><svg viewBox="0 0 860 150"></svg></div>
+      <p class="bt-v"></p>
+    </div>
+  </div>
+  <figure class="bt-fig"><img class="ill" src="img/sejong.webp" alt="곤룡포를 입은 임금이 스마트폰을 들고 얼굴을 찌푸리는 상상 그림"><figcaption>있을 수 없는 장면 · 상상 그림</figcaption></figure>
+  <p class="bt-why">거대 언어 모델은 ‘세종대왕’ 다음엔 ‘조선’이나 ‘훈민정음’이 나올 확률이 높다는 계산을 할 뿐인 <b>‘확률적 앵무새’</b>에 가깝습니다.</p>
+  <small class="bt-src">앵무새의 답은 시연용으로 지어낸 문장 · 연대표의 아이폰 표식을 끌어 ‘만약’을 시험해 보세요(옮긴 연도는 가정입니다)</small>
+</section>
+
+<!-- 11 지식 그래프 -->
+<section class="slide" id="kg" data-title="지식 그래프">
+  <p class="kicker">1일 1AI · 지식 그래프 : 세상의 관계를 그물망으로 엮다</p>
+  <h2 class="kg-title">문자열이 아닌<br><em>사물</em>을 이해한다</h2>
+  <p class="kg-g"><b class="mono">2012</b> 구글이 ‘구글 지식 그래프’를 발표하며 한 선언</p>
+  <div class="kg" data-nodrag>
+    <svg class="kg-svg" viewBox="0 0 900 560"></svg>
+    <p class="hand kg-hint"></p>
+    <div class="kg-strips"><p class="kg-lb">삼중항 <span class="mono">Triple</span> = 주어 — 관계 — 목적어 · 눌러서 그래프에 꿰기</p></div>
+    <div class="kg-ask"><h3>그래프에 물어보기</h3><button class="kq" data-q="cap">서울은 어느 나라의 수도?</button><button class="kq" data-q="cont">서울은 어느 대륙에 있나?</button><button class="kq" data-q="pop">서울의 인구는?</button><p class="kg-ans">삼중항을 꿰어 넣은 뒤 물어보세요.</p></div>
+  </div>
+  <div class="kg-big"><b class="mono">5,000억</b><span>개 이상의 사실<small>구글의 지식 그래프에 저장되어 있는 것으로 알려진 수</small></span></div>
+  <div class="kg-two note"><i class="mt"></i><b>11장의 RAG와 함께라면</b><span class="hl">지식 그래프</span>는 ‘무엇이 사실인지’, <span class="hl">RAG</span>는 ‘최신 정보는 무엇인지’ — 이중 안전장치.</div>
+</section>
+
+<!-- 12 별자리 -->
+<section class="slide" id="stars" data-title="흩어진 별을 별자리로">
+  <p class="kicker">흩어진 별들을 별자리로 · 온톨로지가 만드는 지식의 미래</p>
+  <h2 class="h-l st-title">흩어진 별을<br><em>별자리</em>로</h2>
+  <div class="sk" data-nodrag>
+    <svg class="st-sky" viewBox="0 0 1240 660"></svg>
+    <div class="st-papers"><p class="st-lb">신약 개발 · 논문과 임상 데이터</p><ol></ol><div class="st-btns"><button class="btn" data-act="read">다음 논문 읽기</button><button class="btn" data-act="reset">처음부터</button></div></div>
+    <div class="st-hypo"></div>
+  </div>
+  <img class="ill st-ill" src="img/lab.webp" alt="논문 더미, 주황 액체가 든 플라스크, 알약, 분자 모형이 점선으로 이어진 정물">
+  <p class="st-cap">수천만 건의 논문과 임상 데이터를 온톨로지로 연결하면, AI가 <span class="hl">가설을 스스로</span> 세우기도 합니다.</p>
+  <small class="st-src">A 단백질·B 질병·C 화합물은 책의 예 · 논문 여섯 편과 D·E·F, ‘작용한다’ 관계는 시연용</small>
+</section>
+
+<!-- 13 커피 한 잔 -->
+<section class="slide" id="coffee" data-title="커피 한 잔의 지도">
+  <p class="kicker">여러분도 오늘 하루, 사물들 사이의 보이지 않는 선을 상상해 보세요</p>
+  <svg class="cf-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <img class="ill cf-ill" src="img/coffee.webp" alt="김이 오르는 종이컵 커피를 든 손, 옆에 놓인 빨간 커피 열매 가지">
+  <div class="cf-l l0" data-i="0"><b>에티오피아의 농장</b></div>
+  <div class="cf-l l1" data-i="1"><b>나의 피로도</b></div>
+  <div class="cf-l l2" data-i="2"><b>아침에 읽은 경제 뉴스 속의<br>원두 가격</b></div>
+  <h2 class="cf-title">내 손의 <em>커피 한 잔</em></h2>
+  <p class="cf-end">그 관계를 읽어내는 순간, 여러분의 머릿속에는 이미 세상을 이해하는 가장 완벽한 <span class="hl">‘온톨로지 지도’</span>가 그려지고 있는 것입니다.</p>
+  <p class="hand cf-hand">컵 주위로 마우스를 움직여 보세요</p>
+</section>
+
+<!-- 14 팔란티어 테크놀로지스 -->
+<section class="slide" id="corp" data-title="팔란티어 테크놀로지스">
+  <p class="kicker">1일 1AI · 팔란티어 : 데이터로 세상을 꿰뚫어보는 기업</p>
+  <figure class="cp-por"><div class="print cp-pic"><img class="ill" src="img/por_thiel.webp" alt="피터 틸 초상(손그림)"></div><figcaption>피터 틸<span class="mono">Peter Thiel</span></figcaption></figure>
+  <div class="cp-who"><p class="cp-y"><b class="mono">2003</b>공동 창업</p><p>팔란티어 테크놀로지스, 미국의 데이터 분석 기업</p><ul><li>페이팔의 공동 창업자</li><li>페이스북의 첫 번째 외부 투자자</li><li>실리콘 밸리의 전설적인 인물</li></ul></div>
+  <div class="cp-prods">
+    <div class="cp-p p0"><i class="mt sky"></i><b>고담</b><small>국방·정보기관용</small><p>테러 용의자 추적, 군사 작전 지원</p></div>
+    <div class="cp-p p1"><i class="mt"></i><b>파운드리</b><small>민간 기업용</small><p>제조·물류·금융 분야의 복잡한 데이터를 통합 분석</p></div>
+    <div class="cp-p p2"><i class="mt sky"></i><b>AIP <span class="mono">2023</span></b><small>최신 플랫폼</small><p>거대언어모델과 온톨로지를 결합, 기업이 <span class="hl">자연어로 데이터를 질문</span>하고 분석</p></div>
+  </div>
+  <div class="cp-debate">
+    <div class="cp-d d0"><b>프라이버시 침해 우려</b>정부 기관에 대한 감시 기술 제공, 군사 작전 지원, 이민자 추적 등에 활용</div>
+    <span class="cp-vs mono">vs</span>
+    <div class="cp-d d1"><b>책임 있는 AI 활용의 모범?</b>팔란티어 측의 주장 — ‘데이터를 연결하되, 그 연결을 <span class="hl">투명하게 추적</span>할 수 있게 한다’</div>
+  </div>
+  <p class="cp-xai"><span class="mono">14장 ↩</span> XAI의 관점에서 보면, 온톨로지 기반 접근법은 AI의 판단 근거를 <b>역추적</b>할 수 있다는 점에서 블랙박스 문제의 한 가지 해답을 제시합니다.</p>
+</section>
+
+<!-- 15 닫는 질문 -->
+<section class="slide" id="end" data-title="18장을 덮으며">
+  <p class="kicker">18장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">모든 데이터가 <em>연결되는</em> 세상,<br>당신은 반가운가요?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="y"><b>반갑다</b><span>연결해야 보이고, 막을 수 있다</span></button>
+    <button class="vb" data-v="n"><b>두렵다</b><span>연결될수록 감시도 쉬워진다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>관계가 뜻을 만든다</b>온톨로지는 존재하는 것들의 위계와 관계를 정리한 지도. 아리스토텔레스의 사다리에서 클래스와 속성까지.</div>
+    <div class="note"><b>쌓지 말고 엮어라</b>시맨틱 웹의 꼬리표, 고담의 객체와 관계. 검색하는 시대에서 연결하고 이해하는 시대로.</div>
+    <div class="note"><b>AI의 안전벨트</b>주어 — 관계 — 목적어의 지식 그래프로 팩트 체크. RAG와 함께 이중 안전장치.</div>
+  </div>
+  <a class="next-note note" href="../ch19/"><small>다음 쪽지 · 19장</small><b>본능과 이성을 결합한 AI : 뉴로심볼릭 AI가 온다</b><span class="mono">19장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch18.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
