@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15장. AI는 왜 인간의 뇌를 아직 못 이기는가 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 15장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 연산은 0.1초인데 나르기는 1초 — 메모리 벽을 겪어 보고, HBM 층을 쌓고, 손을 든 뉴런만 발표하는 스파이킹 신경망을 건드려 봅니다.">
+<meta property="og:title" content="15장. AI는 왜 인간의 뇌를 아직 못 이기는가 : GPU와 HBM이 넘어야 할 벽">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 4 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch15.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 4</b> 지능, 마침내 몸을 입고 현실로 걸어 나오다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="눈을 감은 사람의 옆얼굴 속에서 주황 뇌가 빛나고, 그 옆 커다란 칩과 메모리 더미 사이의 좁은 길에 택배 상자들이 줄지어 막혀 있다"></div>
+  <h1 class="cv-title typed caret" data-type="AI는 왜\n인간의 뇌를\n아직 {못 이기는가}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>15</b>장</span></div>
+  <p class="cv-sub">GPU와 HBM이 넘어야 할 벽</p>
+  <p class="hand cv-hand h1">전구 하나, 약 20와트</p>
+  <p class="hand cv-hand h2">↑ 연산은 빠른데 길이 막혔다</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>PART 4의 첫 쪽 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 철수 찾기 -->
+<section class="slide" id="crowd" data-title="수만 명 속의 철수">
+  <p class="kicker">인간의 뇌와 인공지능이 성능 대결을 펼친다면?</p>
+  <h2 class="h-l cr-title">인파 속의 <em>철수</em>, 누가 먼저 찾을까</h2>
+  <div class="cr" data-nodrag>
+    <div class="cr-box"><canvas width="2160" height="1040" aria-label="수백 명이 모인 인파 그림. 그중 한 명이 철수입니다"></canvas>
+      <div class="cr-cover"><button class="btn" data-act="start">직접 찾기 시작</button><small>시작하면 시계가 돕니다</small></div></div>
+    <div class="cr-side">
+      <div class="cr-wanted note"><i class="mt sky"></i><small class="mono">찾는 사람</small><svg class="cr-face" viewBox="0 0 160 170" aria-hidden="true"></svg><b>철수</b><p><span class="hl">주황 모자</span> · <span class="hl">안경</span> · <span class="hl">줄무늬 티셔츠</span></p></div>
+      <div class="cr-score">
+        <p class="me"><span>나</span><b class="mono">—</b></p>
+        <p class="ai"><span>AI</span><b class="mono">—</b></p>
+      </div>
+      <span class="cr-aib"><button class="btn" data-act="ai">AI에게 맡기기</button></span>
+      <p class="cr-msg"></p>
+    </div>
+  </div>
+  <p class="hand cr-hand">“쟤가 철수인가? 영수인가?”</p>
+  <div class="cr-board note"><i class="mt"></i><b>스펙만 보면 압도적</b><p>초당 <span class="hl">수조 번</span>의 연산 · 수만 장의 사진을 동시에 분석</p><p>수십 권 분량의 보고서 요약 — 인간 <b class="mono">일주일</b> · AI <b class="mono">2~3분</b></p></div>
+  <small class="cr-src">시연용 군중 360명 · AI 시간은 이 브라우저가 360명을 모두 훑는 데 실제로 걸린 시간입니다</small>
+</section>
+
+<!-- 03 1+1 -->
+<section class="slide" id="joke" data-title="같은 1+1, 다른 대답">
+  <p class="kicker">그런데도 인간의 뇌가 훨씬 ‘영리하다’는 평가를 받는 이유</p>
+  <h2 class="h-l jk-title">같은 <span class="mono">1+1</span>, <em>다른</em> 대답</h2>
+  <div class="jk-col ai">
+    <small class="mono">AI</small>
+    <h3>숫자에 매몰된<br><b>강박적 완벽주의자</b></h3>
+    <div class="jk-flood mono" aria-hidden="true"><div class="jk-in"></div></div>
+    <p class="jk-cnt"><span class="mono">1+1=2</span> 같은 단순 연산 <b>수십억 개</b>를 동시에</p>
+  </div>
+  <div class="jk-col br">
+    <small class="mono">뇌</small>
+    <h3>맥락에 강한<br><b>유연한 효율주의자</b></h3>
+    <p class="jk-say">“1+1은<br><em>귀요미</em>”</p>
+    <p class="jk-sub">농담을 던지며 상황을 비틀어 버린다</p>
+  </div>
+  <svg class="pen jk-split" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true"><path d="M20 4C14 120 26 240 18 360S24 520 20 596"/></svg>
+  <p class="hand jk-hand">AI에게 이 농담을 가르치려면<br>몇 차원의 임베딩이 필요할까? (9장)</p>
+  <div class="jk-end">
+    <p>AI의 한계는 <span class="hl">‘속도’의 문제가 아니라</span>, <b>‘생각하는 방식’</b>의 근본적인 차이에서 비롯됩니다.</p>
+    <p class="jk-more">그리고 한 꺼풀 더 벗겨 보면 — AI가 인간을 넘어서지 못하는 결정적인 <b>‘구조적 한계’</b>가 있습니다.</p>
+  </div>
+</section>
+
+<!-- 04 1999 -->
+<section class="slide" id="y1999" data-title="1999, 지포스 256">
+  <p class="kicker">▸ 게임 그래픽카드가 AI의 심장이 된 사연 : GPU의 탄생</p>
+  <p class="yr mono">1999</p>
+  <p class="yr-lead">세상은 <b>밀레니엄의 문턱</b>에서 들떠 있었습니다</p>
+  <img class="ill yr-ill" src="img/desk.webp" alt="1990년대 책상: 볼록한 브라운관 모니터, 비디오테이프 더미, 냉각팬 달린 그래픽카드 기판, 조이스틱, 휴대용 CD 플레이어">
+  <div class="yr-tag t0"><i class="mt sky"></i>비디오 대여점에서 빌린 <b>‘매트릭스’ VHS</b></div>
+  <div class="yr-tag t1"><i class="mt"></i><b>Y2K 버그</b>에 대비해 쟁여 둔 현금</div>
+  <div class="yr-tag t2"><i class="mt sky"></i><b>냅스터</b>로 내려받던 음악</div>
+  <p class="yr-chip">작은 그래픽카드 회사 엔비디아가 내놓은 칩 하나 — 세계 최초의 GPU, <span class="hl">지포스 256</span></p>
+  <div class="px" data-nodrag>
+    <div class="px-screen"><canvas width="256" height="192" aria-label="화면 픽셀을 칠하는 그림"></canvas><small class="mono">1024 × 768</small></div>
+    <p class="px-eq mono"><span>1024</span><i>×</i><span>768</span><i>×</i><span><b class="px-f">60</b><small>프레임</small></span><i>=</i><span class="px-out"><b>0</b><small>픽셀 / 1초</small></span></p>
+    <label class="px-sl"><span>초당 프레임</span><input type="range" min="1" max="60" value="60" aria-label="초당 프레임"><output class="mono">60</output></label>
+    <p class="px-note">책: 1초에 <b>약 4,700만 개</b>의 픽셀 정보를 계산해야 했다 · 다른 프레임 수는 단순 계산</p>
+  </div>
+  <p class="hand yr-hand">이걸 ‘동시에’ 못 그리면 화면이 뭉개진다</p>
+  <div class="yr-now note"><i class="mt"></i><b>25년 뒤</b>
+    <div class="yr-row"><span>트랜지스터</span><b class="mono">1,700만 개</b><i>→</i><b class="mono">수백억 개</b></div>
+    <div class="yr-row"><span>메모리 용량</span><b>무려</b><i>→</i><b class="mono">76만 8천 배</b></div>
+    <p>게임을 위해 태어난 천재가 AI 시대의 핵심 엔진으로 전직한 셈입니다.</p></div>
+</section>
+
+<!-- 05 수학자와 초등학생 -->
+<section class="slide" id="workers" data-title="수학자와 초등학생">
+  <p class="kicker">CPU와 GPU · 차이는 속도보다 ‘처리 방식과 용도’에 있다</p>
+  <h2 class="h-l wk-title">천재 수학자 <em>열댓 명</em><br>vs 초등학생 수천 명</h2>
+  <div class="wk" data-nodrag>
+    <div class="wk-p cpu"><h3>CPU <small>복잡한 명령을 순차적으로 깊게</small></h3><svg viewBox="0 0 520 380" aria-label="천재 수학자 16명"></svg><div class="wk-bar"><i></i></div><p class="wk-t mono">—</p></div>
+    <div class="wk-p gpu"><h3>GPU <small>쉬운 문제를 동시에 나눠서</small></h3><canvas width="640" height="340" aria-label="초등학생 4,000명"></canvas><div class="wk-bar"><i></i></div><p class="wk-t mono">—</p></div>
+    <div class="wk-side">
+      <p class="wk-q">어떤 일을 맡길까요?</p>
+      <button class="pick wk-job on" data-j="add"><b>덧셈 100만 개</b><span>서로 상관없는 단순 계산 — AI 학습의 본질</span></button>
+      <button class="pick wk-job" data-j="chain"><b>이어지는 계산 1,000단계</b><span>앞의 답이 나와야 다음을 풀 수 있다</span></button>
+      <span class="wk-go"><button class="btn" data-act="run">▶ 일 시키기</button></span>
+      <p class="wk-msg"></p>
+    </div>
+  </div>
+  <p class="wk-quote">CPU와 GPU의 차이는 성능과 속도의 차이보다는 <span class="hl">처리 방식과 용도가 다르다</span>는 것이 중요합니다.</p>
+  <small class="wk-src">시연용 가정 · 수학자 16명은 한 문제에 1초, 초등학생 4,000명은 한 문제에 20초 · 시간은 이 가정으로 계산한 값입니다</small>
+</section>
+
+<!-- 06 시험장 -->
+<section class="slide" id="exam" data-title="기다리는 시험장">
+  <p class="kicker">▸ 아무리 빨라도 길이 막히면 소용없다 : ‘메모리 벽’에 가로막힌 AI</p>
+  <h2 class="h-l ex-title">답은 <span class="mono">5</span>초, 문제지는 <em>1분</em></h2>
+  <div class="print ex-print"><img class="ill" src="img/exam.webp" alt="턱을 괸 채 지루하게 기다리는 수많은 응시자들, 멀리 문으로 배달원 한 명이 문제지 한 장을 들고 천천히 걸어 들어온다"></div>
+  <div class="ex" data-nodrag>
+    <svg class="ex-clock" viewBox="0 0 400 400" aria-label="한 문제를 받아 푸는 한 바퀴에서 답 쓰기와 기다리기가 차지하는 비율"></svg>
+    <div class="ex-ctl">
+      <label><span>답을 적는 데</span><input type="range" min="0.5" max="30" step="0.5" value="5" data-k="a" aria-label="답을 적는 시간(초)"><output class="mono">5초</output></label>
+      <label><span>다음 문제지가 오기까지</span><input type="range" min="1" max="60" value="60" data-k="d" aria-label="문제지 배달 시간(초)"><output class="mono">60초</output></label>
+      <div class="ex-btns"><button class="btn" data-act="genius">응시자를 두 배 빠른 천재로</button><button class="btn" data-act="reset">처음 값으로</button></div>
+    </div>
+    <div class="ex-read">
+      <p class="r0"><span>응시자가 일하는 시간</span><b class="mono ex-u">0%</b></p>
+      <p class="r1"><span>1시간 동안 푸는 문제</span><b class="mono ex-n">0</b><i>문제</i></p>
+    </div>
+    <p class="ex-msg"></p>
+  </div>
+  <p class="hand ex-hand">아무리 천재들이 모여 있어도,<br>대부분의 시간을 ‘기다리는 데’</p>
+  <small class="ex-src">책의 예: 답 5초 · 배달 1분 · 나머지 값과 비율은 단순 계산(한 문제를 받아야 다음 답을 쓸 수 있다고 놓았습니다)</small>
+</section>
+
+<!-- 07 폰 노이만 병목 -->
+<section class="slide" id="vn" data-title="폰 노이만 병목">
+  <p class="kicker">컴퓨터 과학에서는 이것을 ‘폰 노이만 병목현상’이라고 부릅니다</p>
+  <h2 class="h-l vn-title">연산 <span class="mono">0.1</span>초 + 나르기 <span class="mono">1</span>초<br>= <em class="mono vn-sum">1.1</em><em>초</em></h2>
+  <div class="vn" data-nodrag>
+    <svg class="vn-svg" viewBox="0 0 1100 330" aria-label="연산장치와 기억장치 사이를 데이터 상자가 오가는 그림"></svg>
+    <div class="vn-bar"><div class="vn-c"><span>연산</span></div><div class="vn-m"><span>메모리에서 꺼내 오고 다시 저장</span></div></div>
+    <p class="vn-ax mono"><span>0초</span><span class="vn-axe">1.1초</span></p>
+    <div class="vn-btns"><button class="btn" data-act="fast">연산장치 10배 빠르게</button><button class="btn" data-act="wide">통로 10배 넓히기</button><button class="btn" data-act="reset">처음으로</button></div>
+    <div class="vn-read"><p><span>연산장치가 실제로 일하는 시간</span><b class="mono vn-u">9%</b></p><p class="vn-msg"></p></div>
+  </div>
+  <img class="ill vn-horse" src="img/horse.webp" alt="좁은 벽돌 골목에 갇혀 달리지 못하는 경주마와 기수, 골목 끝에 넓은 경주로가 보인다">
+  <p class="hand vn-hand">경주마는 빠른데,<br>가는 길이 골목길</p>
+  <div class="vn-wall note"><i class="mt"></i><b>메모리 벽 <span class="mono">Memory Wall</span></b>AI 연구자들은 이 보이지 않는 벽을 이렇게 불렀습니다. <span class="hl">AI 성능을 가로막는 가장 큰 걸림돌</span>이었죠.</div>
+  <div class="vn-day note"><i class="mt sky"></i><small class="mono">1일 1AI · 폰 노이만 구조</small><b>헝가리 출신 수학자 존 폰 노이만, <span class="mono">1945</span></b><p>‘프로그램 내장 방식’ — 이전에는 새 작업마다 <span class="hl">전선을 물리적으로 다시 연결</span>해야 했다. 명령어를 데이터와 함께 메모리에 저장하자, 소프트웨어만 바꾸면 되었다.</p><p class="vn-80">문제는 <b>80년이 지난 지금도</b> 기본 골격이 그대로라는 점. 연산장치와 메모리가 분리되어 데이터가 늘 왕복합니다.</p></div>
+  <small class="vn-src">0.1초와 1초는 책의 예 · 10배로 바꾼 값은 단순 계산</small>
+</section>
+
+<!-- 08 HBM -->
+<section class="slide" id="hbm" data-title="3차원 아파트, HBM">
+  <p class="kicker">그래서 등장한 구원투수 · HBM <span class="mono">High Bandwidth Memory</span> 고대역폭 메모리</p>
+  <h2 class="h-l hb-title">메모리를 <em>층층이</em><br>쌓아 올리다</h2>
+  <div class="hb" data-nodrag>
+    <svg class="hb-svg" viewBox="0 0 1700 640" aria-label="메모리 칩을 쌓은 탑과 GPU 사이의 도로"></svg>
+    <div class="hb-ctl">
+      <div class="hb-mode"><button class="pick hm on" data-m="flat"><b>평면 DRAM</b><span>2차선 도로</span></button><button class="pick hm" data-m="hbm"><b>HBM</b><span>위로 쌓기</span></button></div>
+      <label class="hb-sl"><span>쌓은 층</span><input type="range" min="2" max="16" step="2" value="8" aria-label="쌓은 층 수" disabled><output class="mono">8단</output></label>
+    </div>
+    <div class="hb-read"><p><span>GPU가 일하는 시간</span><b class="mono hb-u">0%</b></p><div class="hb-gauge"><i></i></div><p class="hb-msg"></p></div>
+  </div>
+  <p class="hand hb-hand">지금은 평면에 한 장 —<br>‘HBM’을 눌러 위로 쌓아 보세요 ↓</p>
+  <div class="hb-def note"><i class="mt sky"></i>메모리 칩 여러 장을 위아래로 포개고, 그 사이사이를 수천 개의 미세한 <b>관통 전극</b><span class="mono">TSV, Through-Silicon Via</span>으로 연결. 데이터 통로를 <span class="hl">8차선, 16차선 입체 고속도로</span>로 뚫었습니다.</div>
+  <p class="hb-still">HBM은 AI에 없어선 안 될 메모리지만, <span class="hl">아직까지도 메모리는 GPU의 속도를 따라잡진 못했어요.</span></p>
+  <small class="hb-src">개념도 · 차선 수는 책의 비유(2차선 → 8·16차선)이고, GPU가 요구하는 데이터 양과 가동률은 시연용 가정입니다</small>
+</section>
+
+<!-- 09 HBM4 -->
+<section class="slide" id="hbm4" data-title="눈 깜짝할 사이">
+  <p class="kicker">놀라운 것은 HBM의 진화 속도 · SK하이닉스, 2026년 CES</p>
+  <h2 class="h-l h4-title">눈 깜짝할 사이의<br><em>400분의 1</em></h2>
+  <div class="h4-spec">
+    <div><b class="mono">16</b><span>단 적층 HBM4<br><small>세계 최초 공개</small></span></div>
+    <div><b class="mono">48</b><span>GB<br><small>칩 하나의 용량</small></span></div>
+    <div><b class="mono">2</b><span>TB/s<br><small>초당 2테라바이트</small></span></div>
+  </div>
+  <div class="h4" data-nodrag>
+    <svg class="h4-eye" viewBox="0 0 520 300" aria-label="눈 한 번 깜빡이는 동안 날아가는 DVD"></svg>
+    <svg class="h4-dots" viewBox="0 0 560 230" aria-label="DVD 400장을 뜻하는 점 400개"></svg>
+    <div class="h4-ctl"><span class="h4-b"><button class="btn" data-act="blink">눈 한 번 깜빡이기</button></span>
+      <p class="h4-c"><b class="mono">0</b><span>장</span></p><p class="h4-cl">이 깜빡임 동안 보낼 수 있는 DVD</p></div>
+  </div>
+  <p class="h4-dvd">DVD 한 장 분량의 데이터를 <b class="mono">0.002</b>초에. 좁은 골목길이었던 메모리 통로가, 이제는 <span class="hl">16차선 입체 고속도로</span>가 된 셈입니다.</p>
+  <small class="h4-src">0.002초 × 400 = 0.8초 — 책의 두 숫자에서 거꾸로 셈한 한 번 깜빡임 · 화면의 깜빡임은 실제 0.8초입니다</small>
+</section>
+
+<!-- 10 기억하는 곳이 곧 생각하는 곳 -->
+<section class="slide" id="brain" data-title="기억하는 곳 = 생각하는 곳">
+  <p class="kicker">▸ 그래도 뇌가 이기는 이유 : 기억하는 곳이 곧 생각하는 곳</p>
+  <h2 class="h-l bn-title">기억하는 곳이<br>곧 <em>생각하는 곳</em></h2>
+  <div class="bn-num"><p><b class="mono">860억</b><span>개의 뉴런</span></p><p><b class="mono">100조</b><span>개가 넘는 시냅스</span></p><small>각각의 뉴런과 시냅스가 데이터를 <span class="hl">저장하는 동시에 연산</span>도 한다 — <b>인메모리 컴퓨팅</b></small></div>
+  <img class="ill bn-ill" src="img/ball.webp" alt="길을 걷던 사람이 날아오는 공을 보고 몸을 틀어 피한다">
+  <div class="bn" data-nodrag>
+    <svg class="bn-svg" viewBox="0 0 1060 560" aria-label="택배 시스템과 뇌가 날아오는 공에 반응하는 과정을 나란히 보여 주는 개념도"></svg>
+    <div class="bn-ctl"><span class="bn-b"><button class="btn" data-act="throw">공 던지기</button></span><p class="bn-msg">날아오는 공을 발견하면, 둘은 어떻게 반응할까요?</p></div>
+  </div>
+  <div class="bn-two">
+    <p><b>AI</b> 모든 것을 <span class="mono">0</span>과 <span class="mono">1</span>의 디지털 신호로 변환한 뒤에 연산</p>
+    <p><b>뇌</b> 화학 물질과 전기 신호가 뉴런 전체로 <span class="hl">‘공명’</span>하듯 퍼진다 — 계산이 아니라 ‘느낌’에 가까운 방식</p>
+  </div>
+  <small class="bn-src">개념도 · 왕복 횟수와 시간은 비교를 위해 그린 것입니다</small>
+</section>
+
+<!-- 11 스파이킹 신경망 -->
+<section class="slide" id="snn" data-title="손을 든 학생만">
+  <p class="kicker">뉴로모픽 컴퓨팅의 핵심 · 스파이킹 신경망 <span class="mono">SNN, Spiking Neural Network</span></p>
+  <h2 class="h-l sn-title">손을 든 학생만<br><em>발표한다</em></h2>
+  <div class="sn" data-nodrag>
+    <div class="sn-tabs"><button class="pick st" data-m="ann"><b>24시간 풀가동 공장</b><span>기존 신경망 · 모든 뉴런이 항상 가동</span></button><button class="pick st on" data-m="snn"><b>스파이킹 신경망</b><span>임계값을 넘을 때만 ‘톡’</span></button></div>
+    <div class="sn-box"><canvas width="1000" height="460" aria-label="뉴런 144개. 마우스로 쓰다듬으면 자극을 받은 뉴런만 스파이크를 쏜다"></canvas></div>
+    <label class="sn-th"><span>임계값</span><input type="range" min="60" max="200" value="100" aria-label="임계값"><output class="mono">1.00</output></label>
+    <div class="sn-read">
+      <p class="sn-awake"><span>방금 1초 동안 일한 뉴런</span><b class="mono">0</b><i>/ 144</i></p>
+      <div class="sn-meter"><p><span>풀가동 공장</span><i><u class="a"></u></i><b class="mono sn-ea">100</b></p><p><span>스파이킹</span><i><u class="s"></u></i><b class="mono sn-es">0</b></p></div>
+      <small>지금까지 쓴 에너지 · 풀가동 = 100 (시연용 단위)</small>
+    </div>
+  </div>
+  <img class="ill sn-ill" src="img/class.webp" alt="엎드려 조는 학생들 사이에서 한 명만 손을 번쩍 든 교실">
+  <p class="hand sn-hand">마우스로 쓰다듬어<br>자극을 주세요</p>
+  <p class="sn-foot">이벤트가 발생할 때만 전력을 소모하니, 나머지 뉴런들은 <span class="hl">잠들어 있게</span> 됩니다. 에너지 효율은 극대화되고, 발열은 획기적으로 줄어들어요.</p>
+  <small class="sn-src">시연용 · 뉴런 144개의 ‘새는 적분-발화’ 모형이 실제로 계산됩니다 · 에너지 = 풀가동은 매 순간 모든 뉴런, 스파이킹은 스파이크 한 번마다 1</small>
+</section>
+
+<!-- 12 뉴로모픽 칩 -->
+<section class="slide" id="chips" data-title="뉴로모픽 칩">
+  <p class="kicker">1일 1AI · 뉴로모픽 컴퓨팅 : 뇌를 반도체에 새기는 도전</p>
+  <h2 class="h-l cp-title"><span class="mono">Neuro</span> + <span class="mono">Morphic</span></h2>
+  <p class="cp-sub">‘신경’과 ‘형태’ — 말 그대로 <span class="hl">신경의 형태를 본뜬</span> 컴퓨팅</p>
+  <div class="cp-mead"><b>카버 미드 <span class="mono">Carver Mead</span></b>캘리포니아 공과대학 교수. <span class="mono">1980</span>년대 후반, 아날로그 회로로 뉴런의 동작을 모방하는 연구를 시작</div>
+  <div class="cp" data-nodrag>
+    <div class="cp-chips">
+      <button class="pick cc on" data-c="tn"><small class="mono">IBM · 2014</small><b>트루노스</b><span><i class="mono">100만</i> 뉴런 · <i class="mono">2억 5,600만</i> 시냅스</span><span>단 <i class="mono">70</i>밀리와트</span></button>
+      <button class="pick cc" data-c="lh"><small class="mono">인텔 · 2017 첫 버전 → 2024</small><b>로이히 2</b><span>약 <i class="mono">100만</i> 뉴런 · <i class="mono">1억 2천만</i> 시냅스</span><span>&nbsp;</span></button>
+    </div>
+    <div class="cp-what"><button class="pick cw on" data-w="n">뉴런으로 비교</button><button class="pick cw" data-w="s">시냅스로 비교</button></div>
+    <svg class="cp-svg" viewBox="0 0 640 640" aria-label="뇌의 규모를 큰 정사각형으로, 칩의 규모를 같은 비율의 작은 정사각형으로"></svg>
+    <p class="cp-ratio"><span>뇌는 이 칩의</span><b class="mono">0</b><i>배</i></p>
+  </div>
+  <div class="cp-hard">
+    <p class="cp-hl">그렇지만, 뉴로모픽 컴퓨팅은 <b>아직 완성된 기술이 아닙니다</b></p>
+    <div class="note h0"><i class="mt"></i><b>소프트웨어 격차</b>기존 GPU 기반의 딥러닝 모델을 SNN으로 변환하기가 아직 어렵다</div>
+    <div class="note h1"><i class="mt sky"></i><b>통신 오버헤드</b>대규모 스파이크를 라우팅하는 과정에서 생기는 부담</div>
+    <div class="note h2"><i class="mt"></i><b>제조 수율</b>아날로그 소자를 수십억 개 집적할 때의 문제</div>
+    <p class="hand cp-hand">솔직히, 쉬웠다면 이미 누가 했겠죠?</p>
+  </div>
+  <small class="cp-src">면적 비율과 ‘몇 배’는 책의 숫자로 한 단순 계산 · 뇌 = 뉴런 약 860억 개, 시냅스 100조 개로 셈</small>
+</section>
+
+<!-- 13 전기 먹는 하마 -->
+<section class="slide" id="power" data-title="전기 먹는 하마 vs 전구 하나">
+  <p class="kicker">▸ 전기 먹는 하마 vs. 전구 하나 · IEA <span class="mono">International Energy Agency</span></p>
+  <h2 class="h-l pw-title">전기 먹는 <em>하마</em><br>vs 전구 하나</h2>
+  <img class="ill pw-ill" src="img/hippo.webp" alt="서버 랙으로 몸이 이루어진 거대한 하마가 송전탑 전선에 연결되어 있고, 그 앞에 작은 전구 하나가 빛난다">
+  <div class="pw" data-nodrag>
+    <div class="pw-tabs"><button class="pick pt on" data-y="2024"><b class="mono">2024</b><span>415 TWh</span></button><button class="pick pt" data-y="2030"><b class="mono">2030</b><span>945 TWh 전망</span></button></div>
+    <svg class="pw-bars" viewBox="0 0 520 470" aria-label="전 세계 데이터센터 전력 소비 막대그래프"></svg>
+    <div class="pw-calc"><small class="mono">단순 계산</small><p>이 전기로 <b>20와트 뇌</b>를 1년 내내 켠다면</p><p class="pw-n"><b class="mono">0</b><i>개</i></p><small class="pw-f mono"></small></div>
+  </div>
+  <div class="pw-jp note"><i class="mt sky"></i><b>두 배 이상</b>2030년 전망치 945TWh는 <span class="hl">일본 전체의 연간 전력 소비량</span>과 맞먹는 규모</div>
+  <div class="pw-ie"><svg viewBox="0 0 220 220" aria-label="아일랜드 전력 중 데이터센터 비중"></svg><p><b>아일랜드</b><span class="pw-it">이미 국가 전체 전력의 <b class="mono">21%</b>를 데이터센터가 소비</span><small class="pw-is">2026년에는 32%까지 오를 것으로 예상</small></p></div>
+  <p class="hand pw-bh">← 인간의 뇌는 고작 전구 하나,<br>약 <span class="mono">20</span>와트로 이 모든 생각을</p>
+</section>
+
+<!-- 14 종착지 -->
+<section class="slide" id="goal" data-title="현실적 해법과 종착지">
+  <p class="kicker">이제 AI의 경쟁력은 ‘얼마나 빠른가’를 넘어</p>
+  <h2 class="h-l gl-title">얼마나 <em>적은 에너지</em>로<br>똑똑해질 수 있는가</h2>
+  <div class="gl" data-nodrag>
+    <div class="gl-tabs"><button class="pick gt on" data-k="0"><i class="mono">①</i><b>골목길</b><span>폰 노이만 구조 · 지금</span></button><button class="pick gt" data-k="1"><i class="mono">②</i><b>고속도로로 넓히기</b><span>HBM · 현실적인 해법</span></button><button class="pick gt" data-k="2"><i class="mono">③</i><b>골목길 자체를 없애기</b><span>뉴로모픽 · 도달해야 할 종착지</span></button></div>
+    <svg class="gl-svg" viewBox="0 0 1680 340" aria-label="연산과 기억 사이의 길: 골목길, 고속도로, 그리고 하나로 합쳐진 뉴런"></svg>
+    <p class="gl-msg"></p>
+  </div>
+  <p class="hand gl-hand">전구 하나만큼의 에너지로<br>세상을 이해하는 날</p>
+</section>
+
+<!-- 15 엔비디아 -->
+<section class="slide" id="nvidia" data-title="엔비디아">
+  <p class="kicker">1일 1AI · 엔비디아 : 게임 회사에서 AI 제국으로</p>
+  <h2 class="h-l nv-title">게임 회사에서<br><em>AI 제국</em>으로</h2>
+  <figure class="nv-por"><img class="ill" src="img/jensen.webp" alt="검은 가죽 재킷을 입은 젠슨 황의 손그림 초상"><figcaption>젠슨 황 <span class="mono">Jensen Huang</span><small>트레이드마크는 검은 가죽 재킷</small></figcaption></figure>
+  <img class="ill nv-diner" src="img/diner.webp" alt="패밀리 레스토랑 칸막이 자리에서 세 사람이 커피를 앞에 두고 냅킨에 회로도를 그린다">
+  <small class="nv-dc">패밀리 레스토랑에서의 창업 — 장면을 상상해 그린 그림입니다</small>
+  <div class="nv-line">
+    <div class="nv-c c0"><b class="mono">1993</b><p>젠슨 황, 크리스 말라코프스키, 커티스 프리엠 세 명이 캘리포니아의 한 <span class="hl">패밀리 레스토랑</span>에서 창업</p><small>사명은 라틴어 ‘인비디아(Invidia, 부러움)’에서 따왔다고 알려져 있다</small></div>
+    <div class="nv-c c1"><b class="mono">2006</b><p><b>CUDA</b> 발표. GPU를 게임 그래픽뿐 아니라 과학 연산, 데이터 분석 같은 <span class="hl">범용 계산</span>에 쓰게 해 준 소프트웨어 도구</p><small>첫 10여 년은 순수한 게임용 그래픽카드 회사</small></div>
+    <div class="nv-c c2"><b class="mono">2012</b><p>알렉스넷이 GPU로 딥러닝 혁명을 일으키다 — CUDA라는 결정이 없었다면 불가능했을 일</p></div>
+    <div class="nv-c c3"><b class="mono">2024</b><p>시가총액이 한때 애플과 마이크로소프트를 제치고 <span class="hl">세계 1위</span></p></div>
+  </div>
+  <div class="nv-heart"><svg viewBox="0 0 520 300" aria-label="GPU라고 적힌 심장과 HBM이라고 적힌 혈관"></svg><p>GPU는 AI 학습의 <b>심장</b>, HBM은 그 심장에 혈액을 공급하는 <b>혈관</b>. 두 기술이 함께 발전해야 AI의 성능이 올라갑니다.</p></div>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="15장을 덮으며">
+  <p class="kicker">15장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">AI가 뇌를 따라잡으려면,<br>무엇이 <em>가장 먼저</em>일까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>더 빠른 연산</b><span>GPU를 더 빠르게</span></button>
+    <button class="vb" data-v="1"><b>더 넓은 길</b><span>HBM으로 고속도로를</span></button>
+    <button class="vb" data-v="2"><b>길을 없애기</b><span>뉴로모픽, 기억과 연산을 한곳에</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>메모리 벽</b>연산 0.1초, 나르기 1초. 연산장치와 기억장치가 떨어져 있어 데이터를 실어 나르느라 시간과 에너지를 쓴다.</div>
+    <div class="note"><b>HBM</b>메모리 칩을 층층이 쌓아 통로를 16차선으로. 그래도 메모리는 아직 GPU의 속도를 못 따라잡았다.</div>
+    <div class="note"><b>뉴로모픽</b>기억하는 곳이 곧 생각하는 곳. 손을 든 뉴런만 발표하는 뇌는 전구 하나, 약 20와트로 생각한다.</div>
+  </div>
+  <a class="next-note note" href="../ch16/"><small>다음 쪽지 · 16장</small><b>작아서 더 강하다 : SLM, 가벼움이 경쟁력이 되는 시대</b><span class="mono">16장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch15.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16장. 작아서 더 강하다 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 16장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 1조 8천억과 10억을 점으로 견주고, 지식 증류·양자화·가지치기를 직접 돌려 보고, 복사본의 복사본이 무너지는 모델 붕괴를 지켜봅니다.">
+<meta property="og:title" content="16장. 작아서 더 강하다 : SLM, 가벼움이 경쟁력이 되는 시대">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 4 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch16.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 4</b> 지능, 마침내 몸을 입고 현실로 걸어 나오다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="하늘까지 닿을 듯한 거대한 서가 앞을, 얇은 공책 한 권을 치켜든 학생이 가볍게 걸어간다"></div>
+  <h1 class="cv-title typed caret" data-type="작아서\n더 {강하다}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>16</b>장</span></div>
+  <p class="cv-sub">SLM, 가벼움이 경쟁력이 되는 시대</p>
+  <div class="cv-scale" data-nodrag aria-hidden="true"><svg viewBox="0 0 560 300"></svg></div>
+  <p class="hand cv-hand">서고 전체 대신,<br>얇은 노트 한 권</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>저울 위에 마우스를 올려 보세요</small></div>
+</section>
+
+<!-- 02 전기 먹는 하마 -->
+<section class="slide" id="hippo" data-title="전기 먹는 하마">
+  <p class="kicker">챗GPT가 등장하고, 전 세계가 열광하던 바로 그때</p>
+  <h2 class="h-l hp-title">문제는 바로<br><em>크기</em>였다</h2>
+  <p class="hp-sigh">많은 개발자들과 CTO들은 열광과 함께<br>실무적인 고민과 <b>한숨</b>을 내쉬고 있었습니다.</p>
+  <img class="ill hp-ill" src="img/hippo.webp" alt="서버 랙으로 몸이 만들어진 하마가 송전탑에서 뻗어 온 굵은 전선을 등에 꽂은 채 입을 크게 벌리고 있다">
+  <svg class="hp-lead" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="l1" pathLength="1" d="M770 540C860 470 980 312 1104 300"/>
+    <path class="l2" pathLength="1" d="M812 640C900 616 1000 540 1104 530"/>
+  </svg>
+  <div class="hp-a a1"><b class="mono">GPU × 최소 수천 개</b><p>GPT-4 수준의 LLM을 기업 내부에 직접 구축하려면 필요한 <span class="hl">고성능 GPU</span></p><div class="hp-chips"></div></div>
+  <div class="hp-a a2"><b>소형 도시 하나</b><p>를 먹여살릴 수준의 전력 소비</p><svg class="hp-city" viewBox="0 0 300 90" aria-hidden="true"><path d="M6 86H294M20 86V44H52V86M58 86V20H96V86M104 86V54H132V86M140 86V32H176V86M184 86V48H214V86M222 86V12H262V86M268 86V58H290V86"/></svg></div>
+  <div class="hp-a a3"><b>외부 클라우드라면?</b><p>AWS 같은 외부 클라우드는 비용 문제뿐 아니라, <span class="hl">보안이라는 더 근본적인 벽</span>에 부딪힙니다. 병원의 환자 기록, 은행의 금융 거래 데이터는 외국 서버로 보내는 것이 법적으로 허용되지 않는 부분들도 있었습니다.</p></div>
+  <blockquote class="hp-q"><span class="hp-qt typed" data-type="‘거대한 것이 항상 좋은가?\n우리에게는 이 거대한\n{전기 먹는 하마}가 필요한가?’"></span><small>— 기업 현장에서 제기되기 시작한 진지한 질문</small></blockquote>
+</section>
+
+<!-- 03 작은 버전이 아니다 -->
+<section class="slide" id="small" data-title="작은 버전이 아니다">
+  <p class="kicker">이 질문에 대한 답으로 조용히, 그리고 빠르게 부상한 기술</p>
+  <div class="sm-word mono" aria-label="Small Language Model"><span class="sm-l"><span class="sm-lw">Large</span><svg class="sm-strike" viewBox="0 0 400 80" aria-hidden="true"><path pathLength="1" d="M8 52C90 34 210 30 392 26"/></svg><span class="sm-s hand">Small</span></span><span class="sm-rest"> Language Model</span></div>
+  <div class="sm-ab"><span class="sm-a mono">LLM</span><svg class="sm-arr" viewBox="0 0 200 60" aria-hidden="true"><path pathLength="1" d="M8 32C60 20 120 20 176 30M160 16L180 31L158 44"/></svg><span class="sm-b mono">SLM</span><small>Small Language Model · 소형 언어 모델</small></div>
+  <div class="sm-two">
+    <figure class="sm-f f1"><svg viewBox="0 0 360 220" aria-hidden="true"><rect class="big" x="10" y="20" width="200" height="180" rx="10"/><rect class="copy" x="250" y="132" width="76" height="68" rx="6"/><path class="ar" d="M216 120C236 120 240 140 246 150"/><path class="no" d="M240 40L340 120M340 40L240 120"/></svg><figcaption>거대 언어 모델을 축소한<br>‘작은 버전’?</figcaption></figure>
+    <figure class="sm-f f2"><svg viewBox="0 0 360 220" aria-hidden="true"><path class="slot" d="M40 190H320"/><rect class="fit" x="96" y="88" width="168" height="102" rx="8"/><path class="key" d="M126 140h40M126 160h80M126 120h60"/><circle class="ok" cx="300" cy="66" r="34"/></svg><figcaption>상황에 맞춘<br>최적화된 답변</figcaption></figure>
+  </div>
+  <p class="sm-say">SLM은 LLM의 반대편에 서 있는 개념처럼 보이지만, 사실 단순히 거대 언어 모델을 축소한 ‘작은 버전’이 아닙니다.<br><span class="hl">어떤 상황에서 어떤 AI가 가장 효율적인가</span>에 대한 근본적인 질문에 대응하는 최적화된 답변이라고 봐야 합니다.</p>
+</section>
+
+<!-- 04 도서관과 족보 -->
+<section class="slide" id="books" data-title="도서관과 족보">
+  <p class="kicker">▸ 대학 도서관 vs. 일타강사 족보 : SLM은 무엇이 다른가</p>
+  <div class="print bk-lib"><img class="ill" src="img/library.webp" alt="높은 서가가 끝없이 이어진 대학 중앙도서관, 긴 열람 탁자 위에 펼친 책과 지구본과 냄비"></div>
+  <div class="bk-tag t1"><small class="mono">LLM</small><b>대학 중앙도서관</b><p>없는 책이 없습니다. 고전 철학부터 요리책, 인류가 기록한 모든 기록이 꽂혀 있습니다.</p></div>
+  <h2 class="bk-vs mono">vs.</h2>
+  <div class="bk-card note"><i class="mt sky"></i><img class="bk-nb" src="img/notebook.webp" alt="손그림 도표와 형광펜 줄이 빼곡한 스프링 공책과 형광펜"><small class="mono">SLM</small><b>일타강사의 족보</b><p>수학 공식의 핵심만 뽑은 <span class="hl">정리 노트</span>, 자주 출제되는 문법 패턴을 집약한 <span class="hl">영어 족보</span> — 필요한 것만 극도로 압축한 자료</p></div>
+  <p class="hand bk-hand">수능을 앞둔 수험생에게 필요한 건<br>그 방대한 서고가 아니다!</p>
+</section>
+
+<!-- 05 데이터 식단 -->
+<section class="slide" id="diet" data-title="통째로 vs. 골라서">
+  <p class="kicker">양보다 질 · 합성 데이터 Synthetic Data</p>
+  <h2 class="dt-title">통째로 <em>삼키거나</em>,<br>골라서 먹거나</h2>
+  <div class="dt-modes" data-nodrag>
+    <button class="dm on" data-m="llm"><b>LLM처럼</b><span>인터넷을 통째로</span></button>
+    <button class="dm" data-m="slm"><b>SLM처럼</b><span>핵심만 정제해서</span></button>
+    <button class="dm" data-m="syn"><b>+ 합성 데이터</b><span>LLM이 만든 고품질 답변</span></button>
+  </div>
+  <p class="dt-say"></p>
+  <div class="dt-box" data-nodrag>
+    <svg class="dt-svg" viewBox="0 0 900 760" aria-hidden="true"></svg>
+    <div class="dt-tally"><p><span>먹은 데이터</span><b class="mono n">0</b><i>장</i></p><p><span>그중 좋은 글</span><b class="mono q">0</b><i>%</i></p></div>
+  </div>
+  <p class="dt-leg"><i class="g"></i>잘 쓴 글 <i class="b"></i>엉터리 블로그 글 <i class="e"></i>인간의 실수 <i class="s"></i>LLM이 만든 문항</p>
+  <small class="dt-src">시연용: 쪽지의 종류는 본문의 표현이고, 섞인 비율은 지어낸 값입니다.</small>
+</section>
+
+<!-- 06 점 1,800개 -->
+<section class="slide" id="dots" data-title="1조 8천억 vs. 10억">
+  <p class="kicker">마이크로소프트의 Phi 시리즈 · 구글의 Gemma</p>
+  <h2 class="h-l ds-title">1조 8천억<br>vs. <em>10억</em></h2>
+  <div class="ds-lab">
+    <p class="ds-big"><b class="mono">GPT-4</b> 1조 8천억 개 수준의 파라미터를 가진 것으로 <span class="hl">추정</span></p>
+    <p class="ds-small">대표적인 SLM은 <b class="mono">10억</b>~<b class="mono">70억</b> 개, 많아도 <b class="mono">130억</b> 개 수준</p>
+  </div>
+  <div class="ds-chips" data-nodrag>
+    <button class="dc on" data-n="1"><b class="mono">10억</b><span>점 1개</span></button>
+    <button class="dc" data-n="7"><b class="mono">70억</b><span>점 7개</span></button>
+    <button class="dc" data-n="13"><b class="mono">130억</b><span>점 13개</span></button>
+  </div>
+  <div class="ds-ratio"><b class="mono">1,800</b><span>배</span><small>1조 8천억 ÷ 10억 · 단순 계산</small></div>
+  <svg class="ds-grid" viewBox="0 0 1080 540" data-nodrag></svg>
+  <p class="ds-cap mono">GPT-4(추정) = 점 <b>0</b>개 · 점 하나 = 파라미터 10억 개 · 단순 계산</p>
+  <p class="ds-msg">파라미터 수는 훨씬 적지만 특정 벤치마크에서 훨씬 큰 모델들과 <span class="hl">어깨를 나란히</span> 하는 성능 — 더 적은 전력, 더 적은 GPU. 이것이 SLM 혁명이 던지는 핵심 메시지입니다.</p>
+</section>
+
+<!-- 07 증류 -->
+<section class="slide" id="still" data-title="막걸리를 소주로">
+  <p class="kicker">큰 모델을 작게 만드는 세 가지 마법 ① · 지식 증류 Knowledge Distillation</p>
+  <ol class="mg-tabs mono" aria-hidden="true"><li class="on">① 증류</li><li>② 양자화</li><li>③ 가지치기</li></ol>
+  <h2 class="h-l st-title">막걸리를<br><em>소주</em>로</h2>
+  <p class="st-def">이름 그대로, 큰 모델의 지식을 작은 모델에게 <b>증류해서 옮기는</b> 기술입니다.</p>
+  <img class="ill st-ill" src="img/distill.webp" alt="불 위에서 끓는 탁한 막걸리 솥, 구불구불한 냉각관을 지나 작은 병으로 맑은 방울이 떨어지는 증류기">
+  <svg class="st-drops" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="st-lb l1"><b>낮은 알코올 도수</b><span>막걸리</span></div>
+  <div class="st-lb l2"><b>고온의 증류기</b><span>본질만 추출</span></div>
+  <div class="st-lb l3"><b>높은 도수</b><span>소주</span></div>
+  <div class="st-map">
+    <div class="sp t"><b>거대한 교사 모델</b><span>문제를 푼다</span></div>
+    <svg class="sp-ar a1" viewBox="0 0 140 40" aria-hidden="true"><path pathLength="1" d="M4 20H124M110 8L128 20L110 32"/></svg>
+    <div class="sp d"><b>풀이 과정과 답변</b><span>= 학습 데이터</span></div>
+    <svg class="sp-ar a2" viewBox="0 0 140 40" aria-hidden="true"><path pathLength="1" d="M4 20H124M110 8L128 20L110 32"/></svg>
+    <div class="sp s"><b>훨씬 작은 학생 모델</b><span>핵심 지식을 상당 부분 흡수</span></div>
+  </div>
+  <p class="hand st-hand">뛰어난 선생님이<br>수십 년의 경험을 압축해<br>핵심 노하우만 제자에게!</p>
+</section>
+
+<!-- 08 확률표 -->
+<section class="slide" id="soft" data-title="정답 하나 vs. 확률표">
+  <p class="kicker">1일 1AI · 지식 증류 : 선생님의 지혜를 제자에게 옮기는 기술</p>
+  <h2 class="sf-title">정답 하나보다<br><em>확률표</em> 전체를</h2>
+  <figure class="sf-por"><img class="ill" src="img/por_hinton.webp" alt="제프리 힌튼 초상(손그림)"><figcaption>제프리 힌튼<span class="mono">Geoffrey Hinton</span></figcaption></figure>
+  <p class="sf-who"><b class="mono">2015</b> 힌튼이 공동 저자로 참여한 논문에서 체계화된 개념.<small>딥러닝의 대부 · 역전파의 증명자 · 튜링상과 노벨 물리학상 수상자</small></p>
+  <div class="sf-lab" data-nodrag>
+    <div class="sf-t"><h3><span class="mono">교사</span> 고양이 사진을 본 교사 모델의 확률 분포</h3><ol class="sf-bars teacher"></ol></div>
+    <div class="sf-ss">
+      <div class="sf-s a"><h3><span class="mono">학생 A</span> 정답만 배운다 <small>목표: 고양이 100%</small></h3><ol class="sf-bars"></ol><p class="sf-ans"></p></div>
+      <div class="sf-s b"><h3><span class="mono">학생 B</span> 확률 분포 전체를 배운다</h3><ol class="sf-bars"></ol><p class="sf-ans"></p></div>
+    </div>
+    <div class="sf-ctl"><button class="btn" data-act="run">▶ 증류하기</button><button class="btn" data-act="reset">처음부터</button><p class="sf-ep mono">학습 <b>0</b>회</p></div>
+  </div>
+  <p class="sf-note">막대 길이는 로그 눈금입니다(0.01%도 보이게). ‘그 밖’은 네 값을 뺀 나머지(단순 계산). 두 학생은 이 페이지에서 실제로 경사 하강법으로 학습합니다.</p>
+  <div class="sf-hid note"><i class="mt"></i><b>확률 분포 속 숨겨진 지식</b><span class="hl">‘고양이와 호랑이는 비슷하게 생겼고, 자동차와는 전혀 다르다’</span>. 교사 모델이 수천억 개의 파라미터로 세상을 이해한 방식의 ‘에센스’를 수십억 개의 파라미터를 가진 학생 모델에 농축합니다.<small>구글의 Gemma, 마이크로소프트의 Phi 시리즈도 이 기법을 적극 활용합니다. 최근에는 교사 없이 스스로 출력을 정제하는 ‘자기 증류’도 연구되고 있습니다.</small></div>
+</section>
+
+<!-- 09 양자화 -->
+<section class="slide" id="quant" data-title="양자화">
+  <p class="kicker">큰 모델을 작게 만드는 세 가지 마법 ② · 양자화 Quantization</p>
+  <ol class="mg-tabs mono" aria-hidden="true"><li>① 증류</li><li class="on">② 양자화</li><li>③ 가지치기</li></ol>
+  <h2 class="h-l qt-title">숫자의 <em>정밀도</em>를<br>낮춘다</h2>
+  <p class="qt-def">파라미터 값은 기본적으로 <b>32비트</b> 또는 <b>16비트</b> 부동소수점 숫자로 저장됩니다. 이것을 <b>8비트</b>나 <b>4비트</b>처럼 더 낮은 정밀도로 바꾸면 파일 크기와 메모리 사용량이 극적으로 줄어듭니다. 잘 설계된 양자화는 성능 손실을 최소화하면서도 모델을 <span class="hl">1/4 크기</span>로 줄일 수 있습니다.</p>
+  <div class="qt-lab" data-nodrag>
+    <div class="qt-bits"><button class="qb on" data-b="32">32비트</button><button class="qb" data-b="16">16비트</button><button class="qb" data-b="8">8비트</button><button class="qb" data-b="4">4비트</button><button class="qb" data-b="2">2비트</button></div>
+    <svg class="qt-line" viewBox="0 0 1680 230"></svg>
+    <div class="qt-read">
+      <p class="qt-one"><span>가중치 하나</span><b class="mono v0">0.73519283</b><i class="mono">→</i><b class="mono v1">0.73519283</b></p>
+      <p class="qt-err"><span>스물네 개의 평균 오차</span><b class="mono">0</b></p>
+    </div>
+    <div class="qt-size">
+      <p><span>파라미터 70억 개 모델의 파일 크기</span><small>70억 × 비트 수 ÷ 8 · 단순 계산</small></p>
+      <div class="qt-bar"><i></i><b class="mono">28 GB</b></div>
+      <p class="qt-frac"><span class="mono">32비트의 <b>1</b></span></p>
+    </div>
+    <figure class="qt-pic"><canvas width="240" height="160"></canvas><figcaption class="hand">초고해상도 사진을 JPEG로 압축하듯</figcaption><small>같은 원리로 사진의 색 단계를 줄이면</small></figure>
+  </div>
+  <small class="qt-src">시연용: 가중치 스물네 개는 지어낸 값입니다. 8비트 이하는 −1~1을 같은 간격의 칸으로 나눠 가장 가까운 칸에 붙이는 단순한 방식으로 계산합니다.</small>
+</section>
+
+<!-- 10 가지치기 -->
+<section class="slide" id="prune" data-title="가지치기">
+  <p class="kicker">큰 모델을 작게 만드는 세 가지 마법 ③ · 가지치기 Pruning</p>
+  <ol class="mg-tabs mono" aria-hidden="true"><li>① 증류</li><li>② 양자화</li><li class="on">③ 가지치기</li></ol>
+  <h2 class="h-l pr-title">거의 안 쓰는 가지는 <em>잘라낸다</em></h2>
+  <p class="pr-def">사람도 많이 사용하지 않는 기억은 점점 희미해지듯, AI 모델에도 <span class="hl">거의 활성화되지 않는 불필요한 파라미터</span>들이 존재합니다.</p>
+  <div class="pr-lab" data-nodrag>
+    <svg class="pr-net" viewBox="0 0 980 600"></svg>
+    <div class="pr-side">
+      <div class="pr-map"><canvas width="120" height="120"></canvas><svg viewBox="0 0 360 360"></svg></div>
+      <p class="pr-acc"><span>시험 점 400개 중 맞힘</span><b class="mono">—</b></p>
+      <p class="pr-kept mono">남은 연결 <b>130</b> / 130</p>
+    </div>
+    <div class="pr-ctl"><div class="pr-mode"><button class="pm on" data-m="mag">약한 연결부터 자르기</button><button class="pm" data-m="rand">아무거나 무작위로</button></div></div>
+    <label class="pr-slide"><span>잘라낸 연결</span><b class="mono">0%</b><input type="range" min="0" max="95" step="5" value="0" aria-label="잘라낸 연결 비율"></label>
+    <p class="pr-msg"></p>
+  </div>
+  <small class="pr-src">시연용: 점이 원 안(주황)인지 밖인지 가리는 작은 신경망(연결 130개)을 이 페이지에서 직접 학습시킨 뒤, 연결을 잘라 가며 시험합니다. ‘약한 연결’은 가중치의 절댓값이 작은 연결입니다.</small>
+</section>
+
+<!-- 11 세 마법을 합치면 -->
+<section class="slide" id="phone" data-title="스마트폰 속으로">
+  <p class="kicker">이 세 가지 기술들이 조합되면</p>
+  <h2 class="h-l ph-title">수백 기가바이트에서<br><em>스마트폰</em> 속으로</h2>
+  <div class="ph-lab" data-nodrag>
+    <div class="ph-sw">
+      <button class="ps" data-k="d"><b>① 증류</b><span>큰 교사 → 작은 학생</span></button>
+      <button class="ps" data-k="q"><b>② 양자화</b><span>32비트 → 4비트</span></button>
+      <button class="ps" data-k="p"><b>③ 가지치기</b><span>약한 연결 잘라내기</span></button>
+    </div>
+    <svg class="ph-svg" viewBox="0 0 1180 640"></svg>
+    <p class="ph-read"><span class="mono ph-u">수백 GB</span><small class="ph-st">처음의 LLM</small></p>
+  </div>
+  <p class="ph-cap">개념도 — 상자 크기는 실제 비율이 아닙니다. 본문: “처음에는 수백 기가바이트에 달하던 LLM이 스마트폰에 탑재 가능한 기가바이트 수준으로 압축되어 SLM으로 재탄생할 수 있습니다.”</p>
+  <p class="hand ph-hand">세 가지를 모두 켜 보세요</p>
+</section>
+
+<!-- 12 비용 -->
+<section class="slide" id="cost" data-title="비용">
+  <p class="kicker">▸ 비용, 보안, 통제 : 기업이 SLM을 선택하는 세 가지 이유 ① 비용</p>
+  <h2 class="cs-title">한 달 <em>청구서</em></h2>
+  <p class="cs-book">“직원 <b class="mono">1,000</b>명이 하루에 <b class="mono">100</b>번씩 LLM API를 호출한다면, 한 달 비용이 <span class="hl">수억 원</span>에 달할 수도 있죠.”</p>
+  <div class="cs-lab" data-nodrag>
+    <div class="cs-in">
+      <label data-k="emp"><span>직원 수</span><output class="mono"></output><input type="range" min="100" max="5000" step="100" aria-label="직원 수"></label>
+      <label data-k="calls"><span>한 사람이 하루에 호출</span><output class="mono"></output><input type="range" min="10" max="300" step="10" aria-label="하루 호출 수"></label>
+      <label data-k="price" class="as"><span>호출 한 번 비용 <i>가정</i></span><output class="mono"></output><input type="range" min="10" max="300" step="10" aria-label="호출 한 번 비용"></label>
+      <label data-k="init" class="as"><span>SLM 자체 서버 초기 투자 <i>가정</i></span><output class="mono"></output><input type="range" min="2" max="60" step="1" aria-label="초기 투자"></label>
+      <label data-k="ops" class="as"><span>SLM 한 달 운영비 <i>가정</i></span><output class="mono"></output><input type="range" min="0" max="10" step="1" aria-label="한 달 운영비"></label>
+    </div>
+    <div class="cs-out">
+      <p class="cs-month"><span>외부 LLM API · 한 달</span><b class="mono">3.0억 원</b><small class="mono">1,000명 × 100번 × 30일 × 100원</small></p>
+      <svg class="cs-chart" viewBox="0 0 900 470"></svg>
+      <div class="cs-ev"><button class="btn" data-act="hike">어느 날 API 가격이 오른다면?</button><p class="cs-be"></p></div>
+    </div>
+  </div>
+  <small class="cs-src">시연용 계산기: 호출당 비용·초기 투자·운영비는 실제 견적이 아닌 가정값이고, 한 달은 30일로 단순 계산합니다. 가격 인상은 13개월째부터 호출 비용이 두 배가 된다고 가정합니다.</small>
+  <div class="cs-power note"><i class="mt sky"></i><b>‘토큰당 전력 비용’</b>AI가 토큰 하나를 처리하는 데 드는 전력량을 따지는 개념이 등장할 정도로, AI의 전력 비용은 가장 심각한 화두입니다. 마이크로소프트는 데이터센터 전력을 확보하려고 <span class="hl">1970년대에 사고로 폐기되었던 원자력 발전소를 다시 복구하는 사업</span>을 추진하기도 합니다.</div>
+</section>
+
+<!-- 13 보안과 통제 -->
+<section class="slide" id="guard" data-title="보안과 통제">
+  <p class="kicker">기업이 SLM을 선택하는 세 가지 이유 ② 보안 · ③ 통제</p>
+  <h2 class="gd-title">우리 데이터는 <em>우리 안</em>에서,<br>업데이트는 <em>우리 손</em>으로</h2>
+  <div class="gd-lab" data-nodrag>
+    <div class="gd-docs">
+      <button class="gdoc" data-d="0"><svg viewBox="0 0 60 72" aria-hidden="true"><path d="M6 4H40L56 20V68H6Z"/><path d="M40 4V20H56M22 34h18M31 25v18"/></svg><b>병원의 환자 기록</b></button>
+      <button class="gdoc" data-d="1"><svg viewBox="0 0 60 72" aria-hidden="true"><path d="M6 4H40L56 20V68H6Z"/><path d="M40 4V20H56M16 34h28M16 44h28M16 54h18"/></svg><b>은행의 금융 거래 데이터</b></button>
+      <button class="gdoc" data-d="2"><svg viewBox="0 0 60 72" aria-hidden="true"><path d="M6 4H40L56 20V68H6Z"/><path d="M40 4V20H56M16 56V44M28 56V34M40 56V40"/></svg><b>내부 데이터 분석</b></button>
+    </div>
+    <svg class="gd-svg" viewBox="0 0 1680 560"></svg>
+    <div class="gd-dst ext"><small>외부 LLM</small><b>바다 건너 외국 서버</b></div>
+    <div class="gd-dst own"><small>자체 운영 SLM</small><b>우리 회사 서버</b></div>
+    <p class="gd-say"></p>
+    <div class="gd-ev"><span>외부에서 일어나는 일</span><button class="ge" data-e="0">모델 업데이트</button><button class="ge" data-e="1">정책 변경</button><button class="ge" data-e="2">API 가격 인상</button><button class="ge" data-e="3">특정 기능 제한</button><button class="ge" data-e="4">서비스 종료</button></div>
+  </div>
+  <p class="hand gd-hand">서류를 눌러 보내 보고,<br>아래 사건도 눌러 보세요</p>
+</section>
+
+<!-- 14 합성 데이터 -->
+<section class="slide" id="synth" data-title="합성 데이터">
+  <p class="kicker">1일 1AI · 합성 데이터 : AI가 AI의 스승이 되는 시대</p>
+  <h2 class="h-l sy-title">실제 세계에서 모은 게 아닌,<br>AI가 <em>만든</em> 학습 데이터</h2>
+  <p class="sy-gart"><b>가트너</b>는 <b class="mono">2030</b>년까지 AI 모델 학습에 쓰이는 데이터의 <span class="hl">상당 부분이 합성 데이터</span>가 될 것으로 전망합니다.</p>
+  <div class="sy-cols">
+    <div class="sy-c c1"><i class="no mono">1</i><svg viewBox="0 0 400 200" aria-hidden="true"></svg><b>현실 데이터의 한계</b><p>의료·금융·군사 분야는 개인정보 보호 규정 때문에 실제 데이터를 쓰기 어렵습니다. 합성 데이터는 <span class="hl">통계적 특성은 유지</span>하면서도 개인을 특정할 수 없습니다.</p></div>
+    <div class="sy-c c2"><i class="no mono">2</i><svg viewBox="0 0 400 200" aria-hidden="true"></svg><b>데이터 불균형 해소</b><p>희귀 질환이나 극단적 상황의 데이터는 현실에서 충분히 모으기 어렵습니다. 부족한 사례를 보충하면 <span class="hl">AI의 편향을 줄일</span> 수 있습니다.</p></div>
+    <div class="sy-c c3"><i class="no mono">3</i><svg viewBox="0 0 400 200" aria-hidden="true"></svg><b>교사-학생 방식</b><p>LLM이 생성한 고품질 답변을 SLM의 학습 데이터로 활용합니다. 앞에서 본 <span class="hl">일타강사의 핵심 문항</span>입니다.</p></div>
+  </div>
+  <small class="sy-src">각 칸의 작은 그림은 이해를 돕는 개념도입니다.</small>
+</section>
+
+<!-- 15 모델 붕괴 -->
+<section class="slide" id="collapse" data-title="복사본의 복사본">
+  <p class="kicker">다만 합성 데이터에도 위험이 있습니다 · 모델 붕괴</p>
+  <h2 class="cl-title">복사본의<br><em>복사본</em></h2>
+  <img class="ill cl-ill" src="img/copier.webp" alt="복사기가 같은 꽃 그림을 계속 찍어 내는데, 뒤로 갈수록 그림이 흐려지고 일그러진다">
+  <p class="cl-def">AI가 만든 데이터로 AI를 학습시키는 과정이 반복되면, 원본 데이터의 <span class="hl">편향이 증폭</span>되거나 현실과 동떨어진 패턴이 학습될 수 있습니다.</p>
+  <div class="cl-lab" data-nodrag>
+    <svg class="cl-svg" viewBox="0 0 1180 600"></svg>
+    <div class="cl-ctl">
+      <button class="btn" data-act="one">한 세대 복사</button><button class="btn" data-act="all">12세대까지</button><button class="btn" data-act="reset">처음부터</button>
+      <label class="cl-mix"><input type="checkbox"> 세대마다 <b>실제 데이터 30%</b> 섞기</label>
+    </div>
+    <div class="cl-read"><p><span>남은 종류</span><b class="mono k">8</b><i>/ 8</i></p><p><span>가장 흔한 것의 비율</span><b class="mono t">25%</b></p></div>
+    <p class="cl-msg"></p>
+  </div>
+  <small class="cl-src">시연용: 여덟 가지 사례와 처음 비율은 지어낸 값입니다(맨 오른쪽 둘이 희귀 사례). 세대마다 앞 세대 40개의 빈도만 보고 새로 40개를 뽑는 계산이 실제로 돌아갑니다.</small>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="16장을 덮으며">
+  <p class="kicker">16장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">모든 일에 <em>가장 큰</em> AI가 필요할까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>클수록 든든하다</b><span>없는 책이 없는 도서관</span></button>
+    <button class="vb" data-v="1"><b>일에 맞는 크기면 된다</b><span>족보 한 권이면 충분하다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>작은 버전이 아니다</b>도서관이 아니라 족보. 양보다 질로 공부한 Phi·Gemma는 파라미터가 훨씬 적어도 특정 벤치마크에서 큰 모델과 어깨를 나란히 한다.</div>
+    <div class="note"><b>세 가지 마법</b>증류 · 양자화 · 가지치기. 수백 기가바이트의 LLM이 스마트폰에 들어가는 기가바이트 수준으로.</div>
+    <div class="note"><b>비용 · 보안 · 통제</b>초기 투자 뒤엔 한계 비용이 거의 없고, 데이터는 안에 머물고, 업데이트 시점은 기업 스스로 정한다.</div>
+  </div>
+  <a class="next-note note" href="../ch17/"><small>다음 쪽지 · 17장</small><b>인터넷 없이도 AI가 작동한다 : 온디바이스 AI와 에지 컴퓨팅의 시대</b><span class="mono">17장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch16.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
