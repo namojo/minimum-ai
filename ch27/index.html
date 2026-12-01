@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>27장. 프롬프트 대신 뇌파로 소통하는 시대 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 27장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 같은 생각을 세 자리에서 들어 보고, 가상 운동 피질 뉴런 1,024개의 신호를 해독해 커서를 움직이고, 저장된 뇌 신호에서 비밀번호가 새어 나가는 장면을 겪어 봅니다.">
+<meta property="og:title" content="27장. 프롬프트 대신 뇌파로 소통하는 시대 : BCI가 여는 새로운 세계">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch27.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="안락의자에 눈을 감고 앉은 사람의 뒤통수에서 물결 같은 뇌파가 흘러나와 커서가 되어 떠 있는 태블릿에 닿는다. 바닥에는 쓰지 않는 키보드와 마우스"></div>
+  <svg class="cv-wave" viewBox="0 0 1920 1080" aria-hidden="true"><path class="cv-base" d="M960 214H1860"/><path class="cv-line" d=""/><circle class="cv-pen" r="9" cx="1860" cy="214"/></svg>
+  <p class="hand cv-wl">마우스를 움직여 보세요 — 뇌파가 출렁입니다</p>
+  <h1 class="cv-title typed caret" data-type="프롬프트 대신\n뇌파로 소통하는\n{시대}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>27</b>장</span></div>
+  <p class="cv-sub">BCI가 여는 새로운 세계</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>BCI = Brain-Computer Interface, 뇌와 컴퓨터를 잇는 인터페이스 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 마크 잭슨 -->
+<section class="slide" id="jackson" data-title="뇌혈관 속의 칩">
+  <p class="kicker">미국 펜실베이니아 · 싱크론사의 ‘스텐트로드’</p>
+  <h2 class="h-l jk-title">뇌혈관 속의<br><em>칩</em> 하나</h2>
+  <p class="jk-who"><b class="mono">65</b><span>세</span> 마크 잭슨</p>
+  <img class="ill jk-ill" src="img/stent.webp" alt="반투명한 혈관 속에 자리 잡은 그물 모양의 작은 원통, 그 위에 주황 전극 점들. 가는 철사가 혈관 밖으로 이어진다">
+  <svg class="jk-line" viewBox="0 0 1920 1080" aria-hidden="true"><path pathLength="1" d="M150 676C420 640 560 720 820 690S1240 620 1500 660S1720 700 1800 672"/></svg>
+  <div class="jk-st s0"><b class="mono">2021</b><h3>루게릭병 진단</h3><p>팔의 움직임과 <span class="hl">목소리</span>를 잃었습니다.</p></div>
+  <div class="jk-st s1"><b class="mono">2023.8</b><h3>뇌혈관에 칩을</h3><p>싱크론사에서 <span class="hl">‘스텐트로드’</span>라는 칩을 뇌혈관에 이식받았습니다.</p></div>
+  <div class="jk-st s2"><b class="mono">2025</b><h3>세계 최초</h3><p><span class="hl">뇌파를 통해 IT 기기를 조작</span>할 수 있다는 것을 증명해냈습니다.</p></div>
+  <p class="hand jk-hand">목소리도, 팔도 아닌 —<br>생각이 손이 되었다</p>
+</section>
+
+<!-- 03 놀랜드 아르보 -->
+<section class="slide" id="noland" data-title="생각만으로 체스를">
+  <p class="kicker">같은 해 · 일론 머스크의 뉴럴링크 Neuralink, 거대한 도약</p>
+  <blockquote class="nl-q"><p class="nl-qt typed" data-type="“이게 이렇게 잘될 줄은 몰랐어요.\n어느 순간 이것은 내가 생각했던 것보다\n{훨씬 큰 일}이라는 것을 깨달았습니다.”"></p><small>— 놀랜드 아르보, 뉴럴링크의 첫 번째 임상시험 참가자 · 인터뷰에서</small></blockquote>
+  <img class="ill nl-ill" src="img/chess.webp" alt="체스판 위로 주황 폰 하나가 보이지 않는 힘에 들린 듯 떠 있고, 점선 물결이 위로 이어진다">
+  <div class="nl-acts"><p class="nl-lead">사지마비 환자였던 그는 <b>생각만으로</b></p><span class="nl-a"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 50h16M24 50l3-14h6l3 14M26 36c-6-3-6-12 0-16c2-6 6-6 8 0c6 4 6 13 0 16"/></svg>체스를 두고</span><span class="nl-a"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="26" cy="26" r="15"/><path d="M37 37l13 13"/></svg>웹을 검색하고</span><span class="nl-a"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="18" width="44" height="26" rx="12"/><path d="M20 26v10M15 31h10"/><circle cx="40" cy="28" r="2.5"/><circle cx="44" cy="34" r="2.5"/></svg>게임을 즐겼습니다</span></div>
+  <div class="nl-end"><p class="nl-old"><s>키보드</s><s>마우스</s><s>터치스크린</s><s>음성명령</s></p><h2><em>생각 그 자체</em>가<br>인터페이스가 되는 시대</h2></div>
+  <p class="hand nl-hand">AI와 대화하던 방식들이 저문다</p>
+</section>
+
+<!-- 04 인터페이스의 진화 -->
+<section class="slide" id="history" data-title="손가락에서 뇌파로">
+  <p class="kicker">손가락에서 뇌파로 · 인간과 기계 사이 인터페이스의 진화</p>
+  <h2 class="h-l hs-title">끊임없는<br><em>불편함</em>과의 싸움</h2>
+  <img class="ill hs-ill" src="img/cables.webp" alt="거대한 옛 컴퓨터의 배선판에 두 손이 케이블을 꽂고 있다. 수십 가닥의 케이블이 얽혀 있다">
+  <div class="hs" data-nodrag>
+    <svg class="hs-bridge" viewBox="0 0 1680 380" aria-hidden="true"></svg>
+    <div class="hs-ask note"><i class="mt sky"></i><small>같은 부탁 ‘체스의 폰을 두 칸 앞으로’를 기계에게 건네면 <span>(예시)</span></small><p class="hs-say"></p></div>
+    <div class="hs-era"><b class="mono hs-yr">1940년대</b><h3 class="hs-nm">에니악 ENIAC</h3><p class="hs-tx"></p></div>
+    <div class="hs-track"><i class="hs-rail"></i><i class="hs-fill"></i><div class="hs-stops"></div><button class="hs-knob" aria-label="시대 고르기"></button></div>
+  </div>
+  <p class="hand hs-hand">손잡이를 끌어 시대를 넘겨 보세요</p>
+  <small class="hs-src">다리의 길이는 ‘사람의 생각과 기계 사이의 거리’를 보여 주는 개념도입니다 · 연도와 방식은 책의 내용</small>
+</section>
+
+<!-- 05 세 가지 길 -->
+<section class="slide" id="routes" data-title="세 가지 길">
+  <p class="kicker">두개골을 여는 자와 혈관을 타는 자 · BCI의 여러 접근 방법</p>
+  <h2 class="h-l rt-title">뇌 신호를<br><em>어디서</em> 듣는가</h2>
+  <svg class="rt-head" viewBox="0 0 900 820" data-nodrag></svg>
+  <div class="rt-tabs" data-nodrag>
+    <button class="rt-tab" data-k="inv"><b class="mono">1</b><span>침습형</span><small>피질에 전극을 심는다</small></button>
+    <button class="rt-tab" data-k="vas"><b class="mono">2</b><span>혈관 속으로</span><small>혈관을 따라 밀어넣는다</small></button>
+    <button class="rt-tab" data-k="non"><b class="mono">3</b><span>비침습형</span><small>머리 표면에 붙인다</small></button>
+  </div>
+  <div class="rt-card note"><i class="mt"></i><h3 class="rt-h"></h3><p class="rt-p"></p><p class="rt-ex"></p></div>
+  <p class="rt-foot">BCI의 세 가지 유형, 아직 <span class="hl">실용화까지는 많은 과제</span>가 있습니다.</p>
+  <p class="hand rt-hand">번호를 눌러 길을 따라가 보세요</p>
+</section>
+
+<!-- 06 세 개의 귀 -->
+<section class="slide" id="ears" data-title="세 개의 귀">
+  <p class="kicker">같은 생각을 세 자리에서 듣는다면</p>
+  <h2 class="ea-title">같은 생각,<br>세 개의 <em>귀</em></h2>
+  <p class="ea-lead">침습형은 <span class="hl">뇌세포 바로 옆에서</span> 신호를 듣기 때문에 가장 정확하고 선명한 신호를 얻습니다. 멀어질수록 무엇이 달라질까요?</p>
+  <div class="ea" data-nodrag>
+    <div class="ea-row r0"><header><b>침습형</b><small>뉴런 바로 옆의 전극</small></header><svg class="ea-tr" viewBox="0 0 1120 170" preserveAspectRatio="none"></svg><p class="ea-read"><b class="mono">—</b><span></span></p></div>
+    <div class="ea-row r1"><header><b>혈관 속</b><small>운동 피질 인근 혈관</small></header><svg class="ea-tr" viewBox="0 0 1120 170" preserveAspectRatio="none"></svg><p class="ea-read"><b class="mono">—</b><span></span></p></div>
+    <div class="ea-row r2"><header><b>비침습형</b><small>머리 표면의 센서</small></header><svg class="ea-tr" viewBox="0 0 1120 170" preserveAspectRatio="none"></svg><p class="ea-read"><b class="mono">—</b><span></span></p></div>
+    <p class="ea-axis mono"><span>0초</span><span class="on">‘오른쪽으로!’ 생각하는 0.8초</span><span>2초</span></p>
+    <div class="ea-ctl"><button class="btn" data-act="think">▶ 다시 생각하기</button><p class="ea-msg">세 줄은 <b>같은 순간, 같은 생각</b>을 들은 것입니다. 주황 눈금은 전극 바로 옆 뉴런 하나가 실제로 발화한 때입니다.</p></div>
+  </div>
+  <small class="ea-src">시연용 가상 신경 신호 · 뉴런 1,024개짜리 가상 운동 피질에서 만들었고, 멀어질수록 여러 뉴런이 섞이고 흐려지도록 단순화했습니다 · 발화는 잡음의 5배를 넘는 골짜기로 셉니다</small>
+</section>
+
+<!-- 07 생각을 커서로 -->
+<section class="slide" id="decode" data-title="생각을 커서로">
+  <p class="kicker">생각만으로 컴퓨터를 조작한다는 것 · 뇌 신호를 읽어 방향으로 바꾸기</p>
+  <h2 class="h-l dc-title">생각을<br><em>커서</em>로</h2>
+  <div class="dc" data-nodrag>
+    <div class="dc-tabs"><button class="chip on" data-k="inv">침습형 · 전극 <b class="mono">1,024</b></button><button class="chip" data-k="vas">혈관 속 · 전극 <b class="mono">16</b></button><button class="chip" data-k="non">비침습형 · 센서 <b class="mono">8</b></button></div>
+    <div class="dc-brain"><canvas width="640" height="640"></canvas><svg viewBox="0 0 640 640" aria-hidden="true"></svg><p>가상 운동 피질 <b class="mono">32 × 32 = 1,024</b> 뉴런 · 점이 켜지면 발화</p></div>
+    <svg class="dc-arena" viewBox="-360 -360 720 720"></svg>
+    <div class="dc-side">
+      <p class="dc-st"><small>지금 머릿속 의도</small><b class="dc-int">—</b></p>
+      <p class="dc-st"><small>해독기가 읽은 방향</small><b class="dc-dec mono">—</b></p>
+      <ol class="dc-log"></ol>
+      <div class="dc-btns"><button class="btn" data-act="auto">8방향 시험</button><button class="btn" data-act="clear">지우기</button></div>
+    </div>
+  </div>
+  <p class="dc-msg">오른쪽 동그라미 하나를 누르세요. 그곳으로 가고 싶다는 <b>생각</b>은 가상 뇌가 대신 합니다. 해독기는 <span class="hl">전극에 들린 신호만 보고</span> 방향을 알아냅니다.</p>
+  <small class="dc-src">시연용 · 가상 뉴런마다 좋아하는 방향이 있고(코사인 튜닝), 해독기는 보정 64칸으로 맞춘 최적 선형 해독기가 실제로 계산합니다. 전극 1,024개는 책의 N1 전극 수, 16·8개와 잡음은 단순화한 값입니다.</small>
+</section>
+
+<!-- 08 그림자 -->
+<section class="slide" id="shadow" data-title="뇌를 읽는 시대의 그림자">
+  <p class="kicker">뇌를 읽는 시대의 어두운 그림자</p>
+  <h2 class="sh-title">빛이 찬란할수록<br><em>그림자</em>도 짙어진다</h2>
+  <p class="sh-q">BCI가 생각을 읽을 수 있다면, 우리의 생각에 대한 <span class="hl">사생활</span>은 어떻게 보장될까요?</p>
+  <div class="sh" data-nodrag>
+    <div class="sh-pad"><svg viewBox="-230 -230 460 460"></svg><p class="sh-pin mono"><i></i><i></i><i></i><i></i></p><small>숫자를 눌러 ‘생각으로’ 비밀번호 4자리를 넣어 보세요</small></div>
+    <svg class="sh-flow" viewBox="0 0 560 300" aria-hidden="true"></svg>
+    <div class="sh-srv"><header><b>회사 서버</b><small>저장된 뇌 신호 기록</small></header><ol class="sh-recs"></ol></div>
+    <div class="sh-ctl"><label class="sh-tg"><input type="checkbox"> <b>정신적 프라이버시 보장</b><span>원신호는 기기 밖으로 나가지 않는다</span></label><button class="btn" data-act="hack" disabled>서버가 해킹당했다면?</button><button class="btn" data-act="reset">처음부터</button></div>
+    <div class="sh-hk"><small>해커가 기록을 해독기에 넣으면</small><b class="mono">— — — —</b></div>
+  </div>
+  <p class="sh-msg">뇌 데이터가 <b>해킹당하거나 기업에 의해 수집된다면?</b> SF 영화의 소재가 아니라, 지금 이 순간 현실적으로 논의되고 있는 의제입니다.</p>
+  <small class="sh-src">시연용 · 숫자 8개를 8방향에 놓고, 앞 장의 가상 뇌(침습형)가 그 방향을 0.6초 동안 생각한 신호를 기록합니다. 해커는 같은 해독기로 기록을 거꾸로 풀 뿐입니다.</small>
+</section>
+
+<!-- 09 뉴로라이츠 -->
+<section class="slide" id="rights" data-title="뉴로라이츠">
+  <p class="kicker">그래서 제안된 것 · 뉴로라이츠 Neuro-Rights</p>
+  <h2 class="h-l rg-title">뇌를 지키는<br><em>네 가지</em> 권리</h2>
+  <div class="rg" data-nodrag>
+    <div class="rg-chips"><p class="rg-lb">이런 일이 생긴다면 <span>(예시 상황)</span> — 고른 뒤 아래 권리를 누르세요</p></div>
+    <button class="rg-card c0" data-r="0"><i class="mt"></i><b>정신적 프라이버시</b><p>내 뇌신호가 데이터로 저장되어 <span class="hl">광고주나 해커에게 팔려나가지 않도록</span></p><span class="rg-got"></span></button>
+    <button class="rg-card c1" data-r="1"><i class="mt sky"></i><b>인지적 자유</b><p>외부 기기나 AI가 <span class="hl">내 생각을 조종하거나 특정 감정을 강요</span>하지 못하게</p><span class="rg-got"></span></button>
+    <button class="rg-card c2" data-r="2"><i class="mt"></i><b>자아의 정체성</b><p>내 생각과 기계의 생각이 뒤섞여 <span class="hl">‘진짜 나’를 헷갈리지 않도록</span></p><span class="rg-got"></span></button>
+    <button class="rg-card c3" data-r="3"><i class="mt sky"></i><b>공평한 접근권</b><p>비싼 돈을 낸 사람들만 똑똑해지는 <span class="hl">지능의 빈부격차</span>가 생기지 않도록</p><span class="rg-got"></span></button>
+  </div>
+  <p class="rg-msg">위의 상황 하나를 고르세요.</p>
+  <img class="ill rg-ill" src="img/jar.webp" alt="유리 종 안에서 은은하게 빛나는 주황 구름 같은 뇌, 받침에 걸린 자물쇠, 오른쪽에서 낚싯바늘을 든 장갑 낀 손이 다가온다">
+</section>
+
+<!-- 10 뉴럴링크 -->
+<section class="slide" id="neuralink" data-title="뉴럴링크">
+  <p class="kicker">1일 1AI · 뉴럴링크 : 일론 머스크의 뇌-컴퓨터 도전</p>
+  <figure class="nk-por"><img class="ill" src="img/por_musk.webp" alt="일론 머스크 초상(손그림)"><figcaption>일론 머스크<span class="mono">Elon Musk</span></figcaption></figure>
+  <div class="nk-head"><b class="mono">2016</b><p>일론 머스크가 <b>공동 설립</b>한 BCI 기업</p></div>
+  <div class="nk-why note"><i class="mt sky"></i><b>만든 동기</b>AI가 인간의 지능을 넘어서는 것은 불가피하다. 인간이 AI에 뒤처지지 않으려면 <span class="hl">뇌와 컴퓨터를 직접 연결</span>하여 인간의 인지 능력 자체를 확장해야 한다.</div>
+  <div class="nk-zoom" data-nodrag>
+    <svg class="nk-sv" viewBox="0 0 800 560"></svg>
+    <div class="nk-cap"><b class="nk-cap-h">N1 — 동전 크기 칩</b><p class="nk-cap-p">1,024개의 초미세 전극을 뇌의 운동 피질에 삽입합니다.</p></div>
+    <div class="nk-sl"><span>돋보기</span><div class="nk-track"><i class="nk-fill"></i><button class="nk-knob" aria-label="배율"></button></div><b class="mono nk-x">×1</b></div>
+  </div>
+  <div class="nk-facts">
+    <p><b class="mono">1,024</b><span>개 초미세 전극</span></p>
+    <p><b class="mono">23<small>μm</small></b><span>전극 굵기, 머리카락의 약 1/4</span></p>
+    <p><b>로봇</b><span>정확한 위치에 심는 수술 전용 로봇을 개발</span></p>
+    <p><b class="mono">2024.1</b><span>첫 인간 임상시험 참가자 놀랜드 아르보에게 이식</span></p>
+  </div>
+  <p class="hand nk-hand">돋보기를 끌어 전극 한 가닥까지</p>
+</section>
+
+<!-- 11 정밀함과 안전함 -->
+<section class="slide" id="balance" data-title="정밀함과 안전함">
+  <p class="kicker">뉴럴링크를 둘러싼 논쟁 · 그리고 BCI 기술의 미래</p>
+  <h2 class="bl-title"><em>정밀하게</em> 읽을까,<br><em>안전하게</em> 다가갈까</h2>
+  <div class="bl-chart" data-nodrag><svg viewBox="0 0 980 620"></svg><button class="btn bl-re" data-act="re">새 가상 뇌로 다시 시험</button></div>
+  <div class="bl-cons">
+    <p class="note c0"><b>동물 실험</b>과정에서의 <span class="hl">윤리적 문제</span>가 제기되었습니다.</p>
+    <p class="note c1"><b>장기적 안전성</b>뇌에 직접 전극을 삽입하는 침습적 방식은 <span class="hl">아직 검증되지 않았습니다.</span></p>
+    <p class="note c2"><b>스텐트로드가 주목받는 이유</b>뇌를 <span class="hl">절개하지 않는다</span>는 안전성 때문입니다.</p>
+  </div>
+  <p class="bl-end">BCI 기술의 미래는 ‘얼마나 정밀하게 읽느냐’와 ‘얼마나 안전하게 접근하느냐’ 사이의 <span class="hl">균형</span>에 달려 있습니다.</p>
+  <small class="bl-src">시연용 · 앞 장의 가상 뇌와 해독기로 세 방식마다 목표 24번을 실제로 시험한 결과입니다. 가로축은 책의 설명대로 몸속 깊이의 순서만 나타냅니다.</small>
+</section>
+
+<!-- 12 닫는 질문 -->
+<section class="slide" id="end" data-title="27장을 덮으며">
+  <p class="kicker">27장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">내 뇌에 칩을 심을 수 있다면 —<br>지금 <em>심겠는가</em>, 더 <em>기다리겠는가</em>?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>지금 심겠다</b><span>더 정밀하게, 생각만으로</span></button>
+    <button class="vb" data-v="1"><b>더 기다리겠다</b><span>더 안전해질 때까지</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>생각이 인터페이스로</b>케이블 → 키보드 → 마우스 → 터치 → 프롬프트, 그리고 <span class="hl">생각 그 자체</span>. 마크 잭슨과 놀랜드 아르보가 문을 열었다.</div>
+    <div class="note"><b>어디서 듣는가</b>피질에 심거나(침습형), 혈관을 타거나, 머리 표면에서(비침습형). 뇌세포에 가까울수록 신호가 선명하다.</div>
+    <div class="note"><b>뉴로라이츠</b>정신적 프라이버시 · 인지적 자유 · 자아의 정체성 · 공평한 접근권. 생각을 읽는 기술일수록 지켜야 할 것.</div>
+  </div>
+  <a class="next-note note" href="../"><small>다음 쪽지 · 28장은 곧 이어집니다</small><b>AGI : 우리는 이미 29일째 밤에 서 있는가</b><span class="mono">목록으로 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch27.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

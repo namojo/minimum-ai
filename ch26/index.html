@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26장. 소득 격차를 해소하는 K-교육의 미래 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 26장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 블룸의 2시그마를 정규분포 위에서 움직여 보고, 30명 교실의 설명 눈높이를 맞춰 보고, 되묻는 튜터와 대화하고, 학생이 막힌 개념을 질문 몇 개로 찾아냅니다.">
+<meta property="og:title" content="26장. 소득 격차를 해소하는 K-교육의 미래 : 맞춤형 AI 튜터의 시대">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch26.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="책상에서 숙제하는 아이 곁에, 둥근 모양의 다정한 튜터가 몸을 숙여 공책을 짚어 준다"></div>
+  <h1 class="cv-title typed caret" data-type="소득 격차를\n해소하는\n{K-교육}의 미래"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>26</b>장</span></div>
+  <p class="cv-sub">맞춤형 AI 튜터의 시대</p>
+  <svg class="cv-class" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <p class="hand cv-hand">30명 중 한 명에게 눈을 맞추면 —<br>그 학생이 올라간다</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>아래 점(학생)에 마우스를 올려 보세요 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 블룸의 연구 -->
+<section class="slide" id="bloom" data-title="1984년의 연구">
+  <p class="kicker">1984년 · 교육 심리학의 거장 벤자민 블룸의 연구</p>
+  <h2 class="h-l bl-title">30명 교실과<br><em>1대1</em> 튜터링</h2>
+  <figure class="bl-por"><img class="ill" src="img/por_bloom.webp" alt="벤자민 블룸 초상(손그림)"><figcaption>벤자민 블룸<span class="mono">Benjamin Bloom</span></figcaption></figure>
+  <div class="bl-room a"><svg viewBox="0 0 640 400" aria-hidden="true"></svg><p><b>교실 수업</b>30명이 함께 듣는다</p></div>
+  <div class="bl-room b"><svg viewBox="0 0 360 400" aria-hidden="true"></svg><p><b>1대1 개인 튜터링</b>선생님 한 명, 학생 한 명</p></div>
+  <p class="hand bl-hand">선생님의 눈길(주황)이 머무는 시간</p>
+  <div class="bl-res note"><i class="mt sky"></i><small>결과는 충격적이었습니다</small><p>1대1 튜터링을 받은 학생들은</p><b class="mono"><span class="n2">2</span>%</b><p>상위 <span class="hl">2%에 해당하는 성취</span>를 기록</p></div>
+  <p class="bl-mid">교실 수업에서 <b>중간 정도</b>였던 학생이 개인 튜터링만 받으면 <b>상위 2%</b>로 — 학계에서는 이 발견을 <span class="hl">‘블룸의 2시그마 문제’</span>라고 부릅니다.</p>
+</section>
+
+<!-- 03 2시그마 -->
+<section class="slide" id="sigma" data-title="2시그마">
+  <p class="kicker">1일 1AI · 블룸의 2시그마 문제 — 1대1 교육의 위력을 증명한 연구</p>
+  <div class="sg-big"><b class="mono">2<em>σ</em></b><p><span class="mono">σ</span> 시그마 = 통계학에서 <span class="hl">표준편차</span>를 나타내는 기호<br>2시그마 = 평균에서 표준편차 <b>2배</b>만큼 높다</p></div>
+  <div class="sg" data-nodrag>
+    <svg class="sg-chart" viewBox="0 0 1160 470"></svg>
+    <div class="sg-side">
+      <div class="sg-groups">
+        <button class="sg-g on" data-g="0"><i class="mono">①</i><b>전통적 교실 수업</b><span>30명이 함께 수업받는다</span></button>
+        <button class="sg-g" data-g="1"><i class="mono">②</i><b>완전학습</b><span>교실 수업 + 주기적 피드백</span></button>
+        <button class="sg-g" data-g="2"><i class="mono">③</i><b>1대1 튜터링</b><span>개인 교사 한 명</span></button>
+      </div>
+      <div class="sg-read"><small>이 그룹의 평균 학생은 전통 교실에서</small><p>상위 <b class="mono">50.0</b><i>%</i></p><span class="sg-book">책: 평균 그대로</span></div>
+      <div class="sg-sl"><span>평균을 끌어올린 만큼</span><input type="range" min="0" max="3" step="0.05" value="0" aria-label="평균을 끌어올린 표준편차 배수"><b class="mono">+0.00σ</b></div>
+    </div>
+  </div>
+  <small class="sg-src">곡선은 정규분포 개념도 · ‘상위 몇 %’는 표준정규분포로 실제 계산한 값(단순 계산)입니다</small>
+</section>
+
+<!-- 04 설명의 눈높이 -->
+<section class="slide" id="pace" data-title="설명의 눈높이">
+  <p class="kicker">블룸이 제기한 핵심 문제 · 30명이 함께 듣는 교실</p>
+  <h2 class="pc-title">설명의 눈높이를<br><em>어디</em>에 맞출까?</h2>
+  <div class="pc" data-nodrag>
+    <svg class="pc-desks" viewBox="0 0 1000 540"></svg>
+    <div class="pc-side">
+      <div class="pc-sl"><span>선생님 설명의 수준</span><input type="range" min="1" max="9" step="1" value="5" aria-label="설명의 수준"><b class="mono">5</b></div>
+      <div class="pc-cnt">
+        <p class="k-ok"><b class="mono">0</b><span>따라온다</span></p>
+        <p class="k-hard"><b class="mono">0</b><span>어려워 막힌다</span></p>
+        <p class="k-easy"><b class="mono">0</b><span>쉬워 지루하다</span></p>
+      </div>
+      <p class="pc-best"></p>
+      <div class="pc-btns"><button class="btn" data-act="one">1대1로 맞추기</button><button class="btn" data-act="new">새 반 뽑기</button></div>
+      <p class="pc-msg"></p>
+    </div>
+  </div>
+  <div class="pc-q note"><i class="mt"></i><b>그런데 — 모든 학생에게 과외 선생님을?</b>1대1 지도가 가장 효과적이라는 사실은 분명하지만, <span class="hl">현실적으로 불가능</span>합니다. 그 뒤로 저비용으로 1대1 지도와 비슷한 효과를 내는 교수법을 찾는 일이 교육계의 오랜 숙제가 되었습니다.</div>
+  <small class="pc-src">시연용 가상 학급 · 학생 30명의 수준(1~9)은 무작위로 뽑은 값이고, 설명 수준과 1 이내로 차이 나면 ‘따라온다’로 셉니다</small>
+</section>
+
+<!-- 05 대한민국 -->
+<section class="slide" id="korea" data-title="소득 격차의 2시그마">
+  <p class="kicker">40년이 지난 지금, 대한민국의 교육 현실</p>
+  <div class="kr-big"><small>2025년 기준 대한민국 사교육비 총액</small><p><i>약</i><b class="mono">28</b><span>조 원</span><i>을 넘어서다</i></p></div>
+  <img class="ill kr-ill" src="img/workbooks.webp" alt="높이 쌓인 문제집과 무거운 책가방, 계산기, 빈 가격표">
+  <p class="hand kr-hand">대치동 · 월 수백만 원의<br>1대1 과외와 프리미엄 학원</p>
+  <div class="kr-fam top"><i class="mt sky"></i><small>소득 상위 20% 가정의 자녀</small><div class="kr-slot s0"><span>학원</span></div><div class="kr-slot s1 full"><span>맞춤형 피드백</span><em class="mono">✓</em></div></div>
+  <div class="kr-fam bot"><i class="mt"></i><small>소득 하위 20% 가정의 자녀</small><div class="kr-slot s0"><span>학원</span></div><div class="kr-slot s1 empty"><span>맞춤형 피드백</span><em class="mono">?</em></div>
+    <div class="kr-ai"><b>AI 튜터</b><span>24시간 · 무한한 인내심 · <span class="hl">월 만 원도 안 되는 비용</span></span></div></div>
+  <p class="kr-why">격차는 단순히 학원 수의 차이가 아니라, <span class="hl">‘맞춤형 피드백’의 유무</span>에서 갈립니다. 잘 가르치는 선생님은 학생이 어디서 막히는지를 정확히 짚어내지만 — 그런 선생님을 만나려면 돈이 필요합니다.</p>
+  <p class="kr-swap"><span class="a">블룸의 2시그마 문제</span><span class="b"><em>소득 격차</em>의 2시그마 문제</span></p>
+  <p class="kr-say">“아무리 해도 이해가 안 됩니다”라고 해도 포기하지 않는 과외 선생님</p>
+</section>
+
+<!-- 06 칸미고 -->
+<section class="slide" id="khan" data-title="칸미고의 성장">
+  <p class="kicker">AI 교육의 최전선 · 칸 아카데미와 AI 튜터 칸미고</p>
+  <figure class="kh-por"><img class="ill" src="img/por_khan.webp" alt="살 칸 초상(손그림)"><figcaption>살 칸<span class="mono">Sal Khan</span></figcaption></figure>
+  <div class="kh-who"><p>살 칸이 설립한 <span class="hl">비영리</span> 교육 플랫폼 <b>칸 아카데미</b></p><p>그들의 AI 튜터 <b>칸미고 Khanmigo</b> <span class="mono">· GPT-4 기반</span></p></div>
+  <div class="kh-bub"><small>정답을 알려주는 대신, 되묻는다</small><b>“이 문제를 풀기 위해<br>먼저 무엇을 해야 할까?”</b></div>
+  <h2 class="kh-title"><span class="mono">68,000</span>명에서 <em><span class="mono">140</span>만 명</em>으로</h2>
+  <div class="kh" data-nodrag>
+    <svg class="kh-dots" viewBox="0 0 960 330"></svg>
+    <div class="kh-side">
+      <div class="kh-yrs"><button class="chip on" data-y="0">2023~24학년도</button><button class="chip" data-y="1">2024~25학년도</button></div>
+      <p class="kh-n"><small>학생과 교사 사용자</small><b class="mono">68,000</b><i>명</i></p>
+      <p class="kh-d"><small>파트너 학군</small><b class="mono">45</b><i>개</i></p>
+      <p class="kh-x mono"></p>
+    </div>
+  </div>
+  <p class="kh-foot">점 하나 = <b>1만 명</b>. 2025~26학년도에도 <span class="hl">100만 명 이상의 학생 사용</span>을 목표로 하고 있습니다. <small>(배수는 단순 계산)</small></p>
+</section>
+
+<!-- 07 되묻는 튜터 -->
+<section class="slide" id="socra" data-title="되묻는 튜터">
+  <p class="kicker">소크라테스식 대화법 · 학생 스스로 답을 찾아가도록 이끈다</p>
+  <h2 class="so-title">답을 <em>주는</em> AI, 답을 <em>묻는</em> AI</h2>
+  <div class="so-prob note"><i class="mt sky"></i><small>예시 문제</small><b class="mono">2x + 6 = 14</b></div>
+  <div class="so" data-nodrag>
+    <div class="so-col bot"><header><b>정답 자판기</b><span>일반적인 챗봇</span></header><ol class="so-log"></ol></div>
+    <div class="so-col tut"><header><b>소크라테스식 튜터</b><span>되물으며 이끈다</span></header><ol class="so-log"></ol></div>
+    <div class="so-meter">
+      <h3>스스로 찾은 단계</h3>
+      <ol class="so-steps"><li data-k="0"><i></i>6을 먼저 없앤다</li><li data-k="1"><i></i><span class="mono">2x = 8</span></li><li data-k="2"><i></i><span class="mono">x = 4</span></li></ol>
+      <p class="so-idk"><span>“모르겠어요”만 한 횟수</span><b class="mono">0</b></p>
+      <p class="so-vs"><span>정답 자판기 쪽에서 스스로 찾은 단계</span><b class="mono">0</b></p>
+    </div>
+    <div class="so-in"><input type="text" maxlength="40" spellcheck="false" autocomplete="off" placeholder="학생이 되어 답해 보세요 (Enter)" aria-label="학생의 말"><button class="btn" data-act="send">보내기</button><button class="btn" data-act="reset">처음부터</button></div>
+    <div class="so-chips"><button class="chip" data-t="정답 알려줘">정답 알려줘</button><button class="chip mono" data-t="Bro, IDK">Bro, IDK</button><button class="chip" data-t="6을 빼요">6을 빼요</button><button class="chip mono" data-t="2x = 8">2x = 8</button><button class="chip mono" data-t="x = 5">x = 5</button><button class="chip mono" data-t="x = 4">x = 4</button></div>
+  </div>
+  <div class="so-warn note"><i class="mt"></i><b>“Bro, IDK”만 반복한다면</b>AI 튜터가 아무리 정교하더라도, 학생이 <span class="hl">인지적인 노력</span>을 기울이지 않으면 학습 효과를 높이기는 어렵습니다.</div>
+  <small class="so-src">시연용 · 칸미고의 실제 화면이 아니라, 소크라테스식 대화법을 흉내 낸 작은 규칙 튜터입니다. 숫자를 넣으면 식에 대입해 실제로 계산합니다.</small>
+</section>
+
+<!-- 08 Bro, IDK -->
+<section class="slide" id="idk" data-title="Bro, IDK">
+  <p class="kicker">그렇지만 현실의 교실에서는 벽에 부딪히는 사례도 있습니다</p>
+  <div class="ik-30"><small>칸 아카데미의 연구에 따르면 · 주당</small><b class="mono">30<i>분</i></b><p>의 추가 학습만으로도 기대 이상의 성적 향상.<br>AI 튜터는 그 <span class="hl">30분의 질</span>을 비약적으로 높여준다고 합니다.</p></div>
+  <img class="ill ik-ill" src="img/idk.webp" alt="책상에 엎드린 학생 앞에 빈 말풍선이 뜬 태블릿">
+  <div class="ik-wall" aria-hidden="true"></div>
+  <blockquote class="ik-q"><b class="mono">“Bro, IDK”</b><span>— 뭔 말인지 모르겠다고요</span><small>일부 학생들의 이용 기록을 살펴보니, AI의 질문에 이 말만 반복하는 학생들이 있었습니다.</small></blockquote>
+  <p class="ik-core">이것은 기술의 한계라기보다 <span class="hl">교육의 본질적 과제</span>에 가깝습니다.</p>
+  <div class="ik-game note"><i class="mt sky"></i><b>그래서 — 게임처럼 재미있게</b>AI 업계는 게임처럼 학습을 유도하는 기법까지 적용하며 확산해 나가고 있습니다. 아동 교육 분야에서는 <span class="hl">아바타나 게임 캐릭터</span>가 학습을 유도하는 피드백을 주는 사업 모델이 늘고 있습니다.</div>
+</section>
+
+<!-- 09 시장 -->
+<section class="slide" id="market" data-title="시장과 적응성">
+  <p class="kicker">글로벌 AI 교육 시장 전망</p>
+  <h2 class="mk-title"><em>320억</em> 달러의 교실</h2>
+  <svg class="mk-chart" viewBox="0 0 1040 560" aria-hidden="true"></svg>
+  <div class="mk-tutor"><h3>AI 튜터 시장만 따로 떼어 보면</h3><svg viewBox="0 0 560 250" aria-hidden="true"></svg></div>
+  <div class="mk-key note"><i class="mt"></i><small>그런데 — AI 튜터가 교육 격차를 줄이는 진짜 경쟁력은</small><p><s class="mk-s">‘비용 절감’<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M6 38C80 22 190 40 294 18"/></svg></s>이 아니라</p><b><em>‘적응성’</em></b></div>
+  <small class="mk-src">막대 높이는 책의 수치에 비례 · 연평균 성장률 31%는 책의 값입니다</small>
+</section>
+
+<!-- 10 어디서 막혔을까 -->
+<section class="slide" id="adapt" data-title="어디서 막혔을까">
+  <p class="kicker">적응형 학습 Adaptive Learning · 실시간 응답 패턴으로 막힌 개념을 진단한다</p>
+  <h2 class="ad-title">어디서 <em>막혔을까?</em></h2>
+  <div class="ad" data-nodrag>
+    <svg class="ad-stair" viewBox="0 0 1100 560"></svg>
+    <div class="ad-side">
+      <div class="ad-btns"><button class="btn" data-act="ask">질문 하나</button><button class="btn" data-act="all">진단 끝까지</button><button class="btn" data-act="new">새 학생</button></div>
+      <div class="ad-modes"><button class="chip on" data-m="ai">맞춤형으로 묻기</button><button class="chip" data-m="seq">처음부터 차례로</button><label class="ad-peek"><input type="checkbox"> 막힌 곳 미리 보기</label></div>
+      <ol class="ad-log"></ol>
+      <p class="ad-res"></p>
+      <p class="ad-avg"></p>
+    </div>
+  </div>
+  <p class="ad-txt">학생의 실시간 응답 패턴을 분석해 <span class="hl">정확히 어떤 개념에서 막히는지</span> 진단하고, 그 수준에 맞는 힌트와 설명을 제공한다 — 30명이 앉아 있는 교실에서는 결코 실현할 수 없는 방식입니다.</p>
+  <small class="ad-src">시연용 가상 학생 · 개념 8개, ‘아는 개념은 90%, 모르는 개념도 10%는 맞힌다’는 지어낸 값 · 질문 고르기와 확률 갱신(베이즈 규칙)은 실제 계산</small>
+</section>
+
+<!-- 11 교사의 역할 -->
+<section class="slide" id="teacher" data-title="교사의 자리">
+  <p class="kicker">AI 시대, 교사의 역할은 어떻게 변하는가</p>
+  <h2 class="tc-title">그럼 선생님은<br><em>필요 없어질까?</em></h2>
+  <div class="tc-stat"><p><b class="mono n85">85</b><i>%</i><span>미국 교사</span></p><p><b class="mono n86">86</b><i>%</i><span>미국 학생</span></p><small>이미 수업에서 AI를 활용 — 보고서에 따르면. 그런데 AI는 교사를 <span class="hl">대체하는 쪽이 아니라</span>, 본래 할 일에 더 집중하게 해 주는 쪽으로 쓰이고 있습니다.</small></div>
+  <div class="tc" data-nodrag>
+    <div class="tc-day"><small>교사의 하루 (개념도)</small><div class="tc-bar"></div></div>
+    <div class="tc-cards">
+      <button class="tc-c rep" data-k="0"><b>채점</b><span>반복 업무</span></button>
+      <button class="tc-c rep" data-k="1"><b>스케줄링</b><span>반복 업무</span></button>
+      <button class="tc-c rep" data-k="2"><b>리포트 작성</b><span>반복 업무</span></button>
+      <button class="tc-c hum" data-k="3"><b>동기 부여</b><span>인간만이 할 수 있는 교육</span></button>
+      <button class="tc-c hum" data-k="4"><b>정서적 지지</b><span>인간만이 할 수 있는 교육</span></button>
+      <button class="tc-c hum" data-k="5"><b>협업 활동 설계</b><span>인간만이 할 수 있는 교육</span></button>
+    </div>
+    <div class="tc-tray"><b>AI에게 맡기기</b><span>카드를 끌어 놓거나 눌러 보세요</span></div>
+    <p class="tc-msg"></p>
+  </div>
+  <div class="tc-mit note"><i class="mt sky"></i><b>MIT의 한 연구</b>AI에 과도하게 의존하면 학생이 <span class="hl">인지 상태를 오래 유지하기 어렵다</span>는 결과. 인간 교사의 역할이 매우 중요하다는 의견이 많습니다.</div>
+  <small class="tc-src">막대의 길이는 시간 배분을 보여 주는 개념도이며 실제 측정값이 아닙니다</small>
+</section>
+
+<!-- 12 교실로 들어온 도구 -->
+<section class="slide" id="tools" data-title="교실로 들어온 AI">
+  <p class="kicker">학생의 학습 능력은 물론, 선생님들의 부담까지</p>
+  <h2 class="h-l tl-title">교실로 들어온<br><em>AI</em></h2>
+  <img class="ill tl-ill" src="img/teacher.webp" alt="학생 곁에 무릎 꿇고 귀 기울이는 선생님, 뒤에서 함께 활동하는 아이들, 책상 위에서 혼자 서류를 정리하는 노트북">
+  <div class="tl-c c0"><i class="mt sky"></i><small>구글 · Google for Education</small><b>제미나이를 워크스페이스에</b><p>교사의 <span class="hl">수업 계획 수립</span>과 학생용 <span class="hl">맞춤형 학습 퀴즈</span> 생성을 지원</p></div>
+  <div class="tl-c c1"><i class="mt"></i><small>마이크로소프트 · Learning Accelerators</small><b>Teams 안에 독서 코치와 수학 코치</b><p>학생 개개인의 수준에 맞춘 <span class="hl">실시간 개별 지도</span></p></div>
+  <div class="tl-c c2"><i class="mt sky"></i><small>오픈AI</small><b>칸 아카데미와 협력</b><p>앞서 소개한 <span class="hl">칸미고</span>를 지원</p></div>
+  <p class="hand tl-hand">목표는 같다 — 학생은 더 잘 배우고,<br>선생님의 짐은 가볍게</p>
+  <small class="tl-src">회사 이름은 글자로만 적었습니다 · 제품 화면이 아닙니다</small>
+</section>
+
+<!-- 13 대치동 -->
+<section class="slide" id="daechi" data-title="학원과 K-에듀">
+  <p class="kicker">대치동 학원가가 AI 때문에 위기에 빠질까</p>
+  <h2 class="dc-title">학원은 사라지지 <em>않는다</em>. 다만 —</h2>
+  <div class="dc" data-nodrag>
+    <svg class="dc-ruler" viewBox="0 0 1680 300"></svg>
+    <p class="hand dc-hand">‘맞춤형 피드백’ 쪽지를 끌어 옮겨 보세요</p>
+  </div>
+  <p class="dc-txt">수백만 원에 제공되던 프리미엄 과외의 핵심 가치였던 <span class="hl">‘맞춤형 피드백’</span>이, 월 몇만 원의 AI 튜터를 통해서도 상당 부분 실현될 수 있게 된다는 뜻입니다.</p>
+  <div class="dc-k"><b>K-에듀</b><p>특히 우리나라만큼 <span class="hl">스마트 TV와 컴퓨터 보급률</span>이 높은 나라에서는, AI를 기반으로 한 K-에듀 산업이 폭발적으로 성장할 가능성이 더욱 높지 않을까요.</p></div>
+  <img class="ill dc-ill" src="img/kedu.webp" alt="커다란 TV와 노트북이 있는 밝은 거실에서 노트북으로 공부하는 아이">
+  <small class="dc-src">눈금은 월 비용의 로그 눈금 · 구간은 책의 표현(월 만 원도 안 되는 · 월 몇만 원 · 월 수백만 원)을 옮긴 것입니다</small>
+</section>
+
+<!-- 14 닫는 질문 -->
+<section class="slide" id="end" data-title="26장을 덮으며">
+  <p class="kicker">26장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">AI 튜터는 40년 묵은<br><em>블룸의 숙제</em>를 풀 수 있을까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>풀 수 있다</b><span>모두에게 1대1 튜터가 생긴다</span></button>
+    <button class="vb" data-v="1"><b>아직은 아니다</b><span>배우려는 노력은 대신해 줄 수 없다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>2시그마</b>1대1 튜터링을 받은 학생은 <span class="mono">상위 2%</span>. 하지만 모든 학생에게 개인 교사를 붙이는 것은 불가능했다.</div>
+    <div class="note"><b>적응성</b>AI 튜터의 진짜 경쟁력은 비용이 아니라, 막힌 개념을 짚어 내고 되물으며 이끄는 맞춤형 피드백.</div>
+    <div class="note"><b>교사의 자리</b>채점·스케줄링·리포트는 AI에게, 동기 부여·정서적 지지·협업 설계는 사람에게.</div>
+  </div>
+  <a class="next-note note" href="../ch27/"><small>다음 쪽지 · 27장</small><b>프롬프트 대신 뇌파로 소통하는 시대 : BCI가 여는 새로운 세계</b><span class="mono">27장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch26.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
