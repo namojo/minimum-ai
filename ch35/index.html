@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>35장. 대한민국 AI의 미래 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 35장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 6개월마다 바뀌는 열차를 따라잡아 보고, 미리 고른 말에 걸어 보고, 5억과 5천만의 나라가 같은 모델값을 나눠 냅니다.">
+<meta property="og:title" content="35장. 대한민국 AI의 미래 : 소버린 AI라는 이름의 양날의 검">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 6 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch35.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 6</b> AI 산업 지형도</p>
+  <img class="ill cv-ill" src="img/cover.webp" alt="양날의 검이 돌 위에 시소처럼 놓여 있고, 한쪽 끝에는 원자력 발전소, 다른 쪽 끝에는 서버가 있으며, 가운데에서 한 사람이 두 팔을 벌려 균형을 잡는다">
+  <h1 class="cv-title typed caret" data-type="대한민국\nAI의 {미래}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>35</b>장</span></div>
+  <p class="cv-sub">소버린 AI라는 이름의 양날의 검</p>
+  <p class="cv-edge e0"><small>한쪽 날</small>분명한 목적과 이점</p>
+  <p class="cv-edge e1"><small>다른 쪽 날</small>차분히 따져봐야 할 대목</p>
+  <p class="hand cv-hand">마우스를 좌우로 — 어느 쪽 날로 기울까?</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>PART 6의 마지막 장 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 K-원전 -->
+<section class="slide" id="atom" data-title="K-원전의 길">
+  <p class="kicker">1980년대 · 만성적인 에너지 부족 속에서 원전 건설을 준비한 한국</p>
+  <h2 class="at-title">‘반드시 설계 기술을<br><em>전수</em>받아야 한다’</h2>
+  <ol class="at-time">
+    <li class="t0"><b class="mono">1980년대</b>해외 원전사들과 협상하며 <span class="hl">기술 이전 조건</span>을 내걸다</li>
+    <li class="t1"><b>한국 표준형 원전</b>확보한 기술을 바탕으로 개발</li>
+    <li class="t2"><b class="mono">2000년대</b>프랑스·미국·일본을 제치고 원전을 수주할 수 있는 단계로</li>
+    <li class="t3"><b class="mono">2009</b>UAE 바라카 원전 계약 — 그런데…</li>
+  </ol>
+  <div class="at-plant" data-nodrag>
+    <svg class="at-svg" viewBox="0 0 980 520" aria-hidden="true"></svg>
+    <button class="at-part p0" data-i="0"><b>원자로 냉각재 펌프</b><span>웨스팅하우스 기술</span></button>
+    <button class="at-part p1" data-i="1"><b>계측제어시스템</b><span>웨스팅하우스 기술</span></button>
+    <button class="at-part p2" data-i="2"><b>설계 코드</b><span>웨스팅하우스 기술</span></button>
+  </div>
+  <div class="at-side">
+    <p class="at-heel"><b>K-원전의 아킬레스건</b>세 가지 핵심이 미국 <span class="hl">웨스팅하우스</span>Westinghouse의 기술에 의존하고 있었습니다.</p>
+    <p class="at-gauge"><span>우리 기술로</span><b class="mono">0</b><i>/ 3</i></p>
+    <p class="at-msg">부품을 하나씩 눌러 국산화해 보세요.</p>
+    <div class="at-done note"><i class="mt sky"></i><b class="mono">Nu-Tech 2012</b>한국 정부와 한국수력원자력의 국산화 프로젝트. 원전 건설의 <span class="hl">전 과정을 우리 기술로</span> 수행하는 완전한 기술 주권을 확보했습니다.</div>
+  </div>
+  <p class="hand at-hand">↙ 눌러서 국산화</p>
+</section>
+
+<!-- 03 30년과 6개월 -->
+<section class="slide" id="clock" data-title="30년과 6개월">
+  <p class="kicker">2026년의 지금, AI 분야에서도 기술 주권이라는 화두가 뜨겁다</p>
+  <h2 class="ck-title">“AI에서도 <em>똑같이</em><br>하면 된다”?</h2>
+  <p class="hand ck-hand">이 비유에는 근본적인 한계가 있다</p>
+  <svg class="ck-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="ck-lab l0"><b>원전</b><span>물리적인 플랜트 · 한 번 건설하면 <span class="hl">30년에서 60년</span>까지 운용</span></div>
+  <div class="ck-lab l1"><b>AI 모델</b><span><span class="hl">6개월</span>이면 세대 교체, 1년이면 아키텍처 자체가 바뀐다</span></div>
+  <div class="ck-free note"><i class="mt sky"></i><b><span class="mono">2023</span> 최첨단 → <span class="mono">2025</span> 무료</b>2023년에 최첨단이었던 모델이 2025년에는 오픈소스처럼 무료로 제공되는 세상</div>
+  <div class="ck-20"><b class="mono">40</b><p>K-원전 국산화에 <b>20년 넘게</b> 걸렸다 —<br>AI로 치면 <span class="hl">40번의 세대 교체</span></p><small>단순 계산: 20년 ÷ 6개월</small></div>
+  <div class="ck-vs">
+    <p class="v0"><small>원전의 기술 주권</small>한 번 확보하면 <b>오래 쓸 수 있는</b> 것</p>
+    <p class="v1"><small>AI의 기술 주권</small><b>끊임없이 따라잡아야 하는</b> 것</p>
+  </div>
+</section>
+
+<!-- 04 달리는 열차 -->
+<section class="slide" id="train" data-title="달리는 열차">
+  <p class="kicker">달리는 열차 위에서 다음 열차로 갈아타야 하는 것과 비슷해요</p>
+  <h2 class="tr-title">따라잡으면,<br>이미 <em>떠나</em> 있다</h2>
+  <div class="print tr-print"><img class="ill" src="img/train.webp" alt="낡은 열차 지붕에서 앞서 나가는 새 열차 지붕으로 뛰어 건너는 사람"></div>
+  <div class="tr" data-nodrag>
+    <svg class="tr-svg" viewBox="0 0 1160 560"></svg>
+    <div class="tr-panel">
+      <p class="tr-lb">국산 모델을 완성하는 데 걸리는 시간</p>
+      <div class="tr-slider"><div class="tr-track"><i class="tr-fill"></i><button class="tr-knob" aria-label="완성까지 걸리는 시간"></button></div><output class="mono">2년</output></div>
+      <div class="tr-modes"><button class="tm on" data-m="once"><b>한 번 만들고 오래 쓰기</b><span>원전처럼</span></button><button class="tm" data-m="relay"><b>끊임없이 갈아타기</b><span>끝나면 곧바로 다음 모델</span></button></div>
+      <div class="tr-read">
+        <p><span>완성하는 날의 격차</span><b class="mono r0">4</b><i>세대</i></p>
+        <p><span>30년 뒤의 격차</span><b class="mono r1">56</b><i>세대</i></p>
+        <p><span>새로 만든 모델</span><b class="mono r2">1</b><i>번</i></p>
+      </div>
+      <p class="tr-msg"></p>
+    </div>
+  </div>
+  <small class="tr-src">단순 모형 · 6개월마다 한 세대가 바뀐다는 책의 비유로 셉니다. 목표는 ‘만들기 시작한 날의 최신 세대’이며, 실제 모델 발전 속도를 잰 값이 아닙니다.</small>
+</section>
+
+<!-- 05 젠슨 황 -->
+<section class="slide" id="jensen" data-title="GPU 세일즈맨">
+  <p class="kicker">젠슨 황은 왜 소버린 AI를 외치는가 · GPU 세일즈맨의 세계 순회</p>
+  <figure class="jh-por"><img class="ill" src="img/por_jensen.webp" alt="가죽 재킷을 입고 여행 가방 손잡이를 어깨 위로 든 젠슨 황 초상(손그림)"><figcaption>젠슨 황<span class="mono">Jensen Huang</span><small>엔비디아 CEO</small></figcaption></figure>
+  <blockquote class="jh-q"><small class="mono">2024 ~ · 전 세계 정상들을 만나며</small>“모든 나라는 자국만의<br>AI 인프라를 <em>구축해야</em> 한다”</blockquote>
+  <div class="jh-why">
+    <p class="jh-lead">분명 <b>일리</b>가 있습니다 — 실리콘밸리에서 만들어진 AI가 완전히 이해하기 어려운 것들</p>
+    <div class="jh-tags"><span>한국의 유교 문화</span><span>미묘한 법률 용어의 뉘앙스</span><span>역사적 맥락</span></div>
+    <div class="jh-case note"><i class="mt sky"></i>한국의 전통 의상과 건축 양식을 그려 달라고 하면, 중국과 일본의 풍습을 교묘하게 섞어 <span class="hl">마치 사실인 양</span> 가짜 정보를 출력하는 일도 있었습니다.</div>
+  </div>
+  <div class="jh-who">
+    <svg class="jh-svg" viewBox="0 0 560 300" aria-hidden="true"></svg>
+    <p><b>한 발 물러서서 — 최대 수혜자는?</b>각국이 독자 AI 인프라를 구축하겠다고 나서는 순간, 주문이 밀려드는 곳은 <span class="hl">GPU 생산공장</span>. 소버린 AI 담론은 동시에 <b>역대급 GPU 세일즈 전략</b>이기도 합니다.</p>
+  </div>
+  <p class="hand jh-hand">국익일까, 판매자의 이익일까 — 차분히</p>
+</section>
+
+<!-- 06 각자도생 -->
+<section class="slide" id="split" data-title="유럽과 중국">
+  <p class="kicker">유럽과 중국이 각자도생을 선택한 이유</p>
+  <h2 class="sp-title">그들에겐<br>그들만의 <em>이유</em>가</h2>
+  <div class="sp-card eu"><i class="mt"></i>
+    <p class="sp-tab mono">EU</p>
+    <svg class="sp-ic" viewBox="0 0 200 160" aria-hidden="true"><path d="M30 30H96Q100 30 100 36V140Q96 130 86 130H30Z"/><path d="M170 30H104Q100 30 100 36V140Q104 130 114 130H170Z"/><path class="ln" d="M44 58H86M44 78H86M44 98H78M114 58H156M114 78H156M114 98H146"/></svg>
+    <ul><li><b class="mono">2026</b><span><b>EU AI Act</b> 전면 시행과 더불어 <span class="hl">‘AI 팩토리’</span>를 전면에</span></li>
+      <li><b class="mono">예산</b><span>공공 분야 AI 예산의 상당 부분을 <span class="hl">EU 내부의 파운데이션 모델</span>에 우선 배정</span></li></ul>
+  </div>
+  <div class="sp-card cn"><i class="mt sky"></i>
+    <p class="sp-tab">중국</p>
+    <svg class="sp-ic" viewBox="0 0 200 160" aria-hidden="true"><rect x="58" y="38" width="84" height="84" rx="8"/><path class="ln" d="M76 38V22M100 38V22M124 38V22M76 122V138M100 122V138M124 122V138M58 60H42M58 100H42M142 60H158M142 100H158"/><path class="x" d="M30 30L170 130M170 30L30 130"/></svg>
+    <ul><li><b class="mono">제재</b><span>미국의 반도체 수출 제재로 <span class="hl">고성능 GPU 수입이 막히자</span> GPU 국산화와 독자적인 AI 팩토리 구축</span></li>
+      <li><b class="mono">체제</b><span>‘사회주의 핵심 가치’에 AI가 부합해야 한다는 체제 수호의 논리까지 — <span class="hl">선택이 아닌 필수</span></span></li></ul>
+  </div>
+  <p class="sp-more">더 절박한 쪽</p>
+  <p class="hand sp-hand">그럼 우리의 이유는? →</p>
+</section>
+
+<!-- 07 국가대표 선발 -->
+<section class="slide" id="plan" data-title="국가대표 선발">
+  <p class="kicker">국가대표 선발이라는 오래된 유혹</p>
+  <h2 class="pl-title">‘국가대표’를 <em>뽑는다</em></h2>
+  <p class="pl-like">원전에서 한국형 원전 모델로 세계 시장에 진출한 것처럼 —<br><span class="hl">K-파운데이션 모델</span>을 확정 짓고 이를 수출 주력 상품으로</p>
+  <svg class="pl-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="pl-ax a0"><small>첫째 축</small><b>국가대표 선발을 통한 독자적인 기술 생태계 완성</b></div>
+  <div class="pl-ax a1"><small>둘째 축</small><b>소버린 AI의 글로벌 수출</b></div>
+  <ol class="pl-steps">
+    <li><i class="mono">1</i><span><b>AI 3대 강국</b> 도약을 위해</span></li>
+    <li><i class="mono">2</i><span>국가 대표 모델을 선정하는 <b>경쟁</b></span></li>
+    <li><i class="mono">3</i><span>최종 선발 모델을 <b>집중 지원</b></span></li>
+    <li><i class="mono">4</i><span><b class="mono">2026</b> 국가 AI 컴퓨팅 센터와 전력 인프라 착공</span></li>
+  </ol>
+  <div class="pl-gpu"><small><b class="mono">2028</b>년까지 기업들에게 저렴하게</small><p><span>GPU</span><b class="mono">0</b><i>장 이상</i></p></div>
+  <p class="hand pl-hand">가슴이 뛰는 것도 사실 —<br>하지만 냉정하게 짚어볼 것 세 가지</p>
+  <small class="pl-src">그림 · 깔때기에 들어가는 점의 개수는 실제 참가 수가 아닙니다</small>
+</section>
+
+<!-- 08 미리 고른 말 -->
+<section class="slide" id="race" data-title="미리 고른 말">
+  <p class="kicker">첫째 · 정부가 ‘승자’를 미리 고르는 방식은 역사적으로 실패 확률이 높다</p>
+  <h2 class="rc-title">6개월 뒤 이길 <em>말</em>에<br>미리 걸기</h2>
+  <div class="rc-jp note"><i class="mt sky"></i><b>일본의 5세대 컴퓨터 프로젝트</b><p><span class="mono">1980년대</span> 일본 정부가 <b class="mono">570억 엔</b>을 투입해 국가 주도로 추진한 AI 프로젝트. 갑자기 <span class="hl">기술 발전 방향이 바뀌면서</span> 거대한 매몰 비용만 남겼습니다.</p></div>
+  <div class="rc" data-nodrag>
+    <svg class="rc-svg" viewBox="0 0 1100 460"></svg>
+    <div class="rc-ctl">
+      <div class="rc-speed"><span>기술이 바뀌는 속도</span><button class="rs" data-v="0">느림</button><button class="rs" data-v="1">보통</button><button class="rs on" data-v="2">빠름 <small>AI처럼</small></button></div>
+      <div class="rc-btns"><button class="btn" data-act="one">▶ 경주 한 번</button><button class="btn" data-act="many">1,000번 경주</button></div>
+    </div>
+    <div class="rc-stat"><svg viewBox="0 0 420 210"></svg><p class="rc-pct"><span>출발할 때 1등이던 말이<br>결승에서도 1등</span><b class="mono">—</b></p></div>
+    <p class="rc-msg"></p>
+  </div>
+  <small class="rc-src">시연용 모형 · 말 6마리, 한 바퀴 = 6개월, 6바퀴(3년). 바퀴마다 일정 확률로 ‘기술 방향 전환’이 일어나 말들의 빠르기가 새로 정해집니다. 실제 기업·모델을 나타내지 않습니다.</small>
+</section>
+
+<!-- 09 둘째·셋째 -->
+<section class="slide" id="scale" data-title="5만 장과 수출">
+  <p class="kicker">둘째, 셋째 · 규모의 질문과 수출의 모순</p>
+  <div class="sc-l">
+    <h2 class="sc-h"><small class="mono">둘째</small>GPU <em>5만 장</em>의 규모</h2>
+    <svg class="sc-ruler" viewBox="0 0 820 330" aria-hidden="true"></svg>
+    <p class="sc-q">5만 장은 글로벌 경쟁에서 <span class="hl">의미 있는 규모</span>인지 솔직하게 물어봐야 합니다. 국내 민간 투자가 더해진다고는 해도, 글로벌 빅테크의 투자 규모는 <b>이미 국가 단위를 넘어섰습니다.</b></p>
+    <small class="sc-src">자는 10배마다 한 눈금(로그 눈금) · ‘수만 장’ ‘수십만 장’은 책의 표현 그대로 범위로 칠했습니다</small>
+  </div>
+  <div class="sc-r">
+    <h2 class="sc-h"><small class="mono">셋째</small>수출 패키지의 <em>모순</em></h2>
+    <div class="sc-box">
+      <p class="sc-to">중동 · 동남아 국가에 묶어서 수출한다는 구상</p>
+      <div class="sc-item i0"><b>한국형 파운데이션 모델</b><span class="sc-real">글로벌 최상위 수준이라 말하기 어렵다</span></div>
+      <div class="sc-item i1"><b>데이터센터 구축 기술</b></div>
+      <div class="sc-item i2"><b>고성능 AI 반도체</b><span class="sc-real">자체 AI 반도체가 상용화된 것이 없다</span></div>
+    </div>
+    <div class="sc-pair">
+      <p class="sp0">“각 나라에는 자신만의<br>AI가 필요하다”</p>
+      <p class="sp1">“그것보다는 우리 것을<br>가져다 쓰는 게 좋다”</p>
+      <b class="sc-stamp">앞뒤가 안 맞는다</b>
+    </div>
+  </div>
+</section>
+
+<!-- 10 기회비용 -->
+<section class="slide" id="cost" data-title="그 돈은 어디서">
+  <p class="kicker">그럼 한국은 무엇을 해야 하는가</p>
+  <h2 class="h-l co-title">그 돈은<br><em>어디서</em> 오나</h2>
+  <div class="co" data-nodrag>
+    <div class="co-grid"></div>
+    <div class="co-slider"><span>소버린 AI에 쓰는 몫</span><div class="co-track"><i class="co-fill"></i><button class="co-knob" aria-label="소버린 AI 몫"></button></div><output class="mono">10칸</output></div>
+    <ul class="co-leg">
+      <li class="k0"><i></i><b>소버린 AI</b><output class="mono">10</output></li>
+      <li class="k1"><i></i><b>기초 과학 연구</b><output class="mono">30</output></li>
+      <li class="k2"><i></i><b>교육 인프라</b><output class="mono">30</output></li>
+      <li class="k3"><i></i><b>복지</b><output class="mono">30</output></li>
+    </ul>
+    <p class="co-msg">막대한 예산을 투입한다는 것은, 그 돈이 <span class="hl">다른 예산에서 빠져나온다</span>는 뜻이기도 합니다.</p>
+  </div>
+  <small class="co-src">시연용 · 예산 한 장을 100칸으로 그린 그림입니다. 처음 비율과 칸 수는 지어낸 값이며 실제 예산이 아닙니다.</small>
+  <div class="co-power note"><i class="mt sky"></i><b>AI 데이터센터가 필요로 하는 전력</b>원전으로 충당한다거나 재생에너지 투자를 늘린다는 구상도 있지만 —
+    <div class="co-iss"><span><b>SMR</b> 소형 모듈 원전 기술의 상용화 불확실성</span><span>지역사회 갈등</span></div>현실적인 과제가 산적해 있습니다.</div>
+  <p class="co-q"><b>K-파운데이션 모델이 있고, 성공적으로 운용되면 좋다</b>는 명제는 옳습니다. 하지만 모든 나라가 자체 파운데이션 모델을 가져야 하는지, 특정 도메인에 집중하는 것이 더 효율적일지는 <span class="hl">별개의 질문</span>입니다.</p>
+</section>
+
+<!-- 11 어깨 위에 -->
+<section class="slide" id="shoulder" data-title="어깨 위에 올라타기">
+  <p class="kicker">우리만의 길을 가야 하지 않을까? · 저자의 생각</p>
+  <h2 class="h-l sh-title">오픈소스의<br><em>어깨</em> 위에</h2>
+  <img class="ill sh-ill" src="img/shoulder.webp" alt="커다란 거인의 어깨 위에 선 작은 사람이 청진기, 저울, 렌치를 들어 올린다">
+  <p class="sh-giant"><b>쿠엔</b><span class="mono">Qwen</span> · <b>라마</b><span class="mono">Llama</span><small>이미 존재하는 강력한 오픈소스 모델</small></p>
+  <ul class="sh-tools"><li class="t0">한국어 <b>의료</b> AI</li><li class="t1">한국 <b>법률</b> 특화 AI</li><li class="t2">한국형 <b>제조 공정</b> 최적화 AI</li></ul>
+  <p class="sh-me">‘범용 파운데이션 모델에서 미국이나 중국과 정면 대결’하는 방향은 현실적이지 않아 보인다 — 오픈소스의 어깨 위에 올라타는 쪽이 <span class="hl">더 현실적인 기술 주권</span>이 될 수 있지 않을까요?</p>
+  <div class="sh-c c0 note"><i class="mt"></i><b>프랑스의 미스트랄</b><span class="mono">Mistral</span> EU의 데이터 주권 규제 흐름과 박자를 맞추며 <span class="hl">틈새를 파고드는</span> 전략</div>
+  <div class="sh-c c1 note"><i class="mt sky"></i><b>K-방산처럼</b>자주국방을 외치며 차곡차곡 쌓아 온 기술력. 다만 그만큼 <span class="hl">오랜 시간과 노력</span>, 다각화된 고민이 필요했습니다.</div>
+  <div class="sh-quote"><p>기술 주권이 없는 기술은 <b>비용</b>이 되고,<br>핵심을 쥔 기술은 <em>자산</em>이 된다.</p><small>다만 그 ‘핵심’이 반드시 범용 파운데이션 모델이어야 하는 것은 아닐 겁니다. 한국만이 풀 수 있는 문제, 한국 문화를 가장 깊이 이해하는 AI, 한국 산업의 현장 기술이 녹아든 쓸모 있는 AI.</small></div>
+  <p class="hand sh-hand">모든 것을 다 만드는 나라보다,<br>꼭 필요한 것을 세계에서 가장 잘 만드는 나라</p>
+</section>
+
+<!-- 12 소버린 AI -->
+<section class="slide" id="sov" data-title="소버린 AI">
+  <p class="kicker">1일 1AI · 소버린 AI — 국가의 언어와 가치를 담은 AI</p>
+  <div class="sv-word"><b class="mono">Sovereign</b><svg viewBox="0 0 760 60" aria-hidden="true"><path pathLength="1" d="M8 40C160 22 380 50 560 30S730 26 752 34"/></svg><p>‘주권을 가진, 자주적인’</p></div>
+  <p class="sv-def">특정 국가 또는 지역이 자국의 <span class="hl">언어, 문화, 법률, 가치관</span>을 반영한 독자적인 AI 모델과 인프라를 보유하는 것</p>
+  <div class="sv-3">
+    <div class="sv-c c0"><svg viewBox="0 0 300 150" aria-hidden="true"></svg><b><i class="mono">1</i>데이터 주권</b><p>미국 기업의 AI를 쓰면 자국의 민감한 데이터가 <span class="hl">해외 서버</span>에 저장·처리될 수 있다</p></div>
+    <div class="sv-c c1"><svg viewBox="0 0 300 150" aria-hidden="true"></svg><b><i class="mono">2</i>문화적 편향</b><p>영어 중심으로 학습된 AI가 한국의 유교 문화나 법률 용어의 <span class="hl">뉘앙스</span>를 제대로 이해하지 못할 수 있다</p></div>
+    <div class="sv-c c2"><svg viewBox="0 0 300 150" aria-hidden="true"></svg><b><i class="mono">3</i>기술 종속</b><p>특정 기업의 AI 서비스에 의존하면 그 기업의 <span class="hl">가격 정책이나 서비스 변경</span>에 국가 차원에서 취약해진다</p></div>
+  </div>
+  <div class="sv-g note"><i class="mt"></i><small>가트너의 2026년 예측 보고서</small><div class="sv-co" aria-hidden="true"></div><p><b class="mono">2030</b>년까지 유럽 및 중동 기업의 <b class="mono">75%</b> 이상이 지정학적 리스크를 줄이기 위해 클라우드 워크로드를 <span class="hl">자국 또는 지역 내로</span> 이전할 것</p></div>
+  <div class="sv-flags"><p>자국어와 문화에 특화된 AI 모델을 개발하는 나라들</p><span><small>프랑스</small>미스트랄</span><span><small>일본</small>사쿠라<i class="mono">Sakura</i></span><span><small>UAE</small>팔콘<i class="mono">Falcon</i></span><span><small>인도</small>바라트 GPT<i class="mono">Bharat GPT</i></span></div>
+</section>
+
+<!-- 13 5억과 5천만 -->
+<section class="slide" id="percap" data-title="5억과 5천만">
+  <p class="kicker">1일 1AI · 소버린 AI가 모든 나라에 같은 의미를 갖지는 않는다</p>
+  <h2 class="pc-title">같은 모델 한 벌,<br><em>몇 명</em>이 나눠 낼까</h2>
+  <div class="pc" data-nodrag>
+    <div class="pc-cost">
+      <p class="pc-lb">최신 파운데이션 모델을 한 번 학습하는 비용 <small>책: 수천만~수억 달러</small></p>
+      <div class="pc-slider"><div class="pc-track"><i class="pc-fill"></i><button class="pc-knob" aria-label="학습 비용"></button></div><output class="mono">1억 달러</output></div>
+      <div class="pc-times"><button class="pt on" data-t="1">한 번만</button><button class="pt" data-t="20">10년 동안 6개월마다 <small>20번</small></button></div>
+    </div>
+    <div class="pc-row r0"><p class="pc-who"><b>EU처럼 5억 인구의 경제권</b><small>사람 하나 = 1천만 명</small></p><div class="pc-ppl"></div><p class="pc-each"><span>한 사람이 내는 몫</span><b class="mono">0.2</b><i>달러</i></p></div>
+    <div class="pc-row r1"><p class="pc-who"><b>인구 5천만의 중견국</b><small>사람 하나 = 1천만 명</small></p><div class="pc-ppl"></div><p class="pc-each"><span>한 사람이 내는 몫</span><b class="mono">2</b><i>달러</i></p></div>
+    <p class="pc-x"><b class="mono">10</b>배</p>
+  </div>
+  <small class="pc-src">단순 계산 · 학습 비용을 인구로 나눈 값입니다. ‘6개월마다’는 앞에서 본 ‘6개월이면 세대 교체’대로 세대마다 새로 학습한다고 가정한 것입니다.</small>
+  <div class="pc-key note"><i class="mt"></i>소버린 AI의 핵심은 ‘모든 것을 직접 만든다’가 아니라,<br><b><span class="hl">남에게 맡겨서는 안 되는 것은 무엇인가</span></b>를 먼저 식별하는 데 있을 것입니다.</div>
+</section>
+
+<!-- 14 AI 팩토리 -->
+<section class="slide" id="factory" data-title="AI 팩토리">
+  <p class="kicker">1일 1AI · AI 팩토리 — 국가 AI 인프라의 심장</p>
+  <h2 class="h-l fc-title">AI <em>팩토리</em></h2>
+  <img class="ill fc-ill" src="img/factory.webp" alt="톱니 지붕의 큰 공장 안에 서버가 줄지어 있고, 케이블이 대학 건물과 작은 차고, 연구소로 이어진다">
+  <div class="fc-parts"><span><i class="mono">01</i>대규모 GPU 클러스터</span><span><i class="mono">02</i>고속 네트워크</span><span><i class="mono">03</i>대용량 스토리지</span><span><i class="mono">04</i>학습·추론에 최적화된 소프트웨어 스택</span></div>
+  <p class="fc-def">이 넷을 통합한 <span class="hl">국가 차원의 AI 연산 인프라</span></p>
+  <div class="fc-wall" data-nodrag>
+    <div class="fc-sw"><button class="fw on" data-s="0">혼자 갖추기</button><button class="fw" data-s="1">나눠 쓰기</button></div>
+    <svg viewBox="0 0 760 300" aria-hidden="true"></svg>
+    <p class="fc-msg"></p>
+  </div>
+  <div class="fc-eu note"><i class="mt sky"></i><b class="mono">EuroHPC AI 팩토리</b>유럽 각국에 분산된 슈퍼컴퓨터 자원을 통합해, EU 역내의 기업과 연구소가 <span class="hl">공동으로 활용</span>하게 하는 프로젝트. 한국의 계획도 비슷한 구조로, GPU 5만 장 이상을 국내 기업에 저렴하게.</div>
+  <p class="fc-pw"><b>15장</b>에서 다룬 AI의 에너지 문제와도 직결 — 막대한 전력이 필요하기에, <span class="hl">원전 기술과의 시너지</span>가 자연스럽게 연결됩니다.</p>
+</section>
+
+<!-- 15 애쉬시 바스와니 -->
+<section class="slide" id="vaswani" data-title="애쉬시 바스와니">
+  <p class="kicker">인물 탐구 · 애쉬시 바스와니 — AI 산업 지형도의 설계도를 그린 사람</p>
+  <img class="ill vw-por" src="img/por_vaswani.webp" alt="애쉬시 바스와니 초상(손그림)">
+  <h2 class="vw-name">애쉬시<br>바스와니</h2>
+  <p class="vw-en mono">Ashish Vaswani</p>
+  <ol class="vw-life">
+    <li><b>인도 출신의 컴퓨터 과학자</b><span><span class="mono">IIT</span> 봄베이 졸업 → 미국 남가주 대학교 박사</span></li>
+    <li><b>구글 브레인 팀</b><span><span class="mono">2017</span> 동료 일곱 명과 함께 논문 한 편을 발표</span></li>
+    <li class="hot"><b class="mono">Attention Is All You Need</b><span>‘어텐션 메커니즘만으로도 충분하다’는 파격적인 주장</span></li>
+    <li><b class="mono">2022</b><span>구글을 떠나 동료 <b>니키 파마르</b>Niki Parmar와 <b>에센셜 AI</b>Essential AI 창업</span></li>
+  </ol>
+  <div class="vw-cls">
+    <div class="vc v0"><svg viewBox="0 0 360 200" aria-hidden="true"></svg><p><b>순환 신경망 RNN</b>선생님이 학생을 <span class="hl">한 명씩 호명</span> — 느리고 긴 문장이 어렵다</p></div>
+    <div class="vc v1"><svg viewBox="0 0 360 200" aria-hidden="true"></svg><p><b>셀프 어텐션</b>모든 학생이 <span class="hl">동시에 서로 눈을 마주치며</span> 관계를 파악</p></div>
+  </div>
+  <p class="vw-irony"><b>역설적이게도</b> 31장의 “구글은 기술은 만들었지만 제품화에서 오픈AI에 뒤처졌다” — 바로 그 기술. 공저자 여덟 명 중 <span class="hl">대부분이 구글을 떠나</span> 각자의 AI 회사를 세웠습니다.</p>
+</section>
+
+<!-- 16 같은 무기 -->
+<section class="slide" id="arsenal" data-title="같은 무기">
+  <p class="kicker">PART 6의 모든 전쟁터에서 울려 퍼지는 포성의 근원을 따라가면</p>
+  <h2 class="ar-title">모든 군대가<br><em>같은 무기</em>를 들고</h2>
+  <div class="ar" data-nodrag>
+    <svg class="ar-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <a class="ab b0" href="../ch30/" data-i="0"><b class="mono">GPT</b><span>오픈AI · 30장</span></a>
+    <a class="ab b1" href="../ch31/" data-i="1"><b>제미나이</b><span>구글 · 31장</span></a>
+    <a class="ab b2" href="../ch32/" data-i="2"><b>클로드</b><span>앤트로픽 · 32장</span></a>
+    <a class="ab b3" href="../ch33/" data-i="3"><b>딥씨크</b><span>딥씨크 · 33장</span></a>
+    <a class="ab b4" href="../ch34/" data-i="4"><b>라마</b><span>메타 · 34장</span></a>
+    <a class="ab b5" href="../ch34/" data-i="5"><b>미스트랄</b><span>미스트랄 · 34장</span></a>
+    <div class="ar-base"><b>트랜스포머</b><span><span class="mono">2017</span> · 구글의 한 연구실에서 쓰인 논문 한 편</span></div>
+  </div>
+  <p class="ar-cap">모두 ‘트랜스포머’라는 하나의 아키텍처 위에 세워진 건물들</p>
+  <p class="ar-end">바스와니가 그린 설계도 없이는, 지금 우리가 목격하고 있는<br><span class="hl">AI 산업 지형도 자체가 존재하지 않았을 겁니다.</span></p>
+  <p class="hand ar-hand">건물에 마우스를 올리면 뿌리까지 · 누르면 그 장으로</p>
+</section>
+
+<!-- 17 닫는 질문 -->
+<section class="slide" id="end" data-title="35장을 덮으며">
+  <p class="kicker">35장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">우리가 꼭 <em>쥐어야</em> 할 핵심은?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>범용 파운데이션 모델</b><span>K-파운데이션 모델을 직접</span></button>
+    <button class="vb" data-v="1"><b>꼭 필요한 것을 가장 잘</b><span>한국만이 풀 수 있는 문제부터</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>30년과 6개월</b>원전은 한 번 확보하면 오래 쓰지만, AI의 기술 주권은 6개월마다 끊임없이 따라잡아야 한다.</div>
+    <div class="note"><b>누구의 이익인가</b>소버린 AI 담론은 GPU 세일즈 전략이기도 하다. 승자 미리 고르기, 5만 장의 규모, 수출의 모순.</div>
+    <div class="note"><b>맡겨선 안 되는 것부터</b>모든 것을 직접 만들기보다, 남에게 맡겨선 안 되는 것을 식별하고 꼭 필요한 것을 가장 잘.</div>
+  </div>
+  <p class="hand en-hand">쪽지 묶음 35개를 모두 넘겼습니다 · 책은 부록 「30일 30AI」로 이어집니다 — 오늘 당장 써 보는 것부터</p>
+  <a class="next-note note" href="../"><small>PART 6 끝 · 마지막 장</small><b>AI 산업 지형도 — 마지막 묶음을 덮습니다</b><span class="mono">목록으로 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch35.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
