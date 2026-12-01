@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24장. 노동이 사라진 미래 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 24장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 일을 조각내 AI에게 넘어가는 몫과 사람에게 남는 ‘질문의 자리’를 찾고, 낙관적인 통계를 세 가지 질문으로 다시 읽고, 질문의 설계가 결과물을 어떻게 바꾸는지 겪어 봅니다.">
+<meta property="og:title" content="24장. 노동이 사라진 미래 : 결국 질문하는 인간만이 살아남는다">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch24.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="책상 앞의 직장인이 주황 카드 한 장을 빛 쪽으로 들어 올리고, 책상 위의 작은 카드들은 날아가 로봇 팔에 차곡차곡 모인다"></div>
+  <h1 class="cv-title typed caret" data-type="노동이\n사라진\n{미래}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>24</b>장</span></div>
+  <p class="cv-sub">결국 질문하는 인간만이 살아남는다</p>
+  <div class="cv-chips" data-nodrag></div>
+  <p class="hand cv-last">← 끝까지 남는 한 조각</p>
+  <p class="hand cv-hand">손이 닿은 일의 조각은 AI에게로 —<br>끝까지 남는 한 조각은?</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>아래 일의 조각들을 마우스로 쓸어 보세요 · 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 내려진 채용공고 -->
+<section class="slide" id="posting" data-title="내려진 채용공고">
+  <p class="kicker">2025년, 숫자로 터져 나온 변화</p>
+  <h2 class="h-l po-title">채용공고가<br><em>내려졌다</em></h2>
+  <div class="po-slot"><span>빈 자리</span></div>
+  <div class="po-card note"><i class="mt"></i>
+    <small>2025년 · 미국의 한 대형 소프트웨어 기업</small>
+    <b>신입 개발자 채용</b>
+    <i class="po-ln"></i><i class="po-ln s"></i><i class="po-ln"></i><i class="po-ln s"></i>
+    <span class="po-stamp">공고 내림</span>
+  </div>
+  <div class="po-race">
+    <p class="po-why">이유는 단순했습니다.</p>
+    <div class="po-row r1"><span class="po-who">주니어 개발자들</span><div class="po-days"><i><em class="f"></em><b>월</b></i><i><em class="f"></em><b>화</b></i><i><em class="f"></em><b>수</b></i><i><em class="f"></em><b>목</b></i><i><em class="f"></em><b>금</b></i></div><span class="po-t mono">일주일</span></div>
+    <div class="po-row r2"><span class="po-who">AI 코딩 에이전트</span><div class="po-days one"><i><em class="f"></em><b>하루</b></i></div><span class="po-t mono">하루 만에</span></div>
+  </div>
+  <div class="po-facts">
+    <div class="po-fact f1"><small>같은 해 · IBM</small><b><span class="mono">200</span>명</b><p>HR 부서의 직원을 AI로 대체</p></div>
+    <div class="po-fact f2"><small>워크데이</small><b><span class="mono">1,750</span>명 · <span class="mono">8.5%</span></b><p>전체 인력을 감원하고, 그 자원을 <span class="hl">AI 투자로 돌리겠다</span>고 공식 발표</p>
+      <div class="po-grid"></div><small class="po-cap">칸 하나 = 전체 인력의 0.5% · 주황 17칸 = 8.5% (단순 계산)</small></div>
+  </div>
+  <p class="hand po-hand">조용히, 그러나 꾸준히 쌓여 온 변화가<br>마침내 숫자로 터져 나왔다</p>
+</section>
+
+<!-- 03 1811 -->
+<section class="slide" id="luddite" data-title="1811년 노팅엄">
+  <p class="kicker">기계가 일자리를 빼앗는다는 공포는 처음이 아니다</p>
+  <p class="ld-year mono">1811</p>
+  <p class="ld-where">영국 <b>노팅엄</b>의 직물공들</p>
+  <p class="ld-txt">자동 직조기가 자신들의 생계를 위협한다며 <span class="hl">공장에 침입해 기계를 부쉈습니다.</span></p>
+  <div class="print ld-print"><img class="ill" src="img/loom.webp" alt="19세기 초 작업장에서 직물공 한 명이 커다란 나무 직조기 위로 망치를 치켜들고, 둘레의 사람들이 불안하게 지켜본다"></div>
+  <div class="ld-name note"><i class="mt sky"></i>
+    <span class="ld-from">전설적인 지도자 <b class="in">네드 러드</b> <span class="mono">Ned Ludd</span></span>
+    <svg class="ld-arrow" viewBox="0 0 60 120" aria-hidden="true"><path pathLength="1" d="M30 6C36 40 22 70 30 110M14 92L30 112L46 92"/></svg>
+    <span class="ld-to"><b class="in">러다이트 운동</b> <span class="mono">Luddite Movement</span></span>
+  </div>
+  <div class="ring ld-ring"><svg viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M160 30C246 34 290 100 276 168S190 280 120 266 18 200 30 128 100 20 200 44"/></svg></div>
+  <p class="hand ld-hand">기술 공포의 상징이 되다</p>
+</section>
+
+<!-- 04 사라진 일, 생겨난 일 -->
+<section class="slide" id="swap" data-title="사라진 일, 생겨난 일">
+  <p class="kicker">기술은 직무를 없앴지만, 새로운 직업도 만들어 왔다</p>
+  <h2 class="h-l sw-title">사라진 일,<br><em>생겨난</em> 일</h2>
+  <div class="sw-tabs" data-nodrag>
+    <button class="sw-tab" data-e="0"><span class="mono">1811~</span><b>자동 직조기</b><small>직물 산업의 기계화</small></button>
+    <button class="sw-tab" data-e="1"><span class="mono">20세기 초</span><b>자동차</b><small>자동차의 발명</small></button>
+    <button class="sw-tab" data-e="2"><span class="mono">1980년대</span><b>ATM</b><small>현금 자동 인출기</small></button>
+  </div>
+  <div class="sw-board">
+    <div class="sw-col out"><h3>사라진 일</h3><div class="sw-list"></div></div>
+    <svg class="sw-mid" viewBox="0 0 120 300" aria-hidden="true"><path pathLength="1" d="M10 150C40 120 70 180 104 150M86 132L106 150L86 168"/></svg>
+    <div class="sw-col in"><h3>생겨난 일</h3><div class="sw-list"></div></div>
+    <p class="sw-say"></p>
+  </div>
+  <div class="print sw-print"><img class="ill" src="img/carriage.webp" alt="마부가 탄 마차와 초기 자동차가 길에 나란히 서 있다"></div>
+  <p class="sw-foot">기술은 특정 직무를 없앨 수 있지만, 동시에 <span class="hl">상상도 못했던 새로운 직업</span>을 만들어 왔습니다.</p>
+</section>
+
+<!-- 05 생략된 주석 -->
+<section class="slide" id="gap" data-title="생략된 주석">
+  <p class="kicker">이 서사에는 불편하게 생략된 부분이 있다</p>
+  <p class="gp-quote">“결국은 괜찮았고, <em>더 발전했다</em>”<sup class="mono">*</sup></p>
+  <div class="gp-life" data-nodrag>
+    <svg class="gp-svg" viewBox="0 0 1680 330"></svg>
+    <div class="gp-ctl">
+      <label>1811년에 이 직공은 <b class="mono gp-age">25</b>살<input class="gp-in-age" type="range" min="15" max="45" step="1" value="25"></label>
+      <label>새 일자리가 자리 잡기까지 <b class="mono gp-yrs">60</b>년<input class="gp-in-yrs" type="range" min="50" max="70" step="1" value="60"></label>
+    </div>
+    <p class="gp-read"></p>
+  </div>
+  <div class="gp-foot">
+    <p class="fn f1"><sup class="mono">*</sup> 러다이트 운동 이후 새로운 일자리가 본격적으로 만들어지기까지 <b>50년에서 70년</b>이 걸렸습니다. 그 과도기에 <span class="hl">한 세대 전체가 빈곤 속에서</span> 살아야 했다는 사실은 역사 교과서의 주석으로 밀려나 있죠.</p>
+    <p class="fn f2"><sup class="mono">**</sup> ATM 덕분에 창구 직원이 오히려 늘었다는 이야기도 자주 인용되지만, <b>2020년대 이후</b> 전 세계 은행 지점이 급격히 줄어들고 있는 현실은 잘 덧붙여지지 않습니다.</p>
+  </div>
+  <small class="gp-src">시연용 계산 · 일하는 나이를 15~60살로 가정했습니다. 50~70년만 책의 숫자입니다.</small>
+</section>
+
+<!-- 06 숫자의 양면 -->
+<section class="slide" id="numbers" data-title="숫자의 양면">
+  <p class="kicker">낙관적인 통계를 어떻게 읽어야 하는가?</p>
+  <h2 class="h-l nb-title">숫자의 <em>양면</em></h2>
+  <p class="hand nb-hand">이 숫자들만 보면 안심이 됩니다. 하지만 —</p>
+  <div class="nb-card c1 note"><i class="mt"></i><small>세계경제포럼(WEF) · 2030년까지</small>
+    <div class="nb-bar lo"><span>사라지는 일자리</span><i></i><b class="mono">8,500만~9,200만 개</b></div>
+    <div class="nb-bar hi"><span>새로 생기는 일자리</span><i></i><b class="mono">1억 개 이상</b></div>
+    <p class="nb-who">참가자는 다보스에 모이는 <span class="hl">글로벌 기업의 CEO들</span></p>
+  </div>
+  <div class="nb-card c2 note"><i class="mt sky"></i><small>골드만삭스 · 미국</small>
+    <div class="nb-big"><p><b class="mono">+15%</b><span>AI가 끌어올릴<br>노동 생산성</span></p><p><b class="mono">+0.5%</b><span>실업률 상승은<br>여기에 그친다</span></p></div>
+    <p class="nb-who">AI 관련 기업에 <span class="hl">막대한 투자를 하고 있는 기관</span></p>
+  </div>
+  <div class="nb-lens" data-nodrag>
+    <button class="nb-q" data-q="0"><span class="mono">첫째</span><b>누가 이 전망을 내놓았는가</b></button>
+    <button class="nb-q" data-q="1"><span class="mono">둘째</span><b>새로 생기는 일자리의 ‘질’은</b></button>
+    <button class="nb-q" data-q="2"><span class="mono">셋째</span><b>시간차의 문제</b></button>
+  </div>
+  <div class="nb-pane pn"><p>통계를 읽을 때 함께 던져야 할 세 가지 질문 — 위의 단추를 하나씩 눌러 보세요.</p></div>
+  <div class="nb-pane p0"><p>이해관계자가 만든 낙관적 전망을 <span class="hl">액면 그대로 받아들일 수는 없는 일</span>이죠. 두 카드 아래에 적힌 ‘누가’를 함께 읽어야 합니다.</p></div>
+  <div class="nb-pane p1" data-nodrag>
+    <div class="nb-pay">
+      <div class="py-row a"><span>연봉 <b class="mono">1억원</b>의 화이트칼라 직종</span><i class="py-bar"></i><b class="mono py-v">1억 원</b></div>
+      <div class="py-row b"><span>시급 <b class="mono">1만 5천원</b>의 일용직</span><i class="py-bar"></i><b class="mono py-v"></b></div>
+    </div>
+    <label class="py-h">일주일에 <b class="mono">40</b>시간씩 쉬지 않고 일하면<input type="range" min="10" max="60" step="1" value="40"></label>
+    <p class="py-out"></p>
+    <small class="py-src">단순 계산(시연용 가정) · 1년 52주로 셈 · 두 금액만 책의 예입니다</small>
+  </div>
+  <div class="nb-pane p2"><p>일자리가 사라지는 속도와 새로 생기는 속도가 같지 않아요. <span class="hl">다음 쪽에서 그 골짜기를 직접 그려 봅니다 →</span></p></div>
+</section>
+
+<!-- 07 시간차의 골짜기 -->
+<section class="slide" id="valley" data-title="시간차의 골짜기">
+  <p class="kicker">셋째, 시간차의 문제 · 사라지는 속도 ≠ 생기는 속도</p>
+  <h2 class="va-title">끝은 <em>플러스</em>라도,<br>그 사이는?</h2>
+  <div class="va" data-nodrag>
+    <svg class="va-svg" viewBox="0 0 1120 600"></svg>
+    <div class="va-side">
+      <label>새 직업이 등장하고 <b>정착하는 데</b><span><b class="mono va-g">4</b>년</span><input class="va-in" type="range" min="0.5" max="8" step="0.5" value="4"></label>
+      <div class="va-loss"><span>사라지는 일자리</span><button class="chip mono on" data-l="8500">8,500만</button><button class="chip mono" data-l="9200">9,200만</button></div>
+      <p class="va-r r1"><span>마지막 순변화</span><b class="mono"></b></p>
+      <p class="va-r r2"><span>가장 깊은 골짜기<i>시연용 가정 · 전망 아님</i></span><b class="mono"></b></p>
+      <p class="va-r r3"><span>순변화가 마이너스인 기간<i>시연용 가정 · 전망 아님</i></span><b class="mono"></b></p>
+    </div>
+  </div>
+  <p class="hand va-hand">AI는 몇 달 만에 업무를 대체하는데 —<br>그 기간 동안 사람들은 어디로 가야 할까요?</p>
+  <small class="va-src">시연용 곡선 · 총량(8,500만~9,200만 개 소멸, 1억 개 생성)만 WEF 전망이고, 시간에 따른 모양은 지어낸 것입니다. 사라지는 쪽은 1년 안팎에 몰려 일어난다고 가정했습니다.</small>
+</section>
+
+<!-- 08 이번에는 다르다 -->
+<section class="slide" id="brain" data-title="이번에는 다르다">
+  <p class="kicker">이번에는 다르다 · AI가 처음으로 두뇌를 겨냥했다</p>
+  <h2 class="h-l br-title"><span class="br-w1">근력</span>에서<br><em>두뇌</em>로</h2>
+  <div class="br-tech" data-nodrag>
+    <button class="br-t" data-t="0"><b>증기기관</b><small>마부를 밀어냈다</small></button>
+    <button class="br-t" data-t="1"><b>로봇팔</b><small>조립공을 대신했다</small></button>
+    <button class="br-t" data-t="2"><b>AI</b><small>두뇌와 사고를</small></button>
+  </div>
+  <div class="br-band">
+    <svg class="br-svg" viewBox="0 0 1680 300" aria-hidden="true"></svg>
+    <p class="br-ax l">← 근력</p><p class="br-ax r">사고 →</p>
+    <div class="br-cards"></div>
+  </div>
+  <p class="br-say">대학 교육을 받은 사람들이 해 온 일의 상당 부분이 <span class="hl">AI의 사정권</span>에 들어온 겁니다.</p>
+  <div class="br-news note"><i class="mt"></i><small>2025년 한 해 · 미국 · 보도</small><p><b class="mono br-n">55,000</b>건</p><span>AI를 원인으로 한 해고</span></div>
+  <p class="hand br-hand">화이트칼라의 겨울이 오고 있다는 경고는<br>이제 과장이 아닙니다</p>
+</section>
+
+<!-- 09 개발자의 책상 -->
+<section class="slide" id="code" data-title="개발자의 책상">
+  <p class="kicker">특히 소프트웨어 개발 분야의 변화는 충격적입니다</p>
+  <h2 class="h-l cd-title">코드의 <em>문턱</em>이<br>낮아질 때</h2>
+  <div class="cd-crowd"><svg viewBox="0 0 520 420" aria-hidden="true"></svg><p><b class="mono cd-85">85%</b> 전 세계 개발자가 AI 코딩 도구를 <span class="hl">정기적으로</span> 사용<small>2025년 JetBrains 개발자 생태계 설문</small></p></div>
+  <div class="cd-page"><div class="cd-lines"></div><p><b class="mono cd-30">30%</b> 자사 코드 중 이미 AI가 생성<small>마이크로소프트가 밝힌 비율 · 줄은 시연용 그림</small></p></div>
+  <div class="cd-tools">
+    <div class="cd-tool t1 note"><i class="mt sky"></i><b>클로드 코드 <span class="mono">Claude Code</span></b>
+      <ol class="cd-loop"><li>파일을 읽고</li><li>쓰며</li><li>테스트를 실행하고</li><li>에러를 수정</li></ol><small>— 스스로</small></div>
+    <div class="cd-tool t2 note"><b>구글의 안티그래비티 <span class="mono">Antigravity</span></b><p>비개발자라도 동작하는 <span class="hl">제품 수준의 프로그램</span>을 만들 수 있게</p></div>
+  </div>
+  <div class="cd-vibe"><b>바이브 코딩 <span class="mono">Vibe Coding</span></b><p>코딩의 문턱을 낮추는 동시에, <span class="hl">주니어 개발자의 경제적 가치를 급락</span>시키고 있습니다.</p></div>
+</section>
+
+<!-- 10 집중과 분산 -->
+<section class="slide" id="split" data-title="집중과 분산">
+  <p class="kicker">문제는 이 전환이 특정 계층에 집중된다는 점</p>
+  <div class="sp-stat"><small>맥킨지 <span class="mono">McKinsey</span> 분석</small><p><b class="mono">12~14%</b></p><span>전 세계 근로자 중 완전히 새로운 직업을 찾아야 할 비율</span></div>
+  <h2 class="sp-title">혜택은 <em>소수</em>에게,<br>충격은 <em>다수</em>에게</h2>
+  <div class="sp-gate" data-nodrag>
+    <div class="sp-ask">새로 생기는 AI 관련 일자리의 문 —</div>
+    <div class="sp-sw"><button class="chip on" data-g="deg">석사 이상 + 프로그래밍</button><button class="chip" data-g="pf">포트폴리오 + 실무 역량</button></div>
+    <svg class="sp-svg" viewBox="0 0 1100 470"></svg>
+    <p class="sp-read"></p>
+  </div>
+  <p class="sp-txt t1">새로 생기는 AI 관련 일자리는 대부분 <span class="hl">석사 이상의 학력과 프로그래밍 역량</span>을 요구합니다.</p>
+  <p class="sp-txt t2">그렇지만 반대로 — 빅테크 기업들은 오히려 학위보다도 <span class="hl">포트폴리오와 실무 역량</span>을 중시하는 경향이 나타나고 있습니다.</p>
+  <small class="sp-src">시연용 가상 지원자 48명 · 학위와 실무 역량 점수는 지어낸 값입니다</small>
+</section>
+
+<!-- 11 일을 조각내면 -->
+<section class="slide" id="tasks" data-title="일을 조각내면">
+  <p class="kicker">어떤 인간이, 어떤 직업이 살아남을까? · 일을 조각내 보면</p>
+  <h2 class="h-l tk-title">일을 <em>조각</em>내 보면</h2>
+  <div class="tk-jobs" data-nodrag><button class="chip on" data-j="0">주니어 개발자</button><button class="chip" data-j="1">마케터</button><button class="chip" data-j="2">변호사</button></div>
+  <div class="tk" data-nodrag>
+    <div class="tk-year"><b class="mono">2023</b><span>년</span><small class="tk-stage"></small></div>
+    <div class="tk-track"><div class="tk-bands"><i style="width:23.08%"><span>1단계 2023~2025</span></i><i style="width:23.08%"><span>2단계 2026~2028</span></i><i style="width:53.84%"><span>3단계 2029~2035</span></i></div><i class="tk-fill"></i><button class="tk-knob" aria-label="연도 손잡이"></button></div>
+    <p class="tk-lab h">사람의 한 주 · <b class="mono">40</b>시간</p>
+    <p class="tk-lab a">AI에게 넘어간 조각</p>
+    <div class="tk-tiles"></div>
+    <div class="tk-meter">
+      <p><span>사람이 직접 하는 시간</span><b class="mono tk-h">40시간</b></p>
+      <p><span>AI가 맡은 조각</span><b class="mono tk-n">0 / 10</b></p>
+      <p class="lv"><span>같은 한 주에 해내는 일의 양</span><b class="mono tk-lv">×1.0</b></p>
+    </div>
+  </div>
+  <p class="hand tk-hand">끝까지 남는 조각 = <b>질문의 자리</b></p>
+  <small class="tk-src">시연용 · 조각의 시간과 AI에게 넘어가는 해는 지어낸 값입니다. 1·2·3단계의 기간만 책의 내용입니다. 넘어간 조각은 사람이 질문으로 지휘한다고 보고 ‘일의 양 = 40시간 ÷ 사람이 직접 하는 시간’으로 셉니다.</small>
+</section>
+
+<!-- 12 같은 AI, 다른 질문 -->
+<section class="slide" id="ask" data-title="같은 AI, 다른 질문">
+  <p class="kicker">‘답을 아는 것’의 시대는 끝났다 · 이제는 ‘묻는 능력’이 경쟁력이다</p>
+  <h2 class="h-l ak-title">같은 AI,<br><em>다른 질문</em></h2>
+  <div class="ak-fast note"><i class="mt sky"></i><b><span class="mono">0.5</span>초</b><p>챗GPT에게 물어보면 답이 나오는 시간. 그 답을 외우고 있다는 것은 더 이상 <span class="hl">경쟁 우위가 아닙니다.</span></p></div>
+  <div class="ak-q" data-nodrag>
+    <small>사람이 쓰는 질문</small>
+    <p class="ak-base">“앱 마케팅 예산을 수립해줘.”</p>
+    <ol class="ak-lines"></ol>
+    <div class="ak-blocks">
+      <button class="ak-b" data-b="0"><i class="mono">①</i>타겟 분석</button>
+      <button class="ak-b" data-b="1"><i class="mono">②</i>비용 배분</button>
+      <button class="ak-b" data-b="2"><i class="mono">③</i>성과 예측</button>
+      <button class="ak-b" data-b="3"><i class="mono">④</i>리스크 검토</button>
+    </div>
+    <p class="ak-hint">사고의 단계를 눌러 질문에 끼워 넣어 보세요</p>
+  </div>
+  <div class="ak-doc note">
+    <small class="ak-dh">AI의 결과물 · <span class="ak-score">판단 <b class="mono">0</b> / 4</span></small>
+    <div class="ak-out"></div>
+  </div>
+  <p class="ak-foot"><span class="t1">전자는 AI의 기본 능력에 의존하는 것이고,</span> <span class="t2">후자는 <span class="hl">인간의 문제 설정 능력이 AI의 실행 능력을 지휘</span>하는 것입니다.</span></p>
+  <small class="ak-src">시연용 · 진짜 AI가 아니라 ‘질문에 들어 있는 단계만 계산하는’ 작은 계획기입니다. 예산 1,000만 원과 채널·연령대별 반응 지수는 지어낸 값이고, 배분·예측·리스크는 그 값으로 실제로 계산합니다.</small>
+</section>
+
+<!-- 13 밑바닥 경험 -->
+<section class="slide" id="ladder" data-title="밑바닥 경험">
+  <p class="kicker">질문하는 인간이 되려면, 충분히 깊은 도메인 지식이 먼저 필요하다</p>
+  <h2 class="h-l ld2-title">좋은 질문은<br><em>밑바닥</em>에서 자란다</h2>
+  <div class="ld2-q q1 note"><b>수천 줄의 코드를</b>직접 짜 본 사람이 AI에게 <span class="hl">좋은 코딩 지시</span>를 내릴 수 있고,</div>
+  <div class="ld2-q q2 note"><i class="mt sky"></i><b>수백 건의 계약서를</b>검토해 본 변호사가 AI의 법률 분석에서 <span class="hl">허점</span>을 찾아낼 수 있습니다.</div>
+  <div class="print ld2-print"><img class="ill" src="img/ladder.webp" alt="높은 서가에 기대 놓은 사다리의 아래 칸들이 빠져 바닥에 흩어져 있고, 로봇 팔이 그것을 쌓고, 젊은이가 올려다본다"></div>
+  <div class="ld2-sim" data-nodrag>
+    <p class="ld2-h">그런데 AI가 주니어의 일을 대체해 버리면?</p>
+    <svg class="ld2-svg" viewBox="0 0 860 400"></svg>
+    <label class="ld2-ctl">AI가 대신해 뽑지 않는 신입 <b class="mono">0</b>%<input type="range" min="0" max="100" step="5" value="0"></label>
+    <p class="ld2-read"></p>
+    <small class="ld2-src">시연용 가정 · 2025년부터 해마다 신입 100명, 7년 뒤 10명 중 6명이 ‘좋은 질문을 던지는’ 숙련자가 되고, 숙련자는 해마다 8%가 은퇴·이직한다고 셈합니다.</small>
+  </div>
+  <p class="ld2-foot">그 ‘밑바닥 경험’을 쌓을 기회 자체가 사라집니다. 신인 배우들이 경력을 쌓을 기회가 사라지는 것과 <span class="hl">정확히 같은 문제</span>가 지식 노동 분야에서.</p>
+</section>
+
+<!-- 14 골든타임 -->
+<section class="slide" id="golden" data-title="골든타임">
+  <p class="kicker">전문가들이 공통적으로 주목하는 것 · 2030년까지가 결정적인 시간대</p>
+  <h2 class="h-l gd-title"><em>골든타임</em></h2>
+  <div class="gd" data-nodrag>
+    <svg class="gd-svg" viewBox="0 0 1680 200"></svg>
+    <button class="gd-s s0" data-s="0"><span class="mono">1단계 · 2023~2025</span><b>개별 업무가 자동화되기 시작</b><p>기업들이 신규 채용을 줄이거나, 기존 인력이 하던 여러 역할을 하나로 합치며 효율화</p></button>
+    <button class="gd-s s1" data-s="1"><span class="mono">2단계 · 2026~2028</span><b>직업 전환과 이직이 급증</b><p>본격적인 AI 도입과 함께</p></button>
+    <button class="gd-s s2" data-s="2"><span class="mono">3단계 · 2029~2035</span><b>노동 인구는 줄지만, 한 사람의 성과는 훨씬 커진다</b><p>한 사람이 AI를 활용해 내는 성과(레버리지)</p></button>
+    <svg class="gd-team" viewBox="0 0 1680 230"></svg>
+  </div>
+  <p class="gd-foot">이 골든타임을 어떻게 쓰느냐가 개인의 커리어뿐만 아니라, <span class="hl">한 사회의 미래</span>를 결정하게 될 거예요.</p>
+  <small class="gd-src">아래 사람·막대 그림은 단계의 성격을 보여 주는 개념도입니다 · ‘오늘’ 표시는 이 화면을 연 컴퓨터의 날짜입니다</small>
+</section>
+
+<!-- 15 두 개의 법 -->
+<section class="slide" id="law" data-title="러다이트 다시 읽기">
+  <p class="kicker">1일 1AI · 러다이트 운동 : 기술 공포의 역사적 원형</p>
+  <div class="lw-ludd note"><i class="mt"></i><b>네드 러드는 있었을까?</b>실제로 이 인물이 존재했는지는 확실하지 않습니다. 아마도 운동의 상징으로 만들어진 <span class="hl">가공의 인물</span>일 가능성이 높습니다.</div>
+  <div class="lw-chain">
+    <div class="lw-k k1"><b>숙련 직공</b><span>수년간의 도제 수업을 거쳐 기술을 익힌 전문가</span></div>
+    <div class="lw-k k2"><b>자동 직조기</b><span>비숙련 노동자도 같은 일을 할 수 있게</span></div>
+    <div class="lw-k k3"><b>하룻밤 사이에 폭락</b><span>숙련공들의 경제적 가치</span></div>
+  </div>
+  <p class="lw-not">이들은 기계 자체를 증오한 것이 아니라, 자신의 <span class="hl">‘전문성’이 하루아침에 무가치해지는 현실</span>에 절망한 것입니다.</p>
+  <div class="lw-laws">
+    <div class="lw-law made"><small>영국 정부가 만든 법</small><b>기계 파괴를 사형으로 처벌</b></div>
+    <div class="lw-law none"><small>만들지 않은 것</small><b>실직한 노동자를 위한 재교육 · 사회 안전망</b></div>
+  </div>
+  <div class="print lw-print"><img class="ill" src="img/bridge.webp" alt="두 절벽 사이에 반쯤 놓인 나무 다리 앞에서 노동자들이 기다리고, 몇 사람이 판자를 이어 놓는다"></div>
+  <div class="lw-q" data-nodrag>
+    <p class="lw-old">기술에 <b>찬성</b>이냐 <b>반대</b>냐</p>
+    <p class="lw-new">전환 과정에서 <em>누가 어떤 지원</em>을 받을 수 있느냐</p>
+    <small>AI 시대의 핵심 질문 · 200년이 지난 지금, 같은 실수를 반복하지 않기 위해</small>
+  </div>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="24장을 덮으며">
+  <p class="kicker">24장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">10년 뒤의 나를 지켜 줄 것은 —<br>더 많은 <em>답</em>일까, 더 좋은 <em>질문</em>일까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>더 많은 답</b><span>더 많이 알고, 더 많이 외운다</span></button>
+    <button class="vb" data-v="1"><b>더 좋은 질문</b><span>문제를 정의하고, 질문을 구조화한다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>숫자의 양면</b>새 일자리가 더 많다는 전망도 누가 내놓았는지, 일자리의 질은 어떤지, 시간차는 얼마인지 함께 물어야 한다.</div>
+    <div class="note"><b>근력에서 두뇌로</b>AI는 처음으로 두뇌와 사고를 대체하기 시작한 기술. 일을 조각내면 끝까지 남는 것은 질문의 자리다.</div>
+    <div class="note"><b>질문하는 인간</b>문제를 정의하고 질문을 구조화하는 능력 — 그 질문은 밑바닥 경험과 깊은 도메인 지식에서 자란다.</div>
+  </div>
+  <a class="next-note note" href="../ch25/"><small>다음 쪽지 · 25장</small><b>배우 없는 영화, 작가 없는 웹툰 : AI가 바꾸는 엔터테인먼트 산업</b><span class="mono">25장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch24.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

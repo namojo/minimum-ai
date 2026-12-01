@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>25장. 배우 없는 영화, 작가 없는 웹툰 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 25장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 동의와 보상의 열쇠 두 개를 꽂아 보고, AI가 아래 칸 배역을 맡을 때 사다리가 어떻게 비는지 돌려 보고, 노이즈를 걷어내며 영상을 만드는 확산 모델을 겪어 봅니다.">
+<meta property="og:title" content="25장. 배우 없는 영화, 작가 없는 웹툰 : AI가 바꾸는 엔터테인먼트 산업">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch25.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="아무도 앉지 않은 감독 의자, 그 옆의 영화 카메라와 조명, 빈 만화 칸이 놓인 그림 책상"></div>
+  <div class="cv-strip" data-nodrag><canvas width="24" height="24"></canvas><canvas width="24" height="24"></canvas><canvas width="24" height="24"></canvas><canvas width="24" height="24"></canvas><canvas width="24" height="24"></canvas></div>
+  <h1 class="cv-title typed caret" data-type="배우 없는 영화,\n작가 없는\n{웹툰}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>25</b>장</span></div>
+  <p class="cv-sub">AI가 바꾸는 엔터테인먼트 산업</p>
+  <p class="hand cv-hand">↑ 필름 칸에 마우스를 올리면, 노이즈 속에서 장면이 떠오릅니다</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>화면의 장치는 직접 만질 수 있습니다 · 필름 칸의 그림은 시연용입니다</small></div>
+</section>
+
+<!-- 02 선셋대로 -->
+<section class="slide" id="strike" data-title="선셋대로의 피켓">
+  <p class="kicker">2023년 7월 · 헐리우드 선셋대로</p>
+  <h2 class="h-l sk-title"><span class="mono">1960</span>년 이후 처음,<br>작가와 배우가 <em>함께</em></h2>
+  <p class="sk-lead">작가와 배우가 동시에 파업에 나섰습니다. 미국 배우조합 소속 배우들이 들어올린 피켓에는 한결같이 —</p>
+  <div class="sk-sign"><div class="sk-board"><p class="sk-say typed" data-type="“AI는 나의\n{연기}를 훔칠 수\n없다.”"></p></div><i class="sk-stick"></i></div>
+  <img class="ill sk-ill" src="img/strike.webp" alt="야자수가 늘어선 대로를 빈 피켓을 들고 걸어가는 영화 노동자들의 뒷모습">
+  <div class="sk-scan note"><i class="mt sky"></i>
+    <svg class="sk-face" viewBox="0 0 220 220" aria-hidden="true"></svg>
+    <div class="sk-copies" aria-hidden="true"></div>
+    <p><b>시위의 시작</b>배우들의 <span class="hl">외모와 목소리를 AI로 스캔</span>한 뒤 무단으로 재사용하는 관행을 막아 달라는 요구</p>
+  </div>
+</section>
+
+<!-- 03 동의와 보상 -->
+<section class="slide" id="deal" data-title="동의와 보상">
+  <p class="kicker">118일간의 파업 끝에 — 역사적인 합의</p>
+  <div class="dl-days"><b class="mono">118</b><span>일</span></div>
+  <h2 class="dl-title">디지털 복제에는<br><em>동의</em>와 <em>보상</em></h2>
+  <p class="dl-txt">제작사가 배우의 디지털 복제본을 만들거나 사용할 때는 <span class="hl">반드시 사전 동의와 정당한 보상</span>을 받도록 명문화했습니다.</p>
+  <div class="dl" data-nodrag>
+    <svg class="dl-svg" viewBox="0 0 900 470" aria-hidden="true"></svg>
+    <div class="dl-keys"><button class="dl-key" data-k="consent"><i></i><b>사전 동의</b><span>배우의 서명을 받는다</span></button><button class="dl-key" data-k="pay"><i></i><b>정당한 보상</b><span>사용료를 지급한다</span></button></div>
+    <p class="dl-msg"></p>
+  </div>
+  <div class="dl-ott note"><i class="mt"></i><b>인기 콘텐츠에는 인센티브</b><p>시청 가구 수가 일정 수준을 넘으면, 넷플릭스나 디즈니플러스 같은 OTT 플랫폼에서도 새로운 인센티브 제도를 도입하기로.</p>
+    <div class="dl-hh" data-nodrag><span>시청 가구 수</span><div class="dl-track"><i class="dl-fill"></i><i class="dl-line"><small>일정 수준</small></i><button class="dl-knob" aria-label="시청 가구 수 조절"></button></div><b class="dl-badge">인센티브</b></div>
+    <small class="dl-src">기준선의 위치는 시연용 · 실제 기준 수치는 책에 나오지 않습니다</small></div>
+</section>
+
+<!-- 04 합성 배우 -->
+<section class="slide" id="synth" data-title="실존 인물이 없는 배우">
+  <p class="kicker">그로부터 2년 — 할리우드는 다시 갈림길에</p>
+  <h2 class="h-l sy-title">얼굴은 지켰는데,<br>배우가 <em>없다</em>면?</h2>
+  <p class="sy-lead">AI가 배우의 얼굴을 빼앗는 것은 막았지만, AI가 아예 배우 없이 영화를 만들 수 있는 시대가 다가오고 있습니다.</p>
+  <div class="sy-tabs" data-nodrag><button class="sy-t on" data-m="real"><b>디지털 복제</b><span>실존 배우를 본떠 만든다</span></button><button class="sy-t" data-m="syn"><b>합성 배우</b><span>AI가 완전히 새로 만든다</span></button></div>
+  <svg class="sy-svg" viewBox="0 0 760 520" aria-hidden="true"></svg>
+  <div class="sy-check note"><i class="mt sky"></i><b>지난 합의를 대 보면</b>
+    <p class="r0"><span>동의를 받을 사람</span><em class="v">배우 본인</em></p>
+    <p class="r1"><span>보상을 받을 사람</span><em class="v">배우 본인</em></p>
+    <p class="sy-verdict"></p></div>
+  <div class="sy-hit">
+    <div class="sy-crowd" aria-hidden="true"></div>
+    <p><b>가장 직접적인 타격</b>조연이나 엑스트라 같은 무명 배우들과 지망생들. 제작사가 AI 배우를 저렴하게 대량 생산하기 시작하면, 신인 배우들이 <span class="hl">경력을 쌓을 기회 자체</span>가 사라지게 됩니다.</p>
+  </div>
+  <small class="sy-src">얼굴 그림과 ‘배우 A’는 시연용 가상 인물입니다</small>
+</section>
+
+<!-- 05 캐스팅 보드 -->
+<section class="slide" id="cast" data-title="약일까 독일까">
+  <p class="kicker">AI 배우가 주연으로 등장하는 사례는 당분간 드물겠지만</p>
+  <h2 class="h-l cs-title">약이 될까,<br><em>독</em>이 될까</h2>
+  <p class="cs-lead">칸을 눌러 사람과 AI를 바꿔 보세요.</p>
+  <div class="cs-board" data-nodrag></div>
+  <div class="cs-side">
+    <div class="cs-m"><small>제작비</small><div class="cs-bar"><i></i></div><b class="mono cs-cost">100</b></div>
+    <div class="cs-m"><small>신인이 경력을 쌓을 자리</small><div class="cs-seats"></div><b class="mono cs-seat">16</b></div>
+    <div class="cs-law note"><b class="cs-lt">캐릭터 저작권</b><p class="cs-lp"></p></div>
+    <p class="cs-msg"></p>
+  </div>
+  <small class="cs-src">시연용 상대값 · 항목별 비용 몫과 자리 수는 지어낸 값이고, AI로 바꾸면 그 항목 비용이 5분의 1이 된다고 가정했습니다</small>
+</section>
+
+<!-- 06 넷플릭스 -->
+<section class="slide" id="netflix" data-title="넷플릭스의 선택">
+  <p class="kicker">넷플릭스의 선택 · AI에 올인하되, 위대한 예술가는 필요하다</p>
+  <h2 class="h-l nf-title">도구로 쓰되,<br><em>선</em>은 넘지 않는다</h2>
+  <figure class="nf-por"><img class="ill" src="img/por_sarandos.webp" alt="테드 서랜도스 초상(손그림)"><figcaption>테드 서랜도스<span class="mono">Ted Sarandos · 넷플릭스 CEO</span></figcaption></figure>
+  <div class="nf-say note"><i class="mt sky"></i><b>그가 강조한 것</b>AI는 창의성을 대체하는 것이 아니라, 더 빠르고 더 좋은 방식으로 이야기를 전달하도록 돕는 <span class="hl">도구</span>다 — 실용주의 노선.</div>
+  <div class="nf" data-nodrag>
+    <div class="nf-desk">
+      <p class="nf-no mono">요청 <b>1</b> / 7</p>
+      <div class="nf-card"><small>제작팀의 AI 사용 요청</small><p class="nf-req"></p><span class="nf-stamp"></span></div>
+      <div class="nf-btns"><button class="btn" data-v="pass">통과</button><button class="btn" data-v="stop">반려</button><button class="btn nf-next" data-v="next" disabled>다음 요청 →</button></div>
+      <p class="nf-msg"></p>
+    </div>
+    <ol class="nf-rules"></ol>
+  </div>
+  <small class="nf-src">다섯 원칙은 책에 나온 넷플릭스 가이드라인의 핵심 · 요청 카드와 판정은 그 원칙을 적용해 본 시연용 예시입니다</small>
+</section>
+
+<!-- 07 영겁의 시간 -->
+<section class="slide" id="vfx" data-title="10배 빠른 시각효과">
+  <p class="kicker">넷플릭스가 최초로 생성형 AI를 영상 제작에 활용한 작품</p>
+  <h2 class="h-l vx-title">건물 붕괴 장면,<br><em>10배</em> 빠르게</h2>
+  <p class="vx-lead">아르헨티나에서 제작한 SF 시리즈 <b>‘영겁의 시간</b><span class="mono">The Eternaut</span><b>’</b> — 기존보다 10배 빠른 속도로 시각효과를 처리하며 <span class="hl">수백만 달러</span>를 절약했습니다.</p>
+  <div class="vx" data-nodrag>
+    <div class="vx-lane l0"><h3>기존 방식</h3><svg viewBox="0 0 440 400"></svg><div class="vx-pg"><i></i></div><p class="mono vx-t">0.0초</p></div>
+    <div class="vx-lane l1"><h3>생성형 AI 도구</h3><svg viewBox="0 0 440 400"></svg><div class="vx-pg"><i></i></div><p class="mono vx-t">0.0초</p></div>
+    <button class="btn vx-go" data-act="go">▶ 두 방식으로 동시에 처리</button>
+  </div>
+  <small class="vx-src">속도 비율 10배는 책의 수치 · 화면 속 시간과 건물 그림은 시연용입니다</small>
+  <div class="vx-notes">
+    <div class="note n0"><b>디에이징 De-aging</b>영화 ‘아이리시맨’에서는 배우의 나이를 젊어 보이게 하는 기술이 활용되기도.</div>
+    <div class="note n1"><b>Runway</b>넷플릭스가 주로 쓰는 것으로 알려진 AI 기술. 창작자의 요청에 따라 <span class="hl">지원 도구</span>로서 장려될 뿐이라는 입장.</div>
+    <div class="note n2"><b class="mono">2026~</b>시청자 맞춤형 인터랙티브 광고 제작에 생성형 AI를 본격 도입해 광고 수익을 극대화할 계획.</div>
+  </div>
+</section>
+
+<!-- 08 디즈니 × 오픈AI -->
+<section class="slide" id="disney" data-title="라이선스 기반의 공존">
+  <p class="kicker">디즈니와 오픈AI의 파트너십 · 소라가 그리는 꿈의 세계</p>
+  <h2 class="h-l dz-title"><span class="mono">10</span>억 달러의<br><em>라이선스</em></h2>
+  <p class="dz-lead"><b class="mono">2025년 12월</b> 디즈니는 오픈AI에 10억 달러를 직접 투자하며 지분을 확보했습니다.</p>
+  <img class="ill dz-ill" src="img/license.webp" alt="계약 두루마리 위에 놓인 큰 열쇠, 밀랍 도장, 필름 릴과 자물쇠">
+  <div class="dz-chars"><svg viewBox="0 0 520 210" aria-hidden="true"></svg><p><b class="mono dz-n">0</b><span>개 이상의 캐릭터</span><small>디즈니 · 마블 · 픽사 · 스타워즈 — 챗GPT 사용자들이 활용할 수 있게</small></p></div>
+  <div class="dz-flow">
+    <p class="f0"><b>합법적인 제작</b>소라와 챗GPT에서 디즈니 캐릭터가 등장하는 영상을</p>
+    <p class="f1"><b>디즈니 플러스로</b>소라로 사용자들이 만든 영상을 내보내는 것도 가능</p>
+    <p class="f2"><b>실시간 현지어 더빙</b>오픈AI의 음성 합성으로 실제 배우의 목소리 톤 그대로(전망)</p>
+    <p class="f3"><b>디즈니랜드</b>관객과 실시간으로 대화하는 AI 캐릭터 사업도 준비 중</p>
+  </div>
+  <div class="dz-two">
+    <div class="note dz-a"><i class="mt sky"></i><b>오픈AI에게는 — 열쇠</b>‘금지’ 대신 <span class="hl">‘라이선스 기반의 공존’</span>을 선택</div>
+    <div class="note dz-b"><i class="mt"></i><b>구글에게는 — 자물쇠</b>같은 시기, <span class="hl">저작권 침해 관련 이용 중지</span>를 통보</div>
+    <p class="dz-sum">AI를 적극 활용하되, 자사 IP에 대한 통제권은 절대 양보하지 않겠다는 <b>이중 전략</b></p>
+  </div>
+  <small class="dz-src">점 200개는 ‘200개 이상’을 나타낸 그림입니다 · 캐릭터는 그리지 않았습니다</small>
+</section>
+
+<!-- 09 무결점주의의 산수 -->
+<section class="slide" id="flaw" data-title="확률과 무결점">
+  <p class="kicker">불과 수개월 만에 — 계약 파기라는 충격적 결말</p>
+  <h2 class="h-l fl-title">확률과 <em>무결점</em>,<br>평행선</h2>
+  <p class="fl-lead">생성AI의 <span class="hl">확률적 특성</span>과 디즈니의 <span class="hl">무결점주의</span>는 본질적으로 공존하기 어려운 평행선이었습니다.</p>
+  <div class="fl" data-nodrag>
+    <label class="fl-sl"><span>한 편을 만들 때 캐릭터가 설정에서 벗어날 확률</span><input type="range" data-k="p" min="0" max="300" step="1" value="100"><b class="mono">0.1%</b></label>
+    <label class="fl-sl"><span>사용자들이 만든 영상 수</span><input type="range" data-k="n" min="0" max="500" step="1" value="200"><b class="mono">1만 편</b></label>
+    <div class="fl-out"><p><small>설정에서 벗어난 영상(기댓값)</small><b class="mono fl-e">10</b><i>편</i></p><p><small>단 한 편도 벗어나지 않을 확률</small><b class="mono fl-z">0.0%</b></p></div>
+    <svg class="fl-grid" viewBox="0 0 800 512"></svg>
+    <p class="fl-cap mono"></p>
+  </div>
+  <div class="fl-lesson note"><i class="mt sky"></i><b>남은 교훈</b>소라가 생성해낸 결과물과 사용자들의 무분별한 재생산은 <span class="hl">통제 불가능한 영역</span>이었습니다. 이제 싸움은 누가 더 멋진 영상을 만드느냐보다, <span class="hl">누가 더 안전하고 완벽한 콘텐츠 운영 플랫폼</span>을 구축하느냐로. 오픈AI는 B2B 영역의 슈퍼앱으로 기업의 두뇌가 되는 전략에 박차를 가하고 있습니다.</div>
+  <small class="fl-src">단순 계산 · 확률과 영상 수는 시연용 값입니다 · 실제 디즈니 사례의 수치가 아닙니다</small>
+</section>
+
+<!-- 10 웹툰 6개월 → 2주 -->
+<section class="slide" id="toon" data-title="6개월을 2주로">
+  <p class="kicker">웹툰의 조용한 변화 · 한국의 AI 웹툰 제작 스타트업 오노마Onoma</p>
+  <h2 class="h-l tn-title"><span class="mono">6</span>개월을<br><em>2주</em>로</h2>
+  <div class="tn" data-nodrag>
+    <div class="tn-cal"></div>
+    <div class="tn-row"><button class="btn tn-go" data-act="go">AI 플랫폼으로 만들기</button><p class="tn-read"><b class="mono">26</b><span>주</span><small class="tn-ratio"></small></p></div>
+  </div>
+  <img class="ill tn-ill" src="img/webtoon.webp" alt="펜 태블릿과 빈 세로 만화 칸이 놓인 책상 위로 달력 종이가 날아간다">
+  <div class="tn-cards">
+    <div class="note c0"><b>오노마</b>AI 플랫폼으로 6개월 정도 걸리던 제작 기간을 단 2주로 단축</div>
+    <div class="note c1"><b>네이버 웹툰</b>3D 캐릭터 모델링 도구와 3D를 2D로 변환하는 기능을 개발 중</div>
+    <div class="note c2"><b>카카오 엔터테인먼트</b><span class="mono">2025</span>년, 웹툰을 AI로 자동 변환해 숏폼 영상 콘텐츠를 만드는 기능 출시</div>
+  </div>
+  <p class="hand tn-hand">캐릭터를 디자인하고 스토리만 구성하면 —</p>
+  <small class="tn-src">단순 계산 · 6개월을 약 26주로 놓았습니다</small>
+</section>
+
+<!-- 11 3D → 2D -->
+<section class="slide" id="cel" data-title="3D를 2D로">
+  <p class="kicker">3D 캐릭터 모델링 도구와 3D를 2D로 변환하는 기능</p>
+  <h2 class="h-l ce-title">한 번 만든 <em>3D</em>,<br>컷마다 <em>2D</em>로</h2>
+  <div class="ce" data-nodrag>
+    <svg class="ce-view" viewBox="-260 -260 520 520"></svg>
+    <div class="ce-ctl">
+      <p class="ce-ang mono">좌우 <b>20°</b> · 위아래 <b>10°</b></p>
+      <button class="btn" data-act="shot">이 각도로 컷 찍기</button>
+      <button class="btn" data-act="clear">컷 비우기</button>
+      <p class="ce-tip">캐릭터를 끌어 돌려 보세요. 보이는 면만 골라 평면 두 톤으로 칠하고 선을 긋습니다.</p>
+    </div>
+    <div class="ce-strip"><svg viewBox="-150 -120 300 240"></svg><svg viewBox="-150 -120 300 240"></svg><svg viewBox="-150 -120 300 240"></svg></div>
+  </div>
+  <div class="ce-notes">
+    <div class="note n0"><b>수십억 원 이상</b>웹툰을 원작으로 애니메이션을 제작하는 데 보통 드는 비용. AI를 활용하면 제작비와 기간이 대폭 줄어, <span class="hl">투자 대비 5배</span>의 수익을 기록하는 사례도.</div>
+    <div class="note n1"><b>어렵지 않게 구축</b><span class="mono">Grok AI · NovelAI · ComfyUI</span> 같은 도구들과 엔비디아 GPU면 애니메이션 변환 과정을 만들 수 있는 수준.</div>
+  </div>
+  <small class="ce-src">개념 시연 · 상자 아홉 개로 만든 시연용 캐릭터를 브라우저에서 직접 투영합니다(실제 웹툰 회사의 도구가 아님)</small>
+</section>
+
+<!-- 12 사다리 -->
+<section class="slide" id="ladder" data-title="사라지는 아래 칸">
+  <p class="kicker">그렇지만 — 영상 제작 산업과 비슷한 문제점</p>
+  <h2 class="h-l ld-title">사라지는<br><em>아래 칸</em></h2>
+  <div class="ld-why note"><i class="mt"></i><p>작가들은 자신의 <span class="hl">화풍이 AI 학습에 사용</span>되어 유사한 결과물을 만들어내는 도구가 될 수 있다며 네이버 웹툰의 AI 학습에 강하게 반대하기도 했습니다.</p><p>채색·배경·보정을 맡던 <span class="hl">어시스턴트들의 업무</span>를 AI가 대체하면서, 신진 작가들이 경력을 쌓을 수련의 장이 사라지는 문제도.</p></div>
+  <img class="ill ld-ill" src="img/ladder.webp" alt="무대 끝에 기댄 사다리 아래에서 위를 올려다보는 젊은이">
+  <div class="ld" data-nodrag>
+    <div class="ld-tabs"><button class="chip on" data-m="toon">웹툰</button><button class="chip" data-m="film">영화</button></div>
+    <svg class="ld-svg" viewBox="0 0 560 520"></svg>
+    <label class="ld-sl"><span class="ld-sll">AI가 맡는 아래 칸 일</span><input type="range" min="0" max="100" step="5" value="50"><b class="mono">50%</b></label>
+    <svg class="ld-chart" viewBox="0 0 820 330"></svg>
+    <p class="ld-read"></p>
+  </div>
+  <small class="ld-src">시연용 모델 · 해마다 신인 100명이 첫 일을 얻고, 5년 뒤 30%가 다음 칸, 다시 5년 뒤 30%가 맨 위 칸에 오르며, 맨 위 칸은 해마다 7%가 은퇴한다고 놓았습니다</small>
+</section>
+
+<!-- 13 사람이 만든 콘텐츠 -->
+<section class="slide" id="credit" data-title="AI가 쓰이지 않았습니다">
+  <p class="kicker">음악과 영화, 웹툰에 이르기까지 — 콘텐츠 산업 전체가</p>
+  <h2 class="h-l cr-title">효율성의 <em>이면</em></h2>
+  <div class="cr-bowl"><svg viewBox="0 0 420 210" aria-hidden="true"></svg><p><b class="mono">2025</b> 슈퍼볼 광고의 <span class="hl">절반 이상</span>이 생성형 AI로 제작</p></div>
+  <div class="cr-nf"><p><small>넷플릭스의 전망</small><b class="mono">20</b><i>억 달러</i></p><span>AI를 활용해 2027년까지 해마다 올릴 추가 수익</span></div>
+  <p class="cr-both">AI가 제작 비용을 획기적으로 낮추고 창작의 진입 장벽을 허무는 한편, 인간 창작자의 권리를 지키기 위한 <span class="hl">법적·제도적 장치</span>가 필요하다는 목소리도 높아지고 있습니다.</p>
+  <div class="cr-cine" data-nodrag>
+    <img class="ill" src="img/cinema.webp" alt="뒷줄에서 바라본 빈 극장, 큰 흰 스크린과 의자 위 팝콘 한 봉지">
+    <div class="cr-screen"><div class="cr-roll"></div></div>
+  </div>
+  <p class="cr-cap"><b class="mono">2024</b> 영화 〈이단자(Heretic)〉의 엔딩 크레딧에 등장한 문구 — <span class="hl">사람이 만든 콘텐츠에 대한 프리미엄 시장</span>도 함께 열리는 아이러니. 일부 영화제나 공모전은 생성형 AI 콘텐츠의 출품을 아예 금지하기도.</p>
+  <p class="hand cr-hand">스크린을 끌어 크레딧을 올려 보세요</p>
+  <small class="cr-src">크레딧은 문구만 옮긴 예시 화면입니다 · 슈퍼볼 칸 그림은 ‘절반 이상’을 나타낸 개념도</small>
+  <div class="cr-end note"><i class="mt sky"></i><b>양자택일이 아니다</b>콘텐츠의 미래는 AI가 만들었느냐, 인간이 만들었느냐의 양자택일이 아닐 것입니다. 이야기를 만드는 모든 창작의 원천은 <span class="hl">여전히 인간에게서</span> 나온다는 믿음이 변하지 않고 있기 때문입니다.</div>
+</section>
+
+<!-- 14 확산 모델 -->
+<section class="slide" id="diff" data-title="노이즈를 걷어내면">
+  <p class="kicker">1일 1AI · 소라 : 텍스트로 영화를 만드는 AI</p>
+  <h2 class="h-l df-title">노이즈를 더하고,<br><em>거꾸로</em> 걷어낸다</h2>
+  <p class="df-lead"><b class="mono">2024년 2월</b> 오픈AI가 처음 공개한 텍스트-투-비디오 모델. 이름은 일본어로 <b>‘하늘(空)’</b> — 무한한 창작의 가능성을 상징합니다.</p>
+  <div class="df" data-nodrag>
+    <div class="df-canvas"><canvas width="24" height="24"></canvas><p class="df-t mono">t = <b>0</b> / 40</p></div>
+    <div class="df-side">
+      <div class="df-mode"><button class="chip on" data-m="fwd">① 노이즈 더하기</button><button class="chip" data-m="rev">② 거꾸로 걷어내며 만들기</button></div>
+      <div class="df-fwd"><label class="df-sl"><span>노이즈 단계</span><input type="range" min="0" max="40" step="1" value="0"></label></div>
+      <div class="df-rev"><button class="btn" data-act="gen">▶ 새 노이즈에서 만들기</button></div>
+      <p class="df-lb">학습한 그림 4장 <small>— ②에서는 지금 어느 그림을 닮아 가는지</small></p>
+      <ol class="df-set"></ol>
+      <p class="df-msg"></p>
+    </div>
+  </div>
+  <small class="df-src">개념 시연 · 시연용 그림 4장만 아는 ‘이상적인 노이즈 제거기’로 실제 확산 계산(코사인 일정, 40단계)을 돌립니다 · 실제 소라가 아닙니다</small>
+</section>
+
+<!-- 15 프레임과 어텐션 -->
+<section class="slide" id="frames" data-title="네 프레임, 한 인물">
+  <p class="kicker">프레임 단위로 반복 · 트랜스포머의 어텐션 메커니즘</p>
+  <h2 class="h-l fr-title">네 프레임,<br><em>한 인물</em></h2>
+  <p class="fr-lead">소라는 이 과정을 프레임 단위로 반복해 영상을 만들고, 어텐션 덕분에 영상 전체의 <span class="hl">일관성</span>(인물의 외형, 배경의 연속성 등)을 유지합니다.</p>
+  <div class="fr" data-nodrag>
+    <svg class="fr-att" viewBox="0 0 1680 120" aria-hidden="true"></svg>
+    <div class="fr-strip"><div class="fr-f"><canvas width="24" height="24"></canvas><b></b></div><div class="fr-f"><canvas width="24" height="24"></canvas><b></b></div><div class="fr-f"><canvas width="24" height="24"></canvas><b></b></div><div class="fr-f"><canvas width="24" height="24"></canvas><b></b></div></div>
+    <div class="fr-ctl"><label class="fr-sw"><input type="checkbox"><i></i><span>어텐션 — 프레임끼리 서로 참고</span></label><button class="btn" data-act="gen">▶ 새 노이즈로 영상 만들기</button><p class="fr-read"></p></div>
+  </div>
+  <div class="fr-two">
+    <div class="note a"><b>민주화의 도구</b>소규모 창작자들은 수억 원의 제작비 없이도 영상을 만들 수 있다.</div>
+    <div class="note b"><b>직접적인 위협</b>배경 영상, 스톡 푸티지, 광고용 짧은 영상 등 <span class="hl">상대적으로 단순한 영상 작업</span>부터 AI로 대체되기 시작.</div>
+  </div>
+  <small class="fr-src">개념 시연 · 시연용 그림 4장, 프레임마다 인물이 몇 칸씩 옮겨 갑니다 · 어텐션을 켜면 네 프레임의 판단을 합쳐 한 인물을 고릅니다(실제 소라의 구조를 크게 단순화)</small>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="25장을 덮으며">
+  <p class="kicker">25장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">크레딧에 ‘AI를 쓰지 않았다’고 적혀 있다면,<br>그 영화에 더 <em>끌릴까</em>?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>더 끌린다</b><span>사람이 만든 것에 값을 더 치른다</span></button>
+    <button class="vb" data-v="1"><b>상관없다</b><span>재미있으면 누가 만들었든</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>동의와 보상</b><span class="mono">118</span>일의 파업이 세운 원칙. 배우의 디지털 복제본에는 사전 동의와 정당한 보상이 필요하다.</div>
+    <div class="note"><b>활용과 통제</b>넷플릭스는 가이드라인을, 디즈니는 라이선스와 이용 중지 통보를. 그러나 확률적인 AI와 무결점주의는 평행선이었다.</div>
+    <div class="note"><b>사라지는 아래 칸</b>엑스트라·조연, 웹툰 어시스턴트 — 수련의 장이 비어 간다. 그리고 사람이 만든 콘텐츠의 프리미엄이 열린다.</div>
+  </div>
+  <a class="next-note note" href="../ch26/"><small>다음 쪽지 · 26장</small><b>소득 격차를 해소하는 K-교육의 미래 : 맞춤형 AI 튜터의 시대</b><span class="mono">26장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch25.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
