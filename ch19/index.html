@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19장. 본능과 이성을 결합한 AI — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 19장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 세 가지로 적힌 병명을 코드 하나로 묶고, 신경망이 추려낸 환자를 온톨로지가 근거로 확인하고, 아이스크림과 익사의 상관관계에 속지 않는 법을 겪어 봅니다.">
+<meta property="og:title" content="19장. 본능과 이성을 결합한 AI : 뉴로심볼릭 AI가 온다">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 4 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch19.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <svg class="cv-pen" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 4</b> 지능, 마침내 몸을 입고 현실로 걸어 나오다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="두 손이 한 장의 종이 위에서 함께 일한다. 한 손은 자와 컴퍼스로 반듯한 선을, 다른 손은 주황 마커로 자유로운 심장 스케치를 그린다"></div>
+  <h1 class="cv-title typed caret" data-type="본능과\n이성을 결합한\n{AI}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>19</b>장</span></div>
+  <p class="cv-sub">뉴로심볼릭 AI가 온다</p>
+  <p class="hand cv-hand">손이 가는 대로 그은 선이, 모눈을 만나 반듯해진다</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>마우스로 아무 데나 휘저어 선을 그어 보세요 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 세 개의 문자열 -->
+<section class="slide" id="strings" data-title="세 개의 문자열">
+  <p class="kicker">서울 · 부산 · 미국, 세 병원의 의무기록</p>
+  <h2 class="h-l st-title">같은 병인데,<br><em>세 개</em>의 문자열</h2>
+  <p class="st-lead">숙련된 의료진에게 이 세 표현은 <span class="hl">같은 질병을 뜻하는 동의어</span>입니다.<br>하지만 컴퓨터 입장에서는 — 전혀 다른 세 개의 문자열일 뿐이죠.</p>
+  <div class="st-cards" data-nodrag>
+    <button class="st-card c0" data-i="0"><i class="mt sky"></i><small>서울의 종합병원 · 의무기록</small><span class="st-k">진단명</span><b class="st-dx">급성 심근경색</b><code class="st-cp mono"></code></button>
+    <button class="st-card c1" data-i="1"><i class="mt"></i><small>부산의 대학병원 · 의무기록</small><span class="st-k">진단명</span><b class="st-dx mono">AMI</b><code class="st-cp mono"></code></button>
+    <button class="st-card c2" data-i="2"><i class="mt sky"></i><small>미국의 병원 · 차트</small><span class="st-k">Diagnosis</span><b class="st-dx">Acute Myocardial Infarction</b><code class="st-cp mono"></code></button>
+  </div>
+  <p class="hand st-hand">카드를 누르면 ‘컴퓨터의 눈’으로 바뀝니다</p>
+  <div class="st-eq mono">
+    <p><span>"급성 심근경색"</span> == <span>"AMI"</span> <b>→ false</b></p>
+    <p><span>"AMI"</span> == <span>"Acute Myocardial Infarction"</span> <b>→ false</b></p>
+  </div>
+  <div class="st-jail"><svg class="st-bars" viewBox="0 0 540 130" aria-hidden="true"></svg><p><b>수십억 건</b>의 진료 기록이 갇힌 <span class="hl">데이터의 감옥</span><small>표기가 다르다는 사소한 차이 하나 때문에</small></p></div>
+  <div class="st-if note"><i class="mt"></i><b>하나로 연결해 분석할 수 있다면?</b><p>특정 약물의 미세한 <span class="hl">부작용 패턴</span>을 전 세계 데이터로 즉각 추적하고,</p><p>새로운 바이러스의 <span class="hl">확산 경로</span>를 실시간으로 파악할 수 있을 겁니다.</p></div>
+</section>
+
+<!-- 03 하나의 코드 -->
+<section class="slide" id="snomed" data-title="하나의 코드로">
+  <p class="kicker">가장 널리 쓰이는 의료 온톨로지 표준 · SNOMED CT</p>
+  <h2 class="h-l sn-title">하나의 <em>코드</em>로<br>묶는다</h2>
+  <div class="sn-facts">
+    <p><b class="mono"><span class="n40">40</span></b><span>개국 이상이<br>공식 채택</span></p>
+    <p><b class="mono"><span class="n35">35</span><i>만</i></b><span>개 이상의<br>의료 개념 정의</span></p>
+  </div>
+  <div class="sn-code"><small>‘급성 심근경색’의 고유 식별코드</small><b class="mono">57054005</b></div>
+  <p class="sn-count"><span>찾은 기록</span><b class="mono">4</b><i>/ 24건</i></p>
+  <svg class="sn-links" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="sn-board" data-nodrag></div>
+  <div class="sn-ctl" data-nodrag>
+    <div class="sn-row"><span class="sn-lb">찾을 말</span><button class="chip on" data-q="급성 심근경색">급성 심근경색</button><button class="chip mono" data-q="AMI">AMI</button><button class="chip" data-q="Acute Myocardial Infarction">Acute Myocardial Infarction</button></div>
+    <div class="sn-row"><span class="sn-lb">찾는 법</span><button class="chip md on" data-m="str">글자 그대로 맞춰 보기</button><button class="chip md" data-m="code">SNOMED CT 코드로 묶기</button></div>
+  </div>
+  <p class="sn-msg"></p>
+  <small class="sn-src">시연용 가상 기록 24건 · 진단명 세 가지와 코드 57054005는 책의 예입니다</small>
+</section>
+
+<!-- 04 개념의 그물 -->
+<section class="slide" id="concept" data-title="개념의 그물">
+  <p class="kicker">1일 1AI · SNOMED CT — 전 세계 의료 언어를 하나로 통일하는 사전</p>
+  <div class="cn-hist"><b class="mono">1965</b><p>미국병리학회가 만든<br><span class="hl">병리학 용어집</span>에서 시작해, 수십 년에 걸쳐 확장</p></div>
+  <div class="cn-stat"><p><b class="mono n1">35</b><i>만 개 이상</i><span>의료 개념</span></p><p><b class="mono n2">150</b><i>만 개 이상</i><span>개념 사이의 관계</span></p></div>
+  <svg class="cn-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="cn-core"><small class="mono">57054005</small><b>급성 심근경색</b><p><span>한국어</span>급성 심근경색</p><p><span>영어</span>Acute Myocardial Infarction</p><p><span>약어</span>AMI</p></div>
+  <button class="cn-n r0" data-r="0"><small>상위 개념</small><b>심장 질환</b></button>
+  <button class="cn-n r1" data-r="1"><small>위치</small><b>관상동맥</b></button>
+  <button class="cn-n r2" data-r="2"><small>증상</small><b>흉통</b></button>
+  <button class="cn-n r3" data-r="3"><small>진단</small><b>심전도 검사</b></button>
+  <p class="cn-say"></p>
+  <p class="cn-foot">단순한 용어 사전이 아닙니다. 개념들 사이의 <span class="hl">관계까지</span> 정의하기 때문에 온톨로지입니다.</p>
+  <p class="hand cn-hand">관계를 눌러 보세요</p>
+</section>
+
+<!-- 05 이유를 모르는 정답 -->
+<section class="slide" id="blind" data-title="이유 없는 정답">
+  <p class="kicker">딥러닝의 결정적 한계</p>
+  <h2 class="h-l bl-title">정답은 맞히는데,<br><em>이유</em>를 설명하지<br>못한다</h2>
+  <canvas class="bl-cv" width="1000" height="700"></canvas>
+  <div class="bl-out"><small>딥러닝 기반 의료 AI</small><b>‘심근경색’일 확률이 높습니다</b></div>
+  <div class="bl-q q1"><p class="q">“왜 그렇게 판단했는가?”</p><p class="a mono">… … …</p><small>답하지 못합니다</small></div>
+  <div class="bl-q q2"><p class="q">“이 환자의 과거 병력과 현재 투약 중인 약물이 어떤 화학적 충돌을 일으키는가?”</p><p class="a lie">“두 약은 함께 써도 전혀 문제없습니다.”</p><small><b>환각</b> — 근거 없이 지어낸, 그럴싸한 거짓말 (예시 문장)</small></div>
+  <p class="bl-txt">수조 개의 의료 데이터를 학습해 의무기록을 요약하고 진단을 보조하지만 — 거대한 <span class="hl">통계적 확률의 덩어리</span>일 뿐, 인간처럼 논리적으로 인과관계를 이해하는 것은 아닙니다.</p>
+  <img class="ill bl-dog" src="img/dog.webp" alt="흩어진 진료 차트를 따라 바닥에 코를 박고 냄새를 맡는 사냥개">
+  <p class="hand bl-hand">데이터가 아무리 많아도,<br>‘본능적으로 움직이는 동물적 감각’</p>
+</section>
+
+<!-- 06 두 진영 -->
+<section class="slide" id="camps" data-title="두 진영">
+  <p class="kicker">1일 1AI · 심볼릭 AI vs 서브심볼릭 AI — 인공지능 70년 논쟁의 핵심</p>
+  <h2 class="cp-title">오랫동안 <em>대립</em>해 온 두 진영</h2>
+  <div class="cp-camp sym"><i class="mt sky"></i><small>심볼릭 AI</small><b>규칙과 논리</b><p>지식을 <span class="hl">명시적인 규칙과 논리</span>로 표현한다. 1950~60년대 AI의 주류. 온톨로지, 2장의 전문가 시스템(마이신)이 산물.</p></div>
+  <div class="cp-vs"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><b>VS</b></div>
+  <div class="cp-camp sub"><i class="mt"></i><small>서브심볼릭 AI</small><b>데이터의 패턴</b><p>규칙 없이 데이터에서 <span class="hl">스스로 패턴</span>을 찾는다. 4장의 인공신경망, 딥러닝, 그리고 LLM이 산물.</p></div>
+  <div class="cp-bench" data-nodrag>
+    <div class="cp-in"><span class="cp-lb">증상 기록</span><input type="text" maxlength="24" spellcheck="false" autocomplete="off" aria-label="증상 기록 입력"><div class="cp-chips"><button class="chip" data-t="흉통">흉통</button><button class="chip" data-t="가슴이 쥐어짜듯 아파요">가슴이 쥐어짜듯 아파요</button><button class="chip" data-t="chest pain">chest pain</button><button class="chip" data-t="다리가 아파요">다리가 아파요</button></div></div>
+    <div class="cp-res sym"><h3>규칙 사전을 찾아보니</h3><p class="cp-ans"></p><p class="cp-why"></p></div>
+    <div class="cp-res sub"><h3>신경망의 직감은</h3><ol class="cp-bars"></ol><p class="cp-why mono"></p></div>
+  </div>
+  <small class="cp-src">시연용 · 규칙 사전은 낱말 9개짜리, 신경망은 이 화면이 열릴 때 예문 34개로 실제로 학습하는 작은 신경망입니다.</small>
+</section>
+
+<!-- 07 좌뇌와 우뇌 -->
+<section class="slide" id="fuse" data-title="두 진영의 결합">
+  <p class="kicker">두 진영의 결합 · 뉴로심볼릭 AI란 무엇인가</p>
+  <h2 class="h-l fu-title">약점이 서로의<br><em>강점</em>으로</h2>
+  <div class="fu-rows"><p>패턴 인식</p><p>언어 이해</p><p>논리적 추론</p><p>판단 근거</p></div>
+  <div class="fu-sheet sym" data-nodrag><header><b>심볼릭 AI</b><span>좌뇌처럼 · 명시적인 규칙으로 사고</span></header>
+    <p class="hole">한계</p><p class="hole">한계</p><p class="ok">정확한 추론</p><p class="ok">근거를 댄다</p></div>
+  <div class="fu-sheet neu" data-nodrag><header><b>신경망</b><span>우뇌처럼 · 직관과 패턴을 인식</span></header>
+    <p class="ok">탁월</p><p class="ok">탁월</p><p class="hole">취약</p><p class="hole">설명 못 함</p><i class="fu-grip" aria-hidden="true"></i></div>
+  <div class="fu-stamp"><b>뉴로심볼릭 AI</b><span>Neuro-Symbolic AI</span></div>
+  <p class="hand fu-hand">오른쪽 필름을 끌어 왼쪽에 겹쳐 보세요</p>
+  <div class="fu-ctl" data-nodrag><button class="btn" data-act="join">겹쳐 보기</button></div>
+  <div class="fu-note note"><i class="mt sky"></i><b>이성과 본능, 직관과 근거</b>인간의 판단이 직관만이 아니라 <span class="hl">근거가 있을 때</span> 더욱 합리적으로 인정받는 것처럼, 뉴로심볼릭 AI는 이성과 본능, 직관과 근거에 기반한 판단을 하도록 설계된 기술입니다.</div>
+</section>
+
+<!-- 08 추려내고 설명하기 -->
+<section class="slide" id="clinic" data-title="추려내고 설명하기">
+  <p class="kicker">의료 현장에 적용하면 · 딥러닝 파트가 추려내고, 심볼릭 AI가 근거를 댄다</p>
+  <h2 class="cl-title">추려내고,<br><em>설명</em>한다</h2>
+  <div class="cl" data-nodrag>
+    <div class="cl-ctl"><button class="btn" data-act="neural">① 신경망 — 패턴으로 추려내기</button><button class="btn" data-act="symbol" disabled>② 심볼릭 — 온톨로지로 확인</button><button class="btn" data-act="reset">처음부터</button></div>
+    <div class="cl-th"><span>추려낼 기준</span><input type="range" min="0.3" max="0.8" step="0.05" value="0.5" aria-label="추려낼 기준"><b class="mono">0.50</b></div>
+    <svg class="cl-grid" viewBox="0 0 700 520"></svg>
+    <p class="cl-tally"></p>
+    <div class="cl-card note">
+      <header><b class="cl-id">환자를 눌러 보세요</b><small class="cl-rec"></small></header>
+      <div class="cl-nn"><h3>신경망의 직관</h3><p><b class="mono cl-p">—</b><span class="cl-bar"><s></s></span></p><small>심근경색 위험 점수 · 이유는 말하지 않는다</small></div>
+      <div class="cl-sy"><h3>심볼릭 AI의 근거 <span>SNOMED CT 온톨로지 기반</span></h3><ol class="cl-rules"></ol><p class="cl-verdict"></p></div>
+    </div>
+  </div>
+  <small class="cl-src">시연용 가상 환자 48명 · 위험 점수는 가상의 작은 모델이 계산합니다 · ‘가이드라인 13번’은 책의 예시입니다</small>
+</section>
+
+<!-- 09 왜 지금인가 -->
+<section class="slide" id="why" data-title="왜 지금인가">
+  <p class="kicker">지금 왜 뉴로심볼릭 AI인가 · AI 패러다임의 전환</p>
+  <h2 class="h-l wy-title">AI의 <em>다음 단계</em></h2>
+  <p class="wy-lead">가트너를 비롯한 주요 기술 분석 기관들이 AI의 다음 단계로 뉴로심볼릭 AI와 같은 접근법을 지목하고 있습니다. 현대 산업이 직면한 AI의 한계를 넘는 데 최적이기 때문입니다.</p>
+  <svg class="wy-stair" viewBox="0 0 1920 1080" aria-hidden="true"><path pathLength="1" d="M120 930H600V770H1080V610H1560V450H1800"/><path class="wy-pole" pathLength="1" d="M1730 450V292"/><g class="wy-flag"><path d="M1728 294H1488L1520 330L1488 366H1728Z"/><text x="1612" y="339" text-anchor="middle">뉴로심볼릭 AI</text></g></svg>
+  <button class="wy-s s1" data-k="0"><b class="mono">1</b><span>데이터 효율성</span><small>적은 데이터로도 고차원적 추론</small></button>
+  <button class="wy-s s2" data-k="1"><b class="mono">2</b><span>신뢰와 설명 가능성</span><small>판단 경로를 거꾸로 따라간다</small></button>
+  <button class="wy-s s3" data-k="2"><b class="mono">3</b><span>인과관계의 이해</span><small>상관관계를 넘어서</small></button>
+  <div class="wy-trace note"><i class="mt sky"></i><b>판단 경로를 역추적한다</b><svg viewBox="0 0 700 120" aria-hidden="true"></svg><p>뉴로심볼릭 AI는 지식의 기호를 통해 AI의 판단 경로를 <span class="hl">역추적</span>할 수 있어, 인간과 기계 사이의 합리적 신뢰 관계를 만들어냅니다. 인간이 결과를 이해할 수 없다면 AI는 시장에서 외면받을 것입니다.</p></div>
+  <p class="hand wy-hand">1과 3은 다음 쪽에서 직접 —</p>
+</section>
+
+<!-- 10 스몰 데이터 -->
+<section class="slide" id="small" data-title="스몰 데이터">
+  <p class="kicker">첫 번째 이유 · 데이터 효율성</p>
+  <h2 class="sm-title"><em>스몰</em> 데이터</h2>
+  <blockquote class="sm-q note"><i class="mt"></i>현대 기업들의 가장 큰 고민은 빅데이터가 아니라 오히려 학습할 데이터가 부족한 <span class="hl">‘스몰 데이터’</span>의 영역입니다.<small>— 맥킨지의 보고서에 따르면</small></blockquote>
+  <p class="sm-vs"><span>딥러닝은 <b>수조 개</b>의 표본이 필요하지만,</span><span>뉴로심볼릭 AI는 기존 지식 체계를 활용해 <b>아주 적은 양</b>으로도.</span></p>
+  <div class="sm-task"><img class="ill sm-ill" src="img/parts.webp" alt="돋보기 아래 놓인 정밀 기계 부품들, 그중 하나에 금이 가 있다"><p><b>시연 · 정밀 제조의 불량 부품 가려내기</b>부품마다 센서 값 12개. 그중 무엇이 중요한지는 데이터만 봐서는 모릅니다.</p></div>
+  <div class="sm" data-nodrag>
+    <svg class="sm-chart" viewBox="0 0 1000 560"></svg>
+    <div class="sm-sl"><span class="sm-lb">보여 준 예시</span><div class="sm-track"><i class="sm-fill"></i><button class="sm-knob" aria-label="예시 수 조절"></button></div><b class="mono sm-n">16</b><i>개</i></div>
+    <div class="sm-read">
+      <p class="r0"><small>패턴만 배우는 학습기 — 닮은 예시를 찾아 판단한다</small><b class="mono">—</b><span>센서 12개를 모두 본다</span></p>
+      <p class="r1"><small>지식 + 학습 — ‘온도·압력이 한계를 넘으면 불량’이라는 틀을 안다</small><b class="mono">—</b><span class="sm-rule"></span></p>
+    </div>
+    <button class="btn sm-re" data-act="reseed">새 데이터로 다시</button>
+  </div>
+  <small class="sm-src">시연용 가상 부품 데이터 · 두 학습기는 이 화면에서 실제로 학습하고, 처음 보는 부품 300개로 정답률을 잽니다(5번 평균)</small>
+</section>
+
+<!-- 11 아이스크림과 익사 -->
+<section class="slide" id="cause" data-title="아이스크림과 익사">
+  <p class="kicker">세 번째 이유 · 상관관계를 넘어선 인과관계</p>
+  <h2 class="h-l ca-title">아이스크림이<br>익사의 <em>원인</em>?</h2>
+  <img class="ill ca-ill" src="img/icecream.webp" alt="여름 해 아래 모래 위에 놓인 아이스크림콘과 구명튜브">
+  <div class="ca" data-nodrag>
+    <svg class="ca-chart" viewBox="0 0 900 380"></svg>
+    <svg class="ca-graph" viewBox="0 0 760 400"></svg>
+    <div class="ca-ctl">
+      <label class="ca-sl"><span>아이스크림 판매를 막는다</span><input type="range" data-k="ice" min="0" max="100" step="5" value="0"><b class="mono">0%</b></label>
+      <label class="ca-sl"><span>여름 기온을 낮춘다</span><input type="range" data-k="temp" min="0" max="6" step="0.5" value="0"><b class="mono">0℃</b></label>
+    </div>
+    <div class="ca-out">
+      <p class="o0"><small>상관관계만 보는 AI의 예측</small><b class="mono">0%</b><span>여름(6~8월) 익사 사고</span></p>
+      <p class="o1"><small>인과관계로 판단하는 AI</small><b class="mono">0%</b><span></span></p>
+      <p class="o2"><small>가상 세계를 다시 돌려 보면</small><b class="mono">0%</b><span>시뮬레이션 결과</span></p>
+    </div>
+  </div>
+  <small class="ca-src">시연용 가상 세계 · ‘더운 날씨가 아이스크림 판매와 익사 사고를 함께 늘린다’는 인과 구조로 만든 월별 데이터입니다. 그래프는 개념도입니다.</small>
+</section>
+
+<!-- 12 지식의 토양 -->
+<section class="slide" id="soil" data-title="지식의 토양">
+  <p class="kicker">뉴로심볼릭 AI는 심볼릭 vs 서브심볼릭 논쟁을 해결할 방법으로 제시되고 있다</p>
+  <img class="ill so-ill" src="img/soil.webp" alt="책장처럼 켜켜이 쌓인 흙의 단면 위로 어린 새싹이 자라고, 뿌리가 아래층을 움켜쥔다">
+  <p class="so-l l1"><b>딥러닝의 강력한 학습 엔진</b>스스로 학습하고 진화한다</p>
+  <p class="so-l l2"><b>온톨로지로 다져진 지식의 토양</b>인류가 쌓아온 지식과 지혜의 구조 체계</p>
+  <h2 class="so-title">확률과 통계, 직관 중<br>어느 한쪽에 <em>치우치지 않고</em></h2>
+  <p class="so-txt">인류가 쌓아온 지식과 지혜의 구조 체계를 AI가 전수받는 과정 중 하나. 지금은 그 <span class="hl">중간 단계</span>에 있습니다.</p>
+  <div class="so-tb note"><i class="mt sky"></i><img class="so-por" src="img/por_tenenbaum.webp" alt="조슈아 테넨바움 초상(손그림)"><div><small>이 분야의 선구자 중 한 명</small><b>조슈아 테넨바움</b><span class="mono">Joshua Tenenbaum · MIT</span><p>인간이 적은 데이터로도 풍부한 추론을 할 수 있는 것은 <span class="hl">‘직관적 물리학’</span>과 <span class="hl">‘직관적 심리학’</span>이라는 내장된 지식 구조 덕분이다.</p></div></div>
+  <p class="hand so-hand">이런 구조를 기계에 부여하는 것 —<br>뉴로심볼릭 AI가 지향하는 곳</p>
+</section>
+
+<!-- 13 젠슨 황 -->
+<section class="slide" id="jensen" data-title="가죽 재킷의 사나이">
+  <p class="kicker">인물 탐구 · 젠슨 황 — 게임 그래픽카드로 AI 제국을 세운 가죽 재킷의 사나이</p>
+  <figure class="jh-por"><img class="ill" src="img/por_jensen.webp" alt="검은 가죽 재킷을 입은 젠슨 황 초상(손그림)"><figcaption>젠슨 황<span class="mono">Jensen Huang</span></figcaption></figure>
+  <h2 class="jh-title">이민자 소년의<br><em>4만 달러</em></h2>
+  <svg class="jh-path" viewBox="0 0 1920 1080" aria-hidden="true"><path pathLength="1" d="M190 640C300 600 360 700 470 660S640 560 760 620S930 720 1040 650S1170 560 1250 600"/></svg>
+  <div class="jh-st s0"><b class="mono">1963</b><span>대만 타이난에서 태어나다</span></div>
+  <div class="jh-st s1"><b>다섯 살</b><span>태국으로</span></div>
+  <div class="jh-st s2"><b>아홉 살</b><span>미국으로 — 켄터키주의 작은 기숙학교</span></div>
+  <div class="jh-st s3"><b>전기공학</b><span>오리건 주립대, 스탠퍼드 석사</span></div>
+  <div class="jh-st s4"><b>AMD</b><span>칩 설계자로 경력을 쌓다</span></div>
+  <p class="hand jh-hand">매일 방과 후 화장실 청소를 하며 학교생활을 버텼다고</p>
+  <img class="ill jh-diner" src="img/diner.webp" alt="패밀리 레스토랑의 부스 테이블 위 커피잔과 낙서가 그려진 냅킨">
+  <button class="jh-nap" data-nodrag><small class="mono">1993</small><b>서른 번째 생일, 두 명의 동료와</b><span>캘리포니아의 한 패밀리 레스토랑에서 창업에 합의. 종잣돈은 은행에서 빌린 <em class="mono">4만 달러</em></span><i class="jh-name"><u>회사 이름은?</u><s>라틴어 ‘인비디아’ = <b>부러움</b></s></i></button>
+  <p class="jh-foot">훗날 세상이 정말로 이 회사를 부러워하게 될 줄은 본인도 몰랐을 겁니다. 검은 가죽 재킷이 트레이드마크. 주가가 처음 100달러를 넘었을 때는 팔뚝에 회사 로고 문신까지 새겼다고 합니다.</p>
+</section>
+
+<!-- 14 활주로 -->
+<section class="slide" id="runway" data-title="AI 혁명의 활주로">
+  <p class="kicker">모두가 GPU를 게임 그래픽용으로만 볼 때</p>
+  <h2 class="h-l rw-title"><em>활주로</em>를<br>먼저 깔다</h2>
+  <div class="rw" data-nodrag>
+    <svg class="rw-svg" viewBox="0 0 1920 1080"></svg>
+    <div class="rw-c c0"><b class="mono">1999</b><p>세계 최초의 GPU <span class="hl">‘지포스 256’</span> — 게임 그래픽의 역사를 바꾸다</p></div>
+    <div class="rw-c c1"><b class="mono">2006</b><p>GPU를 범용 계산 도구로 바꾸는 소프트웨어 플랫폼 <span class="hl">CUDA</span>에 천문학적인 예산을</p><small>월스트리트: “게임 회사가 왜 과학 연산에 투자하느냐”</small></div>
+    <div class="rw-c c2"><b class="mono">2012</b><p>제프리 힌튼의 제자들이 엔비디아 GPU <span class="hl">단 두 장</span>으로 이미지 인식 대회를 석권 — 딥러닝의 서막</p><small>CUDA가 없었다면 이 실험은 애초에 불가능했다</small></div>
+    <div class="rw-c c3"><b class="mono">2024</b><p>시가총액이 한때 애플과 마이크로소프트를 제치고 <span class="hl">세계 1위</span></p></div>
+    <p class="hand rw-hand">종이비행기를 끌어 활주로를 달려 보세요</p>
+  </div>
+  <div class="rw-q"><p class="note">“엔비디아를 만드는 일은 예상보다 <b class="mono">100만 배</b> 어려웠다.”</p><p class="note">“그 고통을 미리 알았다면 누구도 창업하지 않았을 것.”</p></div>
+  <p class="rw-end">GPU가 AI의 <span class="hl">심장</span>이고 HBM이 <span class="hl">혈관</span>이라면 — 젠슨 황은 그 심장을 처음 뛰게 만든 사람인 셈입니다.</p>
+</section>
+
+<!-- 15 닫는 질문 -->
+<section class="slide" id="end" data-title="19장을 덮으며">
+  <p class="kicker">19장을 덮으며 — PART 4의 마지막 쪽지</p>
+  <h2 class="en-title">AI의 다음 걸음은 — 더 많은 <em>데이터</em>일까,<br>더 깊은 <em>지식</em>일까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>더 많은 데이터</b><span>패턴을 더 크게, 더 많이 배운다</span></button>
+    <button class="vb" data-v="1"><b>지식과의 결합</b><span>직관 위에 규칙과 근거를 얹는다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>하나의 코드</b>급성 심근경색 · AMI · Acute Myocardial Infarction. 온톨로지(SNOMED CT)가 흩어진 기록을 <span class="mono">57054005</span> 하나로 묶는다.</div>
+    <div class="note"><b>직관 + 근거</b>신경망이 패턴으로 추려내고, 심볼릭 AI가 규칙으로 근거를 댄다. 약점이 서로의 강점으로 채워진다.</div>
+    <div class="note"><b>왜 지금인가</b>적은 데이터로도 추론하고, 판단 경로를 역추적하고, 상관관계가 아닌 인과관계로 판단한다.</div>
+  </div>
+  <a class="next-note note" href="../"><small>PART 4 끝 · PART 5는 곧 이어집니다</small><b>AI가 저지른 실수, 책임은 누가 지는가</b><span class="mono">목록으로 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch19.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

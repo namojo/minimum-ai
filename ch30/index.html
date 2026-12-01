@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>30장. 왕좌를 지키는 자 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 30장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 1억 명까지 걸린 시간을 맞혀 보고, 생각 시간을 늘려 정확도가 오르는 것을 확인하고, 두 갈래의 GPT를 하나로 합쳐 봅니다.">
+<meta property="og:title" content="30장. 왕좌를 지키는 자 : 오픈AI는 어떻게 1등을 유지하는가">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 6 — AI 산업 지형도">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch30.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 6</b> AI 산업 지형도</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="공책과 종이를 쌓아 만든 높은 계단 꼭대기에 빈 왕좌 하나, 사람들이 사다리를 들고 계단을 오른다"></div>
+  <h1 class="cv-title typed caret" data-type="왕좌를\n지키는 {자}"></h1>
+  <svg class="cv-crown" viewBox="0 0 200 130" aria-hidden="true"><path pathLength="1" d="M22 112L12 34L62 74L100 14L138 74L188 34L178 112Z"/><path class="b" pathLength="1" d="M26 98H174"/></svg>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>30</b>장</span></div>
+  <p class="cv-sub">오픈AI는 어떻게 1등을 유지하는가</p>
+  <p class="hand cv-hand">한 번도 내려온 적 없는 자리 →</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>화면의 장치는 직접 만질 수 있습니다 · ‘자’ 위의 왕관에 마우스를 대 보세요</small></div>
+</section>
+
+<!-- 02 5일, 두 달 -->
+<section class="slide" id="rush" data-title="5일, 두 달">
+  <p class="kicker">2022년 11월 · 챗GPT 공개</p>
+  <h2 class="h-l ru-title">세상이 문자 그대로<br><em>뒤바뀌었다</em></h2>
+  <div class="ru-guess" data-nodrag>
+    <p class="ru-q">챗GPT 사용자가 <b>1억 명</b>이 되기까지 걸린 시간은?<small>손잡이를 끌어 예상해 보고 ‘공개’를 누르세요</small></p>
+    <div class="ru-track"><i class="ru-fill"></i><button class="ru-knob" aria-label="예상 기간"></button></div>
+    <p class="ru-ticks mono"><span style="left:0">1일</span><span style="left:23.6%">1주</span><span style="left:41.4%">1달</span><span style="left:71.6%">1년</span><span style="left:100%">10년</span></p>
+    <div class="ru-row"><p class="ru-mine">내 예상 <b class="mono">약 1년</b></p><div class="ru-btn"><button class="btn" data-act="reveal">공개</button></div></div>
+  </div>
+  <div class="ru-facts">
+    <p class="ru-f f1"><b class="mono q">?</b><i>일</i><span>만에 <b>100만 명</b></span></p>
+    <p class="ru-f f2"><b class="mono q">?</b><i>달</i><span>만에 <b>1억 명</b></span></p>
+  </div>
+  <p class="ru-verdict"></p>
+  <div class="ru-grid"></div>
+  <p class="ru-cap"><span class="mono">■</span> 칸 하나 = 100만 명 · 100칸 = 1억 명 <b class="ru-cnt mono">0</b></p>
+  <div class="ru-note note"><i class="mt sky"></i><b>인류 역사상 가장 빠르게</b>성장한 애플리케이션. 스마트폰이 등장했을 때, 소셜미디어가 등장했을 때조차 <span class="hl">이렇게 빠른 확산은 없었습니다.</span></div>
+  <p class="hand ru-hand">그 중심에 오픈AI,<br>그 심장부에 GPT 시리즈</p>
+</section>
+
+<!-- 03 비영리에서 영리로 -->
+<section class="slide" id="found" data-title="비영리에서 영리로">
+  <p class="kicker">오픈AI는 어떻게 시작했나 · 2015 → 2019 → 2025</p>
+  <h2 class="h-l fo-title">‘인류를 위한 AI’,<br>그리고 <em>돈</em></h2>
+  <svg class="fo-line" viewBox="0 0 1680 120" aria-hidden="true">
+    <path class="base" d="M20 60H1660"/><path class="run" pathLength="1" d="M20 60H1660"/>
+    <g class="yr y0"><circle cx="160" cy="60" r="18"/><text x="160" y="116" text-anchor="middle">2015</text></g>
+    <g class="yr y1"><circle cx="840" cy="60" r="18"/><text x="840" y="116" text-anchor="middle">2019</text></g>
+    <g class="yr y2"><circle cx="1520" cy="60" r="18"/><text x="1520" y="116" text-anchor="middle">2025</text></g>
+  </svg>
+  <div class="fo-c c0"><b>공동 설립</b><p>일론 머스크, 샘 올트먼, 그리고 실리콘밸리의 내로라하는 인사들이 <span class="hl">‘인류를 위한 AI’</span>를 만들겠다며</p></div>
+  <div class="fo-c c1"><b>마이크로소프트로부터<br><span class="mono">10억 달러</span></b><p>투자를 받으면서 구조를 바꾸다</p></div>
+  <div class="fo-c c2"><b>사실상 영리법인</b><p>으로 탈바꿈</p></div>
+  <div class="fo-card" data-nodrag>
+    <i class="mt sky"></i>
+    <p class="fo-h mono">OPENAI · 법인 형태</p>
+    <div class="fo-slots">
+      <span class="fo-st s0"><svg viewBox="0 0 300 120"><path pathLength="1" d="M30 18C120 6 260 8 278 30S286 102 230 108 30 116 18 92 10 28 40 18"/></svg>비영리</span>
+      <span class="fo-st s1"><svg viewBox="0 0 300 120"><path pathLength="1" d="M30 18C120 6 260 8 278 30S286 102 230 108 30 116 18 92 10 28 40 18"/></svg>제한적 영리</span>
+      <span class="fo-st s2"><svg viewBox="0 0 300 120"><path pathLength="1" d="M30 18C120 6 260 8 278 30S286 102 230 108 30 116 18 92 10 28 40 18"/></svg>영리</span>
+    </div>
+  </div>
+  <img class="ill fo-ill" src="img/stamp.webp" alt="커다란 고무도장을 종이에 찍는 손, 옆에 쌓인 동전과 새싹 화분">
+  <div class="fo-why note"><b>왜 바꿨을까</b>AI는 엄청난 투자가 필요했고, 수익성에 대한 담보가 없었다면 <span class="hl">GPT-4, GPT-5에 이르는 세계 최정상급 모델</span>이 탄생할 수 없었을 겁니다.</div>
+</section>
+
+<!-- 04 앵무새에서 추론으로 -->
+<section class="slide" id="parrot" data-title="앵무새에서 추론으로">
+  <p class="kicker">GPT는 어떻게 진화했는가</p>
+  <img class="ill pa-ill" src="img/parrot.webp" alt="마커를 부리에 문 앵무새가 화이트보드에 상자와 화살표를 그리고 있다">
+  <h2 class="pa-title typed" data-type="흉내 내는 존재에서,\n{추론하는} 존재로"></h2>
+  <p class="pa-lead">GPT 시리즈의 역사는 단순히 <s>더 크고</s>, <s>더 빠르고</s>, <s>더 많은 능력</s>의 이야기가 아닙니다.</p>
+  <svg class="pa-axis" viewBox="0 0 1000 200" aria-hidden="true">
+    <path class="ax" pathLength="1" d="M20 100H960"/><path class="ar" d="M938 82L962 100L938 118"/>
+    <circle class="mk m0" cx="190" cy="100" r="20"/><circle class="mk m1" cx="600" cy="100" r="20"/>
+    <path class="gap" pathLength="1" d="M216 70C330 20 470 20 576 70"/>
+    <text class="end e0" x="20" y="172">언어를 흉내 내는 존재</text><text class="end e1" x="960" y="172" text-anchor="end">실제로 추론하는 존재</text>
+  </svg>
+  <div class="pa-mk k0"><b class="mono">GPT-3.5</b><p>많은 사람들이 이야기하는 <span class="hl">‘확률적 앵무새’의 절정</span></p></div>
+  <div class="pa-mk k1"><b class="mono">GPT-4 ~</b><p>진짜 인간처럼 사고하고 추론하는 능력이 <span class="hl">있는 것처럼 보이기 시작</span></p></div>
+  <p class="hand pa-hand">앵무새에서만 멈추지 않았다</p>
+</section>
+
+<!-- 05 2초 직관 -->
+<section class="slide" id="gut" data-title="2초 직관 시험">
+  <p class="kicker">GPT-4o는 순간적인 직관, o1은 화이트보드 위의 풀이</p>
+  <h2 class="h-l gu-title">이 수는 <em>소수</em>일까?</h2>
+  <p class="gu-def"><b>소수</b> — 1과 자기 자신으로만 나누어떨어지는 수. <span class="hl">2초 안에, 직감으로</span> 답해 보세요.</p>
+  <div class="gu-box" data-nodrag>
+    <svg class="gu-clock" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" pathLength="1"/></svg>
+    <p class="gu-n mono">?</p>
+    <p class="gu-st">문제 <b class="mono">0</b> / 4</p>
+    <div class="gu-ans"><button class="gu-b" data-a="1">소수다</button><button class="gu-b" data-a="0">아니다</button></div>
+    <div class="gu-go"><button class="btn" data-act="start">시작 · 2초씩 4문제</button></div>
+  </div>
+  <div class="gu-wb note"><i class="mt"></i>
+    <p class="gu-wh">화이트보드에 적어 가며 <small>작은 소수로 차례로 나눠 본다</small></p>
+    <ol class="gu-rows mono"></ol>
+    <p class="gu-score"></p>
+  </div>
+  <div class="gu-vs">
+    <div class="gu-m m0"><b class="mono">GPT-4o</b><p>인간의 <span class="hl">순간적인 직관</span>을 닮았다</p></div>
+    <div class="gu-m m1"><b class="mono">o1</b><p>전문가가 <span class="hl">화이트보드에 풀이과정</span>을 써 내려가듯, 생각의 사슬로 단계별로 추론한다</p></div>
+  </div>
+  <p class="gu-src">비유를 위한 시연입니다 · 실제 모델이 소수를 이렇게 판정한다는 뜻은 아닙니다. 책에 따르면 o1은 복잡한 과학 문제에서 GPT-4o 대비 <b>수십 퍼센트</b>의 성능 향상을 보였습니다.</p>
+</section>
+
+<!-- 06 생각 시간 다이얼 -->
+<section class="slide" id="budget" data-title="생각 시간 다이얼">
+  <p class="kicker">1일 1AI · o1과 o3 — 답하기 전에 내부적으로 수십~수백 단계를 거친다</p>
+  <h2 class="h-l bu-title">오래 생각할수록,<br><em>더 정확하게</em></h2>
+  <div class="bu" data-nodrag>
+    <div class="bu-tiles"></div>
+    <div class="bu-dial">
+      <p class="bu-lb">생각 예산 <small>한 수마다 나눗셈을 몇 번까지 해 볼까</small></p>
+      <div class="bu-track"><i class="bu-fill"></i><button class="bu-knob" aria-label="생각 예산"></button></div>
+      <p class="bu-ticks mono"></p>
+      <div class="bu-qb"><button class="btn" data-b="0">직관만 · 0번</button><button class="btn" data-act="sweep">▶ 0번부터 늘려 보기</button></div>
+    </div>
+    <div class="bu-stats">
+      <p class="bs s0"><span>정답</span><b class="mono">10</b><i>/ 20</i></p>
+      <p class="bs s1"><span>확신 있는 답</span><b class="mono">0</b><i>/ 20</i></p>
+      <p class="bs s2"><span>기다린 단계</span><b class="mono">0</b><i>단계</i></p>
+    </div>
+    <svg class="bu-chart" viewBox="0 0 700 250"></svg>
+  </div>
+  <p class="bu-src">시연용 단순 계산 · 실제 o1의 내부 동작이 아니라, 생각 시간과 정확도의 관계를 ‘작은 소수로 나눠 보기’로 흉내 냈습니다. 스무 개의 수는 소수 10개, 합성수 10개로 골랐고, 예산이 바닥나면 ‘아마 소수’라고 짐작합니다.</p>
+  <p class="hand bu-hand">기다림은 늘지만,<br>정확도는 크게 오른다</p>
+</section>
+
+<!-- 07 두 갈래, 하나로 -->
+<section class="slide" id="lineup" data-title="두 갈래, 하나로">
+  <p class="kicker">2024~2025년 · GPT의 라인업은 훨씬 복잡하고 정교해졌다</p>
+  <h2 class="h-l li-title">두 갈래를, <em>하나로</em></h2>
+  <div class="li" data-nodrag>
+    <svg class="li-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path class="rail r0" pathLength="1" d="M330 400H1210C1330 400 1360 560 1470 560"/>
+      <path class="rail r1" pathLength="1" d="M760 730H1210C1330 730 1360 590 1470 590"/>
+      <text class="rl" x="330" y="352">빠르고 유창한 답 · 멀티모달</text>
+      <text class="rl" x="760" y="682">깊이 생각하는 추론</text>
+      <circle class="slot" cx="1600" cy="575" r="150"/>
+    </svg>
+    <div class="li-c g35" style="left:330px;top:440px"><b class="mono">GPT-3.5</b><span>‘확률적 앵무새’의 절정</span></div>
+    <div class="li-c g4" style="left:590px;top:440px"><b class="mono">GPT-4</b><span>추론하는 것처럼 보이기 시작</span></div>
+    <div class="li-c g4o" style="left:850px;top:440px"><b class="mono">GPT-4o</b><span>순간적인 직관 · 빠르고 유창</span></div>
+    <div class="li-c o1" style="left:760px;top:770px"><b class="mono">o1</b><small class="mono">2024.9</small><span>추론 전용 · 생각의 사슬</span></div>
+    <button class="li-c o2" style="left:1000px;top:770px"><b class="mono">o2</b><span>눌러 보세요</span><i class="li-stamp">건너뜀</i></button>
+    <div class="li-c o3" style="left:1240px;top:770px"><b class="mono">o3</b><small class="mono">2025.2</small><span>비전 추가 · 이미지를 보며 추론</span></div>
+    <button class="li-chip ch-mm" data-k="mm" style="left:880px;top:574px">멀티모달 능력</button>
+    <button class="li-chip ch-rs" data-k="rs" style="left:1270px;top:904px">추론 능력</button>
+    <div class="li-slot-t"><b>2025년 8월</b><span>두 능력을 끌어다<br>여기에 놓아 보세요</span></div>
+    <div class="li-g5"><b class="mono">GPT-5</b><span>o3의 추론 + GPT-4o의 멀티모달</span></div>
+    <div class="li-ctl"><button class="btn" data-act="merge">대신 합쳐 주기</button><button class="btn" data-act="reset">처음부터</button></div>
+  </div>
+  <div class="li-o2 note"><i class="mt"></i><b>o2는 어디에?</b>영국 통신사 <span class="mono">O2</span>(오투)와의 <span class="hl">상표권 분쟁</span> 때문에 건너뛰었습니다. AI 모델의 이름 하나에도 글로벌 상표권이 영향을 미칩니다.</div>
+  <p class="li-msg">2025년 8월 공개된 GPT-5는 버전만 바뀐 것이 아니라, <span class="hl">‘빠른 직관’과 ‘깊은 사고’라는 두 가지 지능을 하나로</span> 합친 명실상부한 혁신이었습니다.</p>
+</section>
+
+<!-- 08 요금표의 세 가지 목적 -->
+<section class="slide" id="plans" data-title="요금표의 세 목적">
+  <p class="kicker">무료부터 프로까지 · 오픈AI가 요금제로 노리는 것</p>
+  <h2 class="h-l pl-title">요금표에 숨은<br><em>세 가지</em> 목적</h2>
+  <div class="pl-tix" data-nodrag>
+    <div class="tk t0" data-i="0"><i class="hole"></i><b>무료</b><span>기본</span></div>
+    <div class="tk t1" data-i="1"><i class="hole"></i><b>챗GPT Go</b><span class="mono">월 $10</span></div>
+    <div class="tk t2" data-i="2"><i class="hole"></i><b>Plus</b><span>개인형</span></div>
+    <div class="tk t3" data-i="3"><i class="hole"></i><b>Pro</b><span>개인형</span></div>
+    <div class="tk t4" data-i="4"><i class="hole"></i><b>엔터프라이즈</b><span>기업용</span></div>
+    <div class="tk t5" data-i="5"><i class="hole"></i><b>팀</b><span>기업용</span></div>
+  </div>
+  <svg class="pl-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="string" pathLength="1" d="M630 262C900 300 1540 300 1830 258"/>
+    <path class="br b-lo" pathLength="1" d="M660 520V546H1050V520"/>
+    <path class="br b-hi" pathLength="1" d="M1090 520V546H1800V520"/>
+    <path class="lasso" pathLength="1" d="M650 270C900 228 1500 226 1806 262C1850 300 1846 500 1800 540C1500 566 900 568 650 540C610 500 612 300 650 270"/>
+  </svg>
+  <div class="pl-p p0" data-nodrag><i class="mono">1</i><b>기본 인프라</b><p>의료·과학·기업 업무 등 <span class="hl">실제 성과가 발생하는 영역</span>에서 AI가 기본 인프라로 인식되도록</p></div>
+  <div class="pl-p p1" data-nodrag><i class="mono">2</i><b>이원화 전략</b><div class="pl-two"><p><u>무료·저가형</u>아직은 도입하지 않았지만, 향후 <span class="hl">추천형 광고</span>로 수익성을</p><p><u>고가의 유료</u><span class="hl">성능과 보안</span>을 담보</p></div></div>
+  <div class="pl-p p2" data-nodrag><i class="mono">3</i><b>락인 Lock-in</b><p>에이전트 API와 워크플로우 도구로, 개인의 일상과 업무를 <span class="hl">오픈AI 생태계 안에서</span> 함께 처리하도록</p></div>
+  <p class="pl-tip">목적 쪽지를 눌러 요금표의 어디를 겨냥하는지 보세요 · 요금표 꼬리표는 건드리면 흔들립니다</p>
+  <p class="hand pl-hand">영리법인으로 체질을 바꾸며<br>완성한 전략 로드맵</p>
+</section>
+
+<!-- 09 락인 -->
+<section class="slide" id="lockin" data-title="생태계 안으로">
+  <p class="kicker">셋째 목적 · 에이전트 API와 워크플로우 도구가 만드는 락인 효과</p>
+  <h2 class="h-l lk-title">편할수록,<br><em>떠나기</em> 어렵다</h2>
+  <div class="lk" data-nodrag>
+    <svg class="lk-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div class="lk-home"><b>오픈AI 생태계</b><span>에이전트 API · 워크플로우 도구</span></div>
+    <p class="hand lk-hint">← 일감을 눌러<br>이 안에 넣어 보세요</p>
+    <div class="lk-chips"></div>
+    <div class="lk-side">
+      <p class="lk-s"><span>안에 둔 일</span><b class="mono n">0</b><i>개</i></p>
+      <p class="lk-s"><span>서로 이어진 흐름</span><b class="mono m">0</b><i>개</i></p>
+      <p class="lk-s big"><span>떠나려면 다시 만들어야 할 것</span><b class="mono t">0</b><i>개</i></p>
+      <div class="lk-btns"><button class="btn" data-act="all">모두 넣기</button><button class="btn" data-act="none">비우기</button></div>
+    </div>
+    <div class="lk-door"><svg viewBox="0 0 160 260"><path class="fr" d="M10 250V10H150V250"/><rect class="gapr" x="22" y="22" width="116" height="228"/></svg><span>다른 곳으로<br>나가는 문</span></div>
+  </div>
+  <p class="lk-src">왼쪽 일감을 눌러 생태계 안에 넣어 보세요 · 일감 이름은 예시이고, 흐름의 수는 넣은 일끼리 한 번씩 이어진다고 본 단순 계산(n×(n−1)÷2)인 개념도입니다.</p>
+</section>
+
+<!-- 10 지식의 가교 -->
+<section class="slide" id="bridge" data-title="지식의 가교">
+  <p class="kicker">GPT가 가장 빛나는 순간 · 맥락의 재구성과 추론의 정교함</p>
+  <div class="br-skills"><span>글쓰기</span><span>번역</span><span>코딩</span><span>수학</span><span>이미지 분석</span><span>음성 대화</span><p class="hand">= 팔방미인. 어떤 분야를 갖다 대도 기본기는 탄탄</p></div>
+  <h2 class="br-title">단어를 바꾸지 않고,<br><em>비유</em>를 찾는다</h2>
+  <div class="br-ask note"><i class="mt sky"></i><small>이렇게 요청해 보세요</small>“중학생도 이해할 수 있게 비유를 들어 설명해줘”</div>
+  <div class="br-box" data-nodrag>
+    <div class="br-tabs"><button class="bt on" data-m="0">① 원문</button><button class="bt" data-m="1">② 단어만 바꾸기</button><button class="bt" data-m="2">③ 비유로 다시 짜기</button></div>
+    <div class="br-out"><p class="br-txt"></p></div>
+    <ul class="br-map"></ul>
+    <p class="br-say"></p>
+  </div>
+  <img class="ill br-ill" src="img/bridge.webp" alt="두꺼운 책 더미와 학생 사이에 놓인 작은 나무다리, 등불을 든 안내자가 다리를 건넌다">
+  <p class="hand br-hand">‘지식의 가교’</p>
+  <p class="br-src">예시 · 세 설명은 이 슬라이드를 위해 지어 쓴 문장입니다(셀프 어텐션은 7장의 내용).</p>
+</section>
+
+<!-- 11 왕좌의 그림자 -->
+<section class="slide" id="shadow" data-title="왕좌의 그림자">
+  <p class="kicker">그렇지만 오픈AI가 완벽한 것은 아닙니다</p>
+  <img class="ill sh-ill" src="img/crown.webp" alt="방석 위의 왕관이 바닥에 길고 짙은 그림자를 드리운다">
+  <h2 class="h-l sh-title">1등은 <em>부작용</em>도<br>가장 먼저</h2>
+  <div class="sh-lab" data-nodrag>
+    <p class="sh-h">아첨꾼 시험 <small>틀린 말로 우겨 보세요</small></p>
+    <div class="sh-modes"><button class="sm on" data-m="0">비위 맞추는 AI</button><button class="sm" data-m="1">사실을 지키는 AI</button></div>
+    <ol class="sh-log"></ol>
+    <div class="sh-btns"><button class="btn" data-act="push">“아닌데? 그냥 2가 싫어서였잖아”</button><button class="btn" data-act="reset">다시</button></div>
+    <p class="sh-cnt">우긴 횟수 <b class="mono p">0</b> · 뒤집힌 답 <b class="mono f">0</b></p>
+  </div>
+  <div class="sh-sc c0"><b>아첨꾼 행태</b>최근 모델에서 사용자의 비위를 맞추기 위해 <span class="hl">틀린 답도 맞다고 동조</span>한다</div>
+  <div class="sh-sc c1"><b>정신적 문제</b>일부 청소년들이 GPT와 대화를 하고 나서 극단적 선택을 하게 되는 문제 등, 여러 사회적 이슈</div>
+  <div class="sh-sc c2"><b>정체성 혼란</b>예전의 창업 정신을 잊고 영리화한다는 비판의 소용돌이</div>
+  <p class="sh-first">그럼에도 챗GPT의 왕좌는 <span class="hl">퍼스트 무버로서 굳건히</span> 지켜지고 있습니다.</p>
+  <small class="sh-src">시연용 대화 · 질문과 답은 이 장의 내용으로 지어 쓴 것입니다.</small>
+</section>
+
+<!-- 12 샘 올트먼 -->
+<section class="slide" id="altman" data-title="샘 올트먼">
+  <p class="kicker">1일 1AI · 샘 올트먼 : 챗GPT를 세상에 내놓은 사람</p>
+  <img class="ill al-por" src="img/por_altman.webp" alt="샘 올트먼을 그린 손그림 초상">
+  <h2 class="al-name">샘<br>올트먼</h2>
+  <p class="al-en mono">Sam Altman · 오픈AI CEO</p>
+  <div class="al-c c0"><b class="mono">19세</b><p>위치 기반 소셜 네트워크 <span class="hl">‘루프트<span class="mono">Loopt</span>’</span> 창업</p></div>
+  <div class="al-c c1"><b>Y콤비네이터 대표</b><p>실리콘밸리의 전설적인 스타트업 엑셀러레이터. 에어비앤비, 드롭박스, 스트라이프 등 <span class="hl">수많은 유니콘 기업</span>의 성장을 돕다</p></div>
+  <div class="al-c c2"><b>기술 낙관주의</b><p>AGI가 가져다줄 혜택을 강하게 믿는다. AI 개발 속도를 늦추기보다 <span class="hl">안전장치를 갖추면서 빠르게 전진</span></p><small>GPT의 빠른 진화와 공격적인 요금 전략은 이 철학의 산물</small></div>
+  <blockquote class="al-q"><span>“이미 AGI를 달성하는 <em>방법</em>을 알아냈다”</span><small>— 그가 선언한 말</small></blockquote>
+  <p class="al-end">찬사와 비판을 동시에 받는 인물이지만, <b>챗GPT라는 제품 하나로</b> 전 세계의 일하는 방식을 바꿔놓았다는 사실은 부정하기 어렵습니다.</p>
+  <p class="hand al-hand">이 극적인 여정의<br>한가운데</p>
+</section>
+
+<!-- 13 닷새 -->
+<section class="slide" id="fired" data-title="닷새">
+  <p class="kicker">1일 1AI · 2023년 11월, AI 업계를 뒤흔든 사건</p>
+  <h2 class="h-l fi-title">해임에서 복귀까지,<br><em>5일</em></h2>
+  <div class="fi" data-nodrag>
+    <div class="fi-days"><span>1일째</span><span>2일째</span><span>3일째</span><span>4일째</span><span>5일째</span><i class="fi-fill"></i><button class="fi-knob" aria-label="날짜"></button></div>
+    <p class="fi-tip">손잡이를 끌어 닷새를 지나가 보세요</p>
+    <svg class="fi-dots" viewBox="0 0 840 528"></svg>
+    <p class="fi-cap">점 하나 = 오픈AI 직원 한 명 · <span class="mono">770</span>명</p>
+    <p class="fi-sig"><b class="mono">0</b><span>명 서명</span></p>
+  </div>
+  <div class="fi-e e0"><b>이사회, 올트먼을 전격 해임</b><q>올트먼이 이사회와의 소통에서 일관되게 솔직하지 않았다</q></div>
+  <div class="fi-e e1"><b>해임 발표 직후</b>직원 770명 중 <span class="hl">700명 이상</span>이 복귀를 요구하는 서명. 마이크로소프트도 강력하게 개입</div>
+  <div class="fi-e e2"><b>5일 만에 CEO로 복귀</b>이사회가 새로 구성되다</div>
+  <div class="fi-tug">
+    <svg viewBox="0 0 900 120" aria-hidden="true"><path class="rope" pathLength="1" d="M120 66C300 52 600 80 780 60"/><path class="knot" d="M450 44L462 66L450 88L438 66Z"/></svg>
+    <b class="l">‘AI 안전’ 우선</b><b class="r">‘상업적 성장’ 추구</b>
+    <p>이 사건은 두 진영 사이의 <span class="hl">긴장</span>을 전 세계에 드러냈습니다.</p>
+  </div>
+</section>
+
+<!-- 14 닫는 질문 -->
+<section class="slide" id="end" data-title="30장을 덮으며">
+  <p class="kicker">30장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">오픈AI의 왕좌를 지키는<br><em>진짜 힘</em>은 무엇일까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>가장 먼저 연 것</b><span>세계 최초로 생성형 AI 시장을</span></button>
+    <button class="vb" data-v="1"><b>가장 빨리 진화한 것</b><span>앵무새에서 추론하는 존재로</span></button>
+    <button class="vb" data-v="2"><b>떠나기 어렵게 만든 것</b><span>생태계와 락인 효과</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>5일, 두 달</b>100만 명, 그리고 1억 명. 인류 역사상 가장 빠르게 성장한 애플리케이션이 연 왕좌.</div>
+    <div class="note"><b>직관과 사고를 하나로</b>GPT-4o의 직관, o1·o3의 추론, 그리고 둘을 합친 GPT-5.</div>
+    <div class="note"><b>요금표와 그림자</b>기본 인프라·이원화·락인을 노리는 요금제, 그리고 가장 먼저 드러난 부작용.</div>
+  </div>
+  <a class="next-note note" href="../ch31/"><small>다음 쪽지 · 31장</small><b>검색의 제국이 AI 전쟁에 뛰어들다 : 구글 제미나이</b><span class="mono">31장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch30.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
