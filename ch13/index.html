@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13장. AI를 나만의 전문가로 만드는 법 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 13장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 파운데이션 모델에 특화 데이터를 먹여 말투를 바꾸고, LoRA 포스트잇을 갈아 끼우고, 파국적 망각과 편향의 증폭을 눈으로 확인합니다.">
+<meta property="og:title" content="13장. AI를 나만의 전문가로 만드는 법 : 파인튜닝의 원리와 가능성">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 3 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch13.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 3</b> 보고 듣고 추론하며, AI는 스스로 답을 찾기 시작했다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="하나의 거대한 기초 위에 병원, 법원, 공장, 집, 도서관이 나란히 지어지고, 사다리 위 일꾼이 렌치로 지붕을 다듬는다"></div>
+  <h1 class="cv-title typed caret" data-type="AI를 나만의\n{전문가}로\n만드는 법"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>13</b>장</span></div>
+  <p class="cv-sub">파인튜닝의 원리와 가능성</p>
+  <p class="hand cv-hand">기초는 하나, 집은 여럿 — 그리고 조금씩 다듬기</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>화면의 장치는 직접 만질 수 있습니다 · 시연용 장난감 모델은 그렇다고 밝혀 두었습니다</small></div>
+</section>
+
+<!-- 02 이름의 탄생 -->
+<section class="slide" id="paper" data-title="파운데이션 모델">
+  <p class="kicker">2021년 8월 · 스탠퍼드 대학교 AI 연구소</p>
+  <h2 class="h-l pp-title"><em>파운데이션 모델</em>,<br>이름이 생기다</h2>
+  <img class="ill pp-ill" src="img/paper.webp" alt="거대한 원고 더미 둘레에 수많은 만년필과 연필이 둥글게 놓여 있다">
+  <p class="hand pp-hand">펜 하나 = 연구자 한 명?<br>실제로는 100명이 넘는다</p>
+  <div class="pp-card note"><i class="mt sky"></i>
+    <small class="mono">1일 1AI · 논문의 정식 제목</small>
+    <b>〈파운데이션 모델의 기회와 위험에 대하여〉</b>
+    <p>주도한 사람: 스탠퍼드 인간중심 AI 연구소의 <span class="hl">퍼시 리앙 Percy Liang</span> 교수 등</p>
+  </div>
+  <div class="pp-stats">
+    <div><b class="mono" data-n="100">0</b><i>명 +</i><span>넘는 연구자가 공동으로 작성</span></div>
+    <div><b class="mono" data-n="200">0</b><i>쪽 +</i><span>넘는 대작</span></div>
+  </div>
+  <p class="pp-what">GPT나 BERT 같은 거대한 AI 모델이 건물의 <span class="hl">‘기초’</span>처럼, 하나의 거대한 모델이 수많은 서비스의 밑바탕이 된다 — 그래서 이름도 <b>파운데이션</b>.</p>
+  <div class="pp-two">
+    <div class="pp-m m1"><span class="mono">①</span><b>기초</b>건물의 기초처럼 다양한 응용의 토대가 된다</div>
+    <div class="pp-m m2"><span class="mono">②</span><b>경고</b>AI 생태계 전체의 근간이므로 <span class="hl">그만큼 신중하게</span> 다뤄야 한다</div>
+  </div>
+  <p class="pp-dbl">의도적인 이중 의미</p>
+</section>
+
+<!-- 03 하나의 기초 -->
+<section class="slide" id="found" data-title="하나의 기초, 천 개의 집">
+  <p class="kicker">1일 1AI · 하나의 기초 위에 천 개의 집을 짓다</p>
+  <h2 class="fd-title"><span class="t1">옛날에는<br><em>따로따로</em></span><span class="t2">하나의 기초,<br>천 개의 <em>집</em></span><span class="t3">기초에 금이<br><em>가면?</em></span></h2>
+  <div class="fd" data-nodrag><svg class="fd-svg" viewBox="0 0 1920 1080"></svg></div>
+  <p class="fd-msg"><span class="t1">번역 AI 따로, 요약 AI 따로 — 기능마다 기초부터 새로 다져야 했습니다.</span><span class="t2">잘 만든 기초 모델 하나를 가져다가 <span class="hl">조금만 다듬으면</span> 번역, 요약, 코딩, 그림 그리기까지. 논문이 말한 엄청난 ‘기회’입니다.</span><span class="t3">기초를 눌러 편향이나 오류를 심어 보세요.</span></p>
+  <div class="fd-risk"><p class="fd-cnt"><b class="mono">0</b><i>/ 0</i></p><span>같은 오류를 물려받은 서비스(그림 속 집)</span><button class="btn fd-reset" data-nodrag>기초 다시 붓기</button></div>
+  <p class="hand fd-hand">균질화의 위험!</p>
+</section>
+
+<!-- 04 세 가지 기적 -->
+<section class="slide" id="miracle" data-title="세 가지 기적">
+  <p class="kicker">이 보고서가 세상에 주목받기 위해 필요했던 것</p>
+  <h2 class="h-l mr-title">세 가지 기적이<br><em>동시에</em></h2>
+  <div class="mr" data-nodrag>
+    <button class="mr-c c0" data-i="0"><span class="mr-img"><img src="img/mr_web.webp" alt="책과 종이로 이루어진 지구본"></span><i class="sw"><s></s></i><b>인터넷</b><span class="mr-t">인류 최대의 지식 창고가 충분한 지식을 축적</span></button>
+    <button class="mr-c c1" data-i="1"><span class="mr-img"><img src="img/mr_tf.webp" alt="점과 선으로 이어진 신경망 설계도"></span><i class="sw"><s></s></i><b>트랜스포머</b><span class="mr-t">혁명적인 신경망 구조의 등장</span></button>
+    <button class="mr-c c2" data-i="2"><span class="mr-img"><img src="img/mr_gpu.webp" alt="팬이 두 개 달린 그래픽 카드"></span><i class="sw"><s></s></i><b>엔비디아 GPU</b><span class="mr-t">AI 연산 인프라의 확보</span></button>
+  </div>
+  <svg class="mr-svg" viewBox="0 0 1920 1080"></svg>
+  <div class="mr-yr"><b class="mono">2024</b><span>세 기적이 한꺼번에 시너지를 일으키며 <em>폭발</em></span></div>
+  <p class="mr-st"><b class="mono">0</b> / 3 · <span>스위치를 눌러 기적을 켜 보세요. 하나라도 빠지면 불이 붙지 않습니다.</span></p>
+</section>
+
+<!-- 05 의대생 -->
+<section class="slide" id="genius" data-title="천재에게 전공을">
+  <p class="kicker">기초 공사 위에 집을 짓다 : 파인튜닝의 원리</p>
+  <h2 class="h-l gn-title">수능 만점 천재도<br>바로 <em>의사</em>는 아니다</h2>
+  <img class="ill gn-ill" src="img/student.webp" alt="커다란 의사 가운을 입고 두꺼운 의학 책을 안은 채 병원 복도를 걷는 학생">
+  <div class="gn-road">
+    <div class="gn-row r1"><span class="lb">사람</span><i>수능 만점의 천재</i><s></s><i>전공 교육</i><s></s><i>인턴</i><s></s><i>레지던트</i><s></s><i class="end">진짜 의사</i></div>
+    <div class="gn-row r2"><span class="lb">AI</span><i class="w2">파운데이션 모델<small>인터넷의 방대한 데이터를 학습한 만능 천재</small></i><s class="long"></s><i class="w2 end">특화 AI<small>그 분야에 맞는 전문적인 추가 교육 = 파인튜닝</small></i></div>
+  </div>
+  <div class="gn-tune note" data-nodrag><i class="mt sky"></i>
+    <b>‘미세’는 중요도가 낮다는 뜻이 아닙니다</b>
+    <p>정밀 기기를 조율하듯, 이미 훌륭하게 만들어진 것을 <span class="gn-focus">더 날카롭게</span> 다듬는다는 뜻.</p>
+    <div class="gn-dial"><svg viewBox="0 0 220 220"><circle class="db" cx="110" cy="110" r="92"/><g class="dt"></g><path class="dn" d="M110 110V30"/><circle class="dc" cx="110" cy="110" r="14"/></svg><span class="mono gn-read">초점 <b>12%</b></span></div>
+    <small class="gn-help">다이얼을 끌어 아주 조금씩 돌려 보세요</small>
+  </div>
+  <img class="ill gn-tool" src="img/tuning.webp" alt="두 손이 작은 드라이버로 정밀한 황동 계기를 조율한다">
+</section>
+
+<!-- 06 특화 데이터 먹이기 -->
+<section class="slide" id="feed" data-title="특화 데이터 먹이기">
+  <p class="kicker">파인튜닝의 과정 · 특화 데이터로 파라미터를 조금씩 조정</p>
+  <h2 class="h-l fe-title">특화 데이터를<br><em>먹이면</em></h2>
+  <div class="fe" data-nodrag>
+    <div class="fe-data">
+      <div class="fe-stack"><i></i><i></i><i></i><b>진료 기록</b><span>임상 가이드라인</span></div>
+      <p class="fe-num">의료 AI라면 <b>수백만 건</b>의 진료 기록과 임상 가이드라인을,<br>법률 AI라면 <b>수천만 건</b>의 판례와 법령을 준비합니다.</p>
+      <div class="fe-btns"><button class="btn" data-act="one">한 묶음 먹이기</button><button class="btn" data-act="reset">처음 모델로</button></div>
+      <p class="fe-ep">학습 <b class="mono">0</b> 묶음</p>
+    </div>
+    <div class="fe-grid"><svg viewBox="0 0 470 520"></svg><p class="fe-gl"><span class="sw2"><button class="on" data-v="val">값</button><button data-v="dlt">바뀐 만큼</button></span></p></div>
+    <div class="fe-chat">
+      <p class="q">요즘 계단만 올라도 숨이 차고 가슴이 답답해요.</p>
+      <p class="a"><small class="mono">일반</small><span></span></p>
+      <ol class="bars mono"></ol>
+      <p class="q q2">오늘 점심 뭐 먹을까요?</p>
+      <p class="a a2"><small class="mono">일반</small><span></span></p>
+    </div>
+  </div>
+  <p class="fe-foot">처음부터 새로 학습하는 것이 아니라, 이미 갖춰진 지식 위에서 모델의 <span class="hl">‘관심’과 ‘가중치’를 재조정</span>합니다.</p>
+  <small class="fe-src">시연용 장난감 모델: 파라미터 144개(12×12)짜리 작은 신경망이 미리 써 둔 네 가지 말투의 답 중 하나를 고릅니다. 여기서는 144개를 모두 고칩니다(전체 파인튜닝). 진료 기록 12건도 지어낸 숫자 데이터입니다.</small>
+</section>
+
+<!-- 07 비용 -->
+<section class="slide" id="cost" data-title="며칠, 수천 달러">
+  <p class="kicker">파운데이션 모델의 등장이 AI의 민주화를 가능하게 했다</p>
+  <h2 class="h-l co-title">수개월·수억 달러 대신<br><em>며칠, 수천 달러</em></h2>
+  <svg class="co-svg" viewBox="0 0 1160 551"></svg>
+  <div class="co-fm note"><i class="mt sky"></i><small class="mono">1일 1AI · 대표적인 파운데이션 모델</small>
+    <ul><li><b>GPT 시리즈</b>오픈AI</li><li><b>제미나이</b>구글</li><li><b>클로드</b>앤트로픽</li><li><b>라마</b>메타</li></ul>
+    <p>각각 <span class="hl">수천억에서 수조 개</span>의 파라미터, 학습에 수천만~수억 달러. 이 거대한 초기 투자 위에, 비교적 저렴한 파인튜닝으로 의료·법률·금융 특화 AI가 탄생합니다.</p>
+  </div>
+  <p class="hand co-hand">이래서 ‘AI의 민주화’</p>
+</section>
+
+<!-- 08 세 가지 방식 -->
+<section class="slide" id="three" data-title="세 가지 방식">
+  <p class="kicker">파인튜닝의 세 가지 방식 : 목적과 비용에 따라 다르게 선택합니다</p>
+  <h2 class="h-l th-title">어디를, 어떻게 <em>고칠까</em></h2>
+  <div class="th-cards">
+    <div class="th-c c0"><svg viewBox="0 0 300 220"></svg><small class="mono">Full Fine-Tuning</small><b>전체 파인튜닝</b><p>모델의 <span class="hl">모든 파라미터</span>를 특화 데이터로 재학습. 가장 강력한 성능 향상을 기대할 수 있지만, 수천억 개를 전부 조정하려면 엄청난 컴퓨팅 자원이 필요합니다.</p><span class="th-who">대형 기업 · 국가 연구소 수준의 자원</span></div>
+    <div class="th-c c1"><svg viewBox="0 0 300 220"></svg><small class="mono">RLHF · Reinforcement Learning from Human Feedback</small><b>인간 피드백 기반 강화학습</b><p>사람이 AI의 다양한 응답을 평가하면, AI는 그 피드백을 바탕으로 <span class="hl">인간이 선호하는 방식</span>으로 스스로를 개선. 챗GPT 공개 이후 큰 주목.</p><span class="th-who">다음 쪽에서 직접 평가해 봅니다 →</span></div>
+    <div class="th-c c2"><svg viewBox="0 0 300 220"></svg><small class="mono">LoRA · Low-Rank Adaptation</small><b>로라</b><p>전체 대신 <span class="hl">작은 추가 행렬</span>을 삽입해 그 부분만 학습. 원래 교과서는 건드리지 않고 포스트잇에 새 내용만 메모하는 방식.</p><span class="th-who">컴퓨팅 자원이 낮아도 · 적용도 빠르게</span></div>
+  </div>
+  <p class="hand th-hand">최근 가장 활발하게 연구되는 방식!</p>
+</section>
+
+<!-- 09 RLHF -->
+<section class="slide" id="rlhf" data-title="당신이 평가자">
+  <p class="kicker">인간 피드백 기반 강화학습 · 사람이 응답을 평가하면, AI가 스스로를 고친다</p>
+  <h2 class="h-l rl-title">오늘은 <em>당신</em>이<br>평가자입니다</h2>
+  <img class="ill rl-ill" src="img/rater.webp" alt="두 장의 답안 카드를 들고 한쪽에 엄지를 올리는 사람과, 받아 적는 작은 로봇">
+  <div class="rl" data-nodrag>
+    <p class="rl-q"><small class="mono">질문 <b>1</b></small><span></span></p>
+    <div class="rl-pair"><button class="rl-a" data-k="0"><i class="mono">A</i><span></span><em class="tag"></em></button><button class="rl-a" data-k="1"><i class="mono">B</i><span></span><em class="tag"></em></button></div>
+    <p class="rl-msg">더 나은 답을 눌러 고르세요. 어느 쪽이 좋은지는 <b>당신의 기준</b>입니다.</p>
+    <div class="rl-pi"><h3>AI가 다음에 이 말투로 답할 확률</h3><ol class="bars mono"></ol><p class="rl-n">평가 <b class="mono">0</b>번</p><button class="btn rl-reset">처음부터</button></div>
+  </div>
+  <small class="rl-src">시연용 단순화: 질문·답은 지어낸 예시입니다. 실제 RLHF는 사람의 평가로 ‘보상 모델’을 따로 학습한 뒤 강화학습으로 AI를 고치지만, 여기서는 고른 쪽의 ‘선호 점수’를 올리고(브래들리-테리 방식) 점수 높은 말투를 더 자주 고르게 했습니다.</small>
+</section>
+
+<!-- 10 LoRA -->
+<section class="slide" id="lora" data-title="교과서와 포스트잇">
+  <p class="kicker">1일 1AI · LoRA : 포스트잇으로 AI를 바꾸는 기술 (2021년, 마이크로소프트 연구진)</p>
+  <h2 class="h-l lo-title">교과서는 그대로,<br><em>포스트잇</em>만</h2>
+  <div class="lo" data-nodrag>
+    <div class="lo-p full"><h3>전체 파인튜닝</h3><svg viewBox="0 0 420 420"></svg><p class="cnt">고치는 파라미터 <b class="mono">144</b>개</p><p class="st mono"></p></div>
+    <div class="lo-p lora"><h3>LoRA</h3><svg viewBox="0 0 420 420"></svg><p class="cnt">고치는 파라미터 <b class="mono">24</b>개</p><p class="st mono"></p></div>
+    <div class="lo-side">
+      <p class="lo-eq mono">ΔW ≈ <b>B</b> × <b>A</b></p>
+      <p class="lo-tx">거대한 가중치 행렬은 <b>잠가</b> 두고, 변화량을 <span class="hl">‘저랭크’ 행렬 두 개의 곱</span>으로 근사합니다. 가늘고 긴 두 띠(12×1, 1×12)만 배웁니다.</p>
+      <div class="lo-btns"><button class="btn" data-act="run">▶ 같은 진료 기록으로 학습</button><button class="btn" data-act="reset">처음으로</button></div>
+      <p class="lo-msg"></p>
+    </div>
+  </div>
+  <img class="ill lo-ill" src="img/postit.webp" alt="두꺼운 교과서 가장자리에 작은 포스트잇이 여러 장 붙어 있다">
+  <p class="lo-ratio"><b class="mono">144 → 24</b> 이 작은 장난감 모델에서는 6분의 1. 실제 거대 모델에서는 학습할 파라미터가 <span class="hl">수백분의 1</span>로 줄어, 일반 소비자용 GPU로도 파인튜닝할 수 있습니다.</p>
+  <small class="lo-src">시연용 장난감 모델(‘특화 데이터를 먹이면’ 쪽과 같은 144개 파라미터 신경망). 두 방식 모두 실제로 학습합니다.</small>
+</section>
+
+<!-- 11 어댑터 -->
+<section class="slide" id="adapter" data-title="어댑터 갈아 끼우기">
+  <p class="kicker">1일 1AI · 하나의 파운데이션 모델, 여러 개의 LoRA 어댑터</p>
+  <h2 class="h-l ad-title">필요할 때 <em>장착</em>하는<br>전문가</h2>
+  <div class="ad" data-nodrag>
+    <div class="ad-base"><svg viewBox="0 0 520 360"></svg><b>파운데이션 모델</b><span>잠금 · 144개 그대로</span><div class="ad-slot"><span>어댑터 자리</span></div></div>
+    <div class="ad-shelf">
+      <button class="ad-pi p1" data-k="1"><b>의료용</b><span>LoRA · 24개</span></button>
+      <button class="ad-pi p2" data-k="2"><b>법률용</b><span>LoRA · 24개</span></button>
+      <button class="ad-pi p3" data-k="3"><b>고객 상담용</b><span>LoRA · 24개</span></button>
+      <button class="ad-off" data-k="0">떼어 내기</button>
+    </div>
+    <div class="ad-chat"><p class="q">어제부터 허리가 아파서 출근을 못 했어요.</p><p class="a"><small class="mono">일반</small><span></span></p><ol class="bars mono"></ol></div>
+  </div>
+  <p class="ad-foot">용도에 따라 어댑터만 교체하면 다양한 전문 AI를 운용할 수 있습니다. 이 유연성 덕분에 LoRA는 AI 커뮤니티에서 가장 인기 있는 파인튜닝 기법이 되었고, 이미지 생성 AI인 <b>스테이블 디퓨전</b> 사용자들 사이에서도 특정 화풍이나 캐릭터를 학습시키는 데 널리 쓰입니다.</p>
+  <p class="hand ad-hand">포스트잇을 눌러 붙여 보세요</p>
+  <small class="ad-src">시연용: 세 어댑터는 각각 지어낸 의료·법률·고객 상담 데이터로 이 페이지에서 실제 학습한 것입니다. 답 문장은 미리 써 둔 예시입니다.</small>
+</section>
+
+<!-- 12 현장 -->
+<section class="slide" id="field" data-title="현장의 파인튜닝">
+  <p class="kicker">현장에서 빛나는 파인튜닝 : 산업별 활용 사례</p>
+  <h2 class="h-l fl-title">현장에서 <em>빛나는</em> 파인튜닝</h2>
+  <div class="fl-c c1"><img class="ill" src="img/med.webp" alt="진료 기록 더미를 검토하는 의사"><small class="mono">의료</small><b>구글 Med-PaLM 2</b><p>파운데이션 모델에 수백만 건의 의학 문헌과 임상 데이터를 파인튜닝 → 의사 국가고시에서 <span class="hl">전문의 수준의 점수</span>.</p><p class="sub">국내에서도 서울대병원과 네이버가 만든 의료 AI 모델이 의무기록 자동 작성, 퇴원 기록지 생성 등 실제 의사 업무를 지원합니다.</p></div>
+  <div class="fl-c c2"><img class="ill" src="img/law.webp" alt="돋보기를 올린 계약서와 법전, 의사봉"><small class="mono">법률</small><b>미국의 하베이 Harvey AI</b><p>수백만 건의 판례와 법령을 파인튜닝 → 복잡한 계약 조항을 분석하고 <span class="hl">리스크를 식별</span>.</p><p class="sub">도입한 로펌들은 단순 반복 업무에 쓰이던 시간을 고부가가치 업무에 집중할 수 있게 되었다고 합니다.</p></div>
+  <div class="fl-c c3"><img class="ill" src="img/factory.webp" alt="진동 센서가 달린 커다란 모터와 태블릿을 든 정비사"><small class="mono">제조</small><b>예측 정비</b><p>수십 년간 축적된 설비 고장 기록과 센서 데이터를 파인튜닝에 활용하면 —</p>
+    <div class="fl-wave"><svg viewBox="0 0 520 150"><path class="ax" d="M0 75H520"/><rect class="mk" x="0" y="8" width="120" height="134" rx="8"/><path class="wv" d=""/></svg><small>진동 센서 · 파형은 개념도</small></div>
+    <p class="fl-q"><span class="mono">!</span> ‘이 패턴의 진동이 나타나면 <b>2주 이내</b>에 베어링에 이상이 나타날 확률이 <b>90%</b>’</p></div>
+</section>
+
+<!-- 13 망각 -->
+<section class="slide" id="forget" data-title="파국적 망각">
+  <p class="kicker">파인튜닝의 그림자 ① · 파국적 망각</p>
+  <h2 class="h-l fg-title">새것을 배우다,<br>옛것을 <em>잊다</em></h2>
+  <img class="ill fg-ill" src="img/forget.webp" alt="꽉 찬 책장에 새 주황 책을 밀어 넣자 반대쪽 파란 책들이 떨어진다">
+  <div class="fg" data-nodrag>
+    <svg class="fg-chart" viewBox="0 0 760 330"></svg>
+    <div class="fg-scrub"><div class="fg-track"><i class="fg-fill"></i><button class="fg-knob" aria-label="집중 학습 횟수"></button></div><p class="mono">집중 학습 <b>0</b>회</p></div>
+    <div class="fg-btns"><button class="btn" data-act="play">▶ 한국어 의학 용어 집중 학습</button></div>
+    <div class="fg-chat"><p class="q mono">How was your weekend?</p><p class="a"><small class="mono">영어 일상대화</small><span></span></p></div>
+    <svg class="fg-grid" viewBox="0 0 300 300"></svg>
+    <p class="fg-gl">파라미터 칸은 그대로 144개<br><span>주황 = 새 학습이 덮어쓴 정도</span></p>
+  </div>
+  <p class="fg-why">영어를 아주 잘하는 AI에게 한국어 의학 용어를 집중 학습시켰더니, 정작 원래 잘하던 영어 일상대화를 못하게 됩니다. <span class="hl">파라미터 공간이 정해져 있는데</span> 새 지식을 억지로 채워 넣으면서 기존 지식이 덮어써지기 때문입니다.</p>
+  <small class="fg-src">시연용 장난감 모델(144개 파라미터)에 지어낸 데이터로 실제 학습시킨 결과입니다(‘특화 데이터를 먹이면’ 쪽보다 3배 센 학습률). 점수는 연습 문제 8개씩의 정답률입니다.</small>
+</section>
+
+<!-- 14 편향 -->
+<section class="slide" id="bias" data-title="편향의 증폭">
+  <p class="kicker">파인튜닝의 그림자 ② · 편향의 증폭</p>
+  <h2 class="h-l bi-title">데이터가 <em>모자란</em> 집단</h2>
+  <div class="bi" data-nodrag>
+    <svg class="bi-svg" viewBox="0 0 1300 470"></svg>
+    <div class="bi-ctl"><p>파인튜닝 데이터 속 <b>고령 환자</b> <span class="mono"><b class="n">0</b>명</span> <small class="mono">(전체의 <b class="pc">0</b>%)</small></p><input type="range" min="0" max="120" step="1" value="0" aria-label="고령 환자 데이터 수"></div>
+    <div class="bi-acc"><p class="g0"><span>청장년 진단 정확도</span><b class="mono">0%</b></p><p class="g1"><span>고령 진단 정확도</span><b class="mono">0%</b></p></div>
+  </div>
+  <p class="bi-msg"></p>
+  <div class="bi-note note"><b>더 강화되는 편향</b>파인튜닝에 쓰인 데이터가 편향되어 있다면, 그 편향은 파운데이션 모델 학습 과정에서보다 <span class="hl">더 강화</span>됩니다. 특정 연령대나 성별의 환자 데이터가 부족한 의료 데이터로 파인튜닝된 AI는 해당 집단에 부정확한 진단을 내릴 위험이 있습니다.</div>
+  <small class="bi-src">시연용 가상 환자: 같은 검사 수치라도 청장년은 60 이상, 고령은 40 이상이면 ‘질환’이라고 가정했습니다. 작은 로지스틱 회귀가 이 페이지에서 실제로 학습합니다(청장년 120명 고정).</small>
+</section>
+
+<!-- 15 책임 -->
+<section class="slide" id="duty" data-title="누구의 책임인가">
+  <p class="kicker">거대 기업의 전유물에서 누구나 활용할 수 있는 도구로</p>
+  <h2 class="du-title"><span class="t1">스타트업도<br>나만의 <em>전문가</em>를</span><span class="t2">그런데 잘못되면,<br><em>누구</em>의 책임?</span></h2>
+  <p class="du-dem">파인튜닝은 AI를 거대 기업의 전유물에서 <span class="hl">누구나 활용할 수 있는 도구</span>로 바꾸는 기술입니다. 스타트업도 자신의 분야에 최적화된 AI를 저렴하게 만들 수 있게 되었죠.</p>
+  <div class="du-vs"><div class="du-v v0"><small>예전</small><b>거대 기업의 전유물</b><span>수백만~수억 달러 · 수개월</span></div><i class="du-ar">→</i><div class="du-v v1"><small>이제</small><b>누구나 활용하는 도구</b><span>며칠 · 수천 달러</span></div></div>
+  <div class="du-flow">
+    <div class="du-b b1"><b>파운데이션 모델을<br>만든 회사</b><span>기초를 놓았다</span></div>
+    <i class="du-ar">→</i>
+    <div class="du-b b2"><b>파인튜닝을<br>수행한 기업</b><span>전공을 가르쳤다</span></div>
+    <i class="du-ar">→</i>
+    <div class="du-b b3"><b>AI의 행동 결과</b><span>진단 · 계약 분석 · 예측</span></div>
+  </div>
+  <img class="ill du-ill" src="img/blame.webp" alt="작은 로봇을 사이에 두고 두 사람이 서로를 손가락으로 가리킨다">
+  <p class="du-amb"><span class="mono">?</span> 파운데이션 모델을 만든 회사인지, 파인튜닝을 수행한 기업인지가 <span class="hl">모호하다</span></p>
+  <blockquote class="du-q note">천재에게 전공을 가르치는 일은 이제 기술적으로 어렵지 않지만, 그 천재가 배운 것을 <b>책임감 있게 활용하도록 설계하는 일</b>이 남은 과제입니다.</blockquote>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="13장을 덮으며">
+  <p class="kicker">13장을 덮으며 — 열린 질문</p>
+  <h2 class="end-title">당신이 AI에게 가르칠 <em>전공</em>은?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>의료</b><span>진료 기록 · 임상 가이드라인</span></button>
+    <button class="vb" data-v="1"><b>법률</b><span>판례 · 법령</span></button>
+    <button class="vb" data-v="2"><b>제조</b><span>고장 기록 · 센서 데이터</span></button>
+    <button class="vb" data-v="3"><b>내 업무</b><span>우리 회사만의 자료</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>하나의 기초</b><span class="mono">2021</span> 스탠퍼드가 이름 붙인 파운데이션 모델. 수많은 서비스의 밑바탕이자, 균질화의 위험.</div>
+    <div class="note"><b>조금씩, 날카롭게</b>특화 데이터로 파라미터를 미세 조정. 전체 파인튜닝 · RLHF · 포스트잇 같은 LoRA.</div>
+    <div class="note"><b>망각과 편향</b>새것이 옛것을 덮어쓰고, 모자란 데이터는 편향을 키운다. 책임 있는 설계가 남은 과제.</div>
+  </div>
+  <a class="next-note note" href="../ch14/"><small>다음 쪽지 · 14장</small><b>“AI야, 왜 그렇게 생각했어?” : 설명 가능한 AI가 필요한 이유</b><span class="mono">14장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch13.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

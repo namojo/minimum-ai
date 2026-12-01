@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14장. “AI야, 왜 그렇게 생각했어?” — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 14장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 숫자만 본 폐렴 AI의 함정을 데이터로 들여다보고, 블랙박스를 세 가지 열쇠로 열어 봅니다.">
+<meta property="og:title" content="14장. “AI야, 왜 그렇게 생각했어?” : 설명 가능한 AI가 필요한 이유">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 3 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch14.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 3</b> 보고 듣고 추론하며, AI는 스스로 답을 찾기 시작했다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="손전등을 든 사람이 커다란 상자의 뚜껑을 들어 올리자, 주황 불빛 아래로 점과 선이 얽힌 그물이 드러난다"></div>
+  <div class="cv-whys" aria-hidden="true"></div>
+  <h1 class="cv-title typed caret" data-type="“AI야,\n왜 그렇게\n{생각했어?}”"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>14</b>장</span></div>
+  <p class="cv-sub">설명 가능한 AI가 필요한 이유</p>
+  <p class="hand cv-hand">상자 속을 비춰 보는 마지막 연구 노트</p>
+  <svg class="pen cv-arrow" viewBox="0 0 110 120" aria-hidden="true"><path d="M14 8C50 20 74 54 78 104M60 88L79 108L96 86"/></svg>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>상자 위로 마우스를 움직여 보세요 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 천식의 역설 -->
+<section class="slide" id="asthma" data-title="천식의 역설">
+  <p class="kicker">1990년대 중반 · 미국 피츠버그 대학 연구팀 · 폐렴 환자의 사망 위험도를 예측하는 AI</p>
+  <h2 class="as-title">천식이 있으면<br><em>덜</em> 위험하다?</h2>
+  <img class="ill as-ill" src="img/chart.webp" alt="폐 그림이 그려진 환자 차트를 끼운 클립보드, 청진기와 천식 흡입기">
+  <div class="as-card">
+    <i class="mt sky"></i>
+    <p class="as-head mono">AI의 판정 · 폐렴 환자의 사망 위험도</p>
+    <div class="as-row r0"><span>천식이 <b>없는</b> 폐렴 환자</span><i><u></u></i><b class="lv">높음</b></div>
+    <div class="as-row r1"><span>천식이 <b>있는</b> 폐렴 환자</span><i><u></u></i><b class="lv">낮음</b></div>
+    <small>막대는 판정의 방향만 보여 줍니다</small>
+    <svg class="pen as-circ" viewBox="0 0 200 110" aria-hidden="true"><path d="M110 10C170 8 196 40 186 70S110 108 60 100 6 70 18 40 80 6 130 14"/></svg>
+  </div>
+  <p class="hand as-hand">거꾸로잖아?</p>
+  <div class="note as-why"><i class="mt"></i><b>상식적으로는</b>천식 환자가 폐렴에 걸리면 <span class="hl">훨씬 위험한데도</span> 말이죠.</div>
+  <p class="as-next">AI는 무엇을 보고 이런 판정을 내렸을까요? <b>다음 쪽에서 데이터를 직접 들여다봅니다.</b></p>
+</section>
+
+<!-- 03 숫자만 본 AI -->
+<section class="slide" id="data" data-title="숫자만 본 AI">
+  <p class="kicker">나중에 밝혀진 이유 · 과거 데이터를 직접 들여다보기</p>
+  <h2 class="h-l dt-title">숫자만 본 <em>AI</em></h2>
+  <div class="dt" data-nodrag>
+    <div class="dt-g g0"><h3>천식 없음 <small class="mono">100명</small></h3><p class="dt-rate"><b class="mono">7</b><i>%</i><span>사망</span></p><svg class="dt-grid" viewBox="0 0 400 400"></svg></div>
+    <div class="dt-g g1"><h3>천식 있음 <small class="mono">100명</small></h3><p class="dt-rate"><b class="mono">5</b><i>%</i><span>사망</span></p><svg class="dt-grid" viewBox="0 0 400 400"></svg></div>
+    <div class="dt-chain"><span>천식</span><i>→</i><span>폐렴 진단 즉시 중환자실</span><i>→</i><span>집중 치료</span><i>→</i><span class="hl">사망률이 낮다</span></div>
+    <div class="dt-panel">
+      <div class="dt-ai note"><small class="mono">AI가 배운 것</small><p class="dt-rule">천식이 있으면<br>사망 위험도가 <b>낮다</b></p></div>
+      <div class="dt-btns"><button class="btn" data-act="ctx">① 숨은 맥락 보기</button><button class="btn" data-act="ward" disabled>② AI 말대로 일반 병동에</button><button class="btn" data-act="reset">처음으로</button></div>
+      <p class="dt-msg"></p>
+    </div>
+    <p class="dt-leg"><i class="d"></i>사망 <i class="a"></i>생존 <i class="icu"></i>중환자실 이송</p>
+  </div>
+  <p class="dt-quote">인간도 맥락을 보지 못하고, 숫자만 쳐다보다 잘못된 판단을 내리기도 하는데 <span class="hl">AI도 똑같습니다.</span></p>
+  <small class="dt-src">시연용 가상 환자 200명 · 인원과 사망률은 지어낸 값이고, 그룹별 비율 계산은 실제로 합니다</small>
+</section>
+
+<!-- 04 두 개의 질문 -->
+<section class="slide" id="why" data-title="두 개의 질문">
+  <p class="kicker">이런 사건들이 AI 연구자들에게 던진 근본적인 질문</p>
+  <div class="wq q1"><span class="mono">Q1</span><p class="typed" data-type="우리는 AI가 {왜} 그런 결론을 내렸는지\n이해할 수 있는가?"></p></div>
+  <div class="wq q2"><span class="mono">Q2</span><p class="typed" data-type="이해할 수 없는 판단에 생명과 재산에\n관한 결정을 {맡겨도} 되는가?"></p></div>
+  <svg class="pen wq-mark" viewBox="0 0 200 320" aria-hidden="true"><path d="M44 96C40 36 96 12 132 22C182 38 184 104 142 134C112 156 102 176 102 214"/><path d="M98 278C108 270 116 282 106 290S92 284 98 278"/></svg>
+  <div class="wx">
+    <p class="wx-big mono"><span class="x">X</span><span class="ai">AI</span></p>
+    <p class="wx-en mono"><b>eX</b>plainable <b>AI</b></p>
+    <p class="wx-ko">설명 가능한 AI</p>
+  </div>
+  <p class="wx-lead">이 질문에 대한 대답을 찾으려는 여정이 바로 <span class="hl">설명 가능한 AI</span>입니다.</p>
+  <p class="hand wx-hand">AI에게 ‘왜?’라고 묻는 연구</p>
+</section>
+
+<!-- 05 화이트박스 -->
+<section class="slide" id="white" data-title="화이트박스">
+  <p class="kicker">블랙박스의 탄생 ① · 초기의 AI — 전문가 시스템, 의사결정 트리</p>
+  <h2 class="h-l wb-title">‘만약 A이면 B’<br>길을 <em>되짚을</em> 수 있다</h2>
+  <div class="wb-app note" data-nodrag>
+    <small class="mono">대출 신청자 · 시연용</small>
+    <div class="wb-q" data-k="0"><span>최근 연체 기록이 있다</span><div class="sw"><button data-v="1">예</button><button data-v="0">아니오</button></div></div>
+    <div class="wb-q" data-k="1"><span>소득에 비해 빚이 많다</span><div class="sw"><button data-v="1">예</button><button data-v="0">아니오</button></div></div>
+    <div class="wb-q" data-k="2"><span>한 직장에 3년 이상 다녔다</span><div class="sw"><button data-v="1">예</button><button data-v="0">아니오</button></div></div>
+  </div>
+  <svg class="wb-tree" viewBox="0 0 1100 620" data-nodrag></svg>
+  <div class="wb-why"><small class="mono">이런 결론이 나온 이유</small><p></p></div>
+  <p class="wb-foot">명확한 규칙을 따르므로 왜 그런 결론에 도달했는지 추적하기 쉽습니다. 이런 모델을 <span class="hl">화이트박스 모델</span>이라고 부릅니다.</p>
+  <p class="hand wb-hand">결론(맨 아래 칸)을 누르면<br>거꾸로 짚어 올라갑니다</p>
+  <small class="wb-src">규칙은 설명을 위해 지어낸 시연용 예시입니다</small>
+</section>
+
+<!-- 06 블랙박스 -->
+<section class="slide" id="black" data-title="블랙박스">
+  <p class="kicker">블랙박스의 탄생 ② · 딥러닝이 등장하면서 상황이 뒤집혔다</p>
+  <h2 class="h-l bb-title">더 똑똑해질수록,<br>더 <em>어두워진다</em></h2>
+  <div class="bb" data-nodrag>
+    <div class="bb-box"><canvas width="1040" height="440" aria-label="입력에서 답까지 수많은 연결로 이어진 신경망"></canvas><span class="bb-in">입력</span><span class="bb-out">답</span></div>
+    <div class="bb-ctl">
+      <label><span>은닉층</span><input type="range" min="1" max="8" value="2" data-k="L" aria-label="은닉층 수"><output class="mono">2</output></label>
+      <label><span>층마다 뉴런</span><input type="range" min="3" max="12" value="5" data-k="W" aria-label="층마다 뉴런 수"><output class="mono">5</output></label>
+      <span class="bb-tb"><button class="btn" data-act="trace">답에서 거꾸로 추적하기</button></span>
+    </div>
+    <div class="bb-read">
+      <p class="r1"><span>연결(가중치)</span><b class="mono bb-p">0</b><i>개</i></p>
+      <p class="r2"><span>답에서 입력까지 이어진 경로</span><b class="mono bb-r">0</b><i>갈래</i></p>
+      <small>지금 그림에서 직접 센 값입니다</small>
+    </div>
+  </div>
+  <p class="bb-msg"></p>
+  <div class="bb-gpt"><b>GPT-4 같은 최신 모델</b><p><span class="hl">수천억 개</span>의 파라미터, 단어 하나가 <span class="mono">1,536</span>차원의 벡터 공간에서 처리됩니다.</p></div>
+  <div class="bb-dl note"><i class="mt"></i><b>딜레마</b><span class="lo">단순하고 설명 가능한 모델은 <span class="hl">정확도가 낮고</span></span><span class="hi">복잡한 모델은 <span class="hl">설명이 안 된다</span></span></div>
+  <div class="bb-term note"><i class="mt sky"></i><small class="mono">1일 1AI · 블랙박스</small>원래는 공학에서 ‘내부 작동 원리를 모르더라도 입력과 출력의 관계만으로 사용할 수 있는 장치’. 비행기의 블랙박스(비행 기록 장치)와는 다른 의미입니다.</div>
+</section>
+
+<!-- 07 그냥 믿으라고? -->
+<section class="slide" id="trust" data-title="그냥 믿으라고?">
+  <p class="kicker">의사에게 그냥 믿으라고 할 수 있을까? · XAI가 필요한 이유</p>
+  <h2 class="h-l tr-title">판단의 이유를<br><em>물었더니</em></h2>
+  <p class="tr-lead">AI가 우리의 일상 깊숙이 들어오면서, 매우 중요한 <span class="hl">의사결정 장치</span>가 되었습니다.</p>
+  <div class="tr-cases" data-nodrag>
+    <button class="tr-c" data-i="0"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M14 40L60 12L106 40ZM20 40V80M44 40V80M76 40V80M100 40V80M10 86H110"/></svg><span class="w">은행에서</span><b>대출을 거절하는 AI</b><i class="mono">왜요?</i><em class="st">설명 없음</em></button>
+    <button class="tr-c" data-i="1"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 10V84M30 84H90M20 24H100M20 24L8 56H32ZM100 24L88 56H112Z"/></svg><span class="w">법원에서</span><b>재범 위험도를 평가하는 AI</b><i class="mono">왜요?</i><em class="st">설명 없음</em></button>
+    <button class="tr-c" data-i="2"><svg viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="50" r="38"/><circle cx="60" cy="50" r="10"/><path d="M24 44H50M70 44H96M60 60V88"/></svg><span class="w">자율주행차에서</span><b>핸들을 조작하는 AI</b><i class="mono">왜요?</i><em class="st">설명 없음</em></button>
+  </div>
+  <div class="tr-bub"><small class="mono">AI의 대답</small><p class="tr-say">카드를 눌러 ‘왜요?’라고 물어보세요.</p></div>
+  <img class="ill tr-ill" src="img/shrug.webp" alt="화면에 점 두 개로 눈을 그린 상자 모양 기계가 두 팔을 들어 어깨를 으쓱한다">
+  <p class="tr-q">이런 시스템을 <span class="hl">믿을 수 있을까요?</span></p>
+</section>
+
+<!-- 08 85%의 두 대답 -->
+<section class="slide" id="xray" data-title="85%의 두 대답">
+  <p class="kicker">의료 분야에서 이 문제는 특히 절박합니다 · 유방암 X선 영상</p>
+  <div class="xr-img" data-nodrag><svg class="xr-svg" viewBox="0 0 640 700" aria-label="X선 영상을 흉내 낸 그림"></svg><small>설명을 위한 개념도 · 실제 영상이 아닙니다</small></div>
+  <p class="xr-p"><b class="mono xr-pct">85</b><i class="mono">%</i></p>
+  <p class="xr-pl">AI가 판단한, <b>악성 종양일 확률</b></p>
+  <div class="xr-tabs" data-nodrag><button class="xt on" data-m="0">결과만 알려 주는 AI</button><button class="xt" data-m="1">근거까지 알려 주는 AI</button></div>
+  <div class="xr-ans note" data-nodrag>
+    <small class="mono xr-who">AI의 대답</small>
+    <p class="xr-say"></p>
+    <ol class="xr-rs">
+      <li data-r="0"><i class="mono">1</i>경계선 불규칙성</li>
+      <li data-r="1"><i class="mono">2</i>미세 석회화 패턴</li>
+      <li data-r="2"><i class="mono">3</i>주변 조직과의 밀도 차이</li>
+    </ol>
+  </div>
+  <div class="xr-cmp">
+    <div class="c0"><b>결과만 들으면</b>AI의 <span class="hl">수동적인 이용자</span>가 됩니다.</div>
+    <div class="c1"><b>근거까지 들으면</b>의사가 자신의 전문성과 AI의 분석을 결합해 <span class="hl">더 나은 판단</span>을 내립니다.</div>
+  </div>
+  <p class="hand xr-hand">근거를 누르면 그림에 표시됩니다</p>
+</section>
+
+<!-- 09 세 가지 열쇠 -->
+<section class="slide" id="keys" data-title="세 가지 열쇠">
+  <p class="kicker">블랙박스를 여는 세 가지 열쇠 · XAI는 어떻게 동작하는가?</p>
+  <h2 class="h-l ky-title">블랙박스를 여는<br><em>세 가지</em> 열쇠</h2>
+  <svg class="ky-box" viewBox="0 0 760 400" aria-hidden="true"></svg>
+  <p class="hand ky-hand">열쇠 카드를 눌러 자물쇠를 열어 보세요</p>
+  <div class="ky-cards" data-nodrag>
+    <div class="ky-c" data-k="0" role="button" tabindex="0">
+      <svg class="ky-key" viewBox="0 0 160 60" aria-hidden="true"><circle cx="30" cy="30" r="20"/><circle cx="30" cy="30" r="7"/><path d="M50 30H150M128 30V46M110 30V42"/></svg>
+      <i class="mono no">01</i><b>처음부터 투명한 모델 만들기</b><span class="tag">내재적 해석 가능성</span>
+      <span class="tx">모델의 구조 자체를 인간이 이해할 수 있도록 설계합니다. 최근에는 <span class="hl">어텐션 시각화</span>로 모델이 어떤 입력에 주의를 집중했는지 보여 주는 방식이 활발히 연구됩니다.</span>
+      <span class="gray"><span class="attn"><u style="--a:.25">천식</u> <u style="--a:.1">환자는</u> <u style="--a:.95">위험도가</u> <u style="--a:.55">낮다</u></span><small>1일 1AI · 어떤 단어에 ‘주목’했는지는 보이지만, 왜 주목했는지까지는 설명하기 어려운 <b>그레이박스</b> · 밝기는 예시</small></span>
+    </div>
+    <div class="ky-c" data-k="1" role="button" tabindex="0">
+      <svg class="ky-key" viewBox="0 0 160 60" aria-hidden="true"><rect x="10" y="12" width="40" height="36" rx="10"/><circle cx="30" cy="30" r="7"/><path d="M50 30H150M136 30V44M122 30V40M108 30V46"/></svg>
+      <i class="mono no">02</i><b>이미 만들어진 블랙박스를 나중에 해석하기</b><span class="tag">입력을 바꿔 보는 실험</span>
+      <span class="tx">특정 예측 결과를 두고 입력값을 조금씩 바꿔 보면서 결과가 어떻게 달라지는지 실험합니다. 사건 조건을 하나씩 바꿔 보며 범인을 추적하는 <span class="hl">탐정</span>처럼요.</span>
+      <span class="go">다음 쪽에서 직접 해 봅니다 →</span>
+    </div>
+    <div class="ky-c" data-k="2" role="button" tabindex="0">
+      <svg class="ky-key" viewBox="0 0 160 60" aria-hidden="true"><path d="M30 8L50 30L30 52L10 30Z"/><circle cx="30" cy="30" r="6"/><path d="M50 30H150M140 30V46M126 30V42M112 30V46M98 30V40"/></svg>
+      <i class="mono no">03</i><b>신경망 내부 회로를 직접 역공학으로 분석하기</b><span class="tag">기계적 해석 가능성</span>
+      <span class="tx">블랙박스의 뚜껑을 열고 내부 회로를 직접 들여다봅니다. 강아지를 인식할 때 <span class="hl">‘귀 모양’에 반응하는 뉴런</span>을 시각화하거나, 활성화된 알고리즘 회로를 찾아냅니다.</span>
+      <span class="mit"><b class="mono">2026</b>MIT 테크놀로지 리뷰가 선정한 10대 혁신기술</span>
+      <img class="ky-dog" src="img/dog.webp" alt="한쪽 귀가 주황으로 칠해진 강아지 옆얼굴">
+    </div>
+  </div>
+</section>
+
+<!-- 10 탐정의 실험 -->
+<section class="slide" id="probe" data-title="탐정의 실험">
+  <p class="kicker">두 번째 열쇠 · 이미 만들어진 블랙박스를 나중에 해석하기</p>
+  <h2 class="h-l pb-title">조건을 <em>하나씩</em> 바꿔 보는 탐정</h2>
+  <div class="pb" data-nodrag>
+    <div class="pb-in">
+      <small class="mono">대출 신청자 · 시연용</small>
+      <label class="pb-f" data-i="0"><span>연소득</span><input type="range" min="2000" max="10000" step="100" aria-label="연소득"><output class="mono"></output></label>
+      <label class="pb-f" data-i="1"><span>기존 대출</span><input type="range" min="0" max="10000" step="100" aria-label="기존 대출"><output class="mono"></output></label>
+      <label class="pb-f" data-i="2"><span>최근 연체</span><input type="range" min="0" max="5" step="1" aria-label="최근 연체 횟수"><output class="mono"></output></label>
+      <label class="pb-f" data-i="3"><span>재직 기간</span><input type="range" min="0" max="20" step="1" aria-label="재직 기간"><output class="mono"></output></label>
+    </div>
+    <div class="pb-box">
+      <svg viewBox="0 0 360 300" aria-hidden="true"><defs><pattern id="pbh" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V14"/></pattern></defs><rect class="hz" x="20" y="20" width="320" height="260" rx="8"/><rect class="fr" x="20" y="20" width="320" height="260" rx="8"/><path class="pin" d="M0 80H20M0 130H20M0 180H20M0 230H20M340 150H360"/></svg>
+      <span class="pb-bl mono">블랙박스</span>
+      <p class="pb-out"><b class="mono">0</b><i>%</i></p>
+      <span class="pb-ol">승인 확률</span>
+    </div>
+    <div class="pb-bars">
+      <h3>무엇이 결과를 <span class="hl">밀고 당겼나</span></h3>
+      <p class="pb-axis mono"><span>← 낮춤</span><span>높임 →</span></p>
+      <div class="pb-b" data-i="0"><span>연소득</span><i><u></u></i><b class="mono">0</b></div>
+      <div class="pb-b" data-i="1"><span>기존 대출</span><i><u></u></i><b class="mono">0</b></div>
+      <div class="pb-b" data-i="2"><span>최근 연체</span><i><u></u></i><b class="mono">0</b></div>
+      <div class="pb-b" data-i="3"><span>재직 기간</span><i><u></u></i><b class="mono">0</b></div>
+      <p class="pb-sum"></p>
+    </div>
+    <div class="pb-btns"><button class="btn" data-act="probe">탐정 모드 · 하나씩 바꿔 보기</button><button class="btn" data-act="avg">처음 신청자로</button></div>
+    <p class="pb-msg"></p>
+  </div>
+  <small class="pb-src">시연용 가상 대출 심사 모델(작은 신경망)과 지어낸 숫자입니다 · 막대 = 각 조건을 ‘평균적인 신청자’의 값으로 바꿔 보는 실험을 모든 순서로 해 보고 평균 낸 변화(샤플리 값), 단위 %p</small>
+</section>
+
+<!-- 11 회로 추적 -->
+<section class="slide" id="circuit" data-title="회로 추적">
+  <p class="kicker">세 번째 열쇠 · 앤트로픽이 클로드 모델의 안전성 평가에 사용한 방법</p>
+  <h2 class="h-l ct-title">뚜껑을 열고, <em>회로</em>를 따라가다</h2>
+  <div class="ct" data-nodrag>
+    <svg class="ct-svg" viewBox="0 0 1680 600" aria-label="질문에서 응답까지 차례로 켜지는 특징들의 회로"></svg>
+    <div class="ct-btns"><button class="btn" data-act="run">▶ 경로 추적</button><button class="btn" data-act="scan" disabled>안전 점검</button></div>
+    <p class="ct-msg"></p>
+  </div>
+  <p class="ct-src">특징의 순서는 책 본문 그대로 · 점의 개수와 배치는 그림을 위한 시연용입니다</p>
+</section>
+
+<!-- 12 개념 단위로 -->
+<section class="slide" id="sae" data-title="개념 단위로">
+  <p class="kicker">실리콘 밸리에서 AI 성장을 위한 안전장치가 된 XAI</p>
+  <h2 class="h-l sa-title">뒤섞인 신호를<br><em>개념</em> 단위로</h2>
+  <p class="sa-lead">구글 딥마인드는 <b>Gemma Scope 2</b>에서 <span class="hl">희소 오토인코더</span><span class="mono">SAE, Sparse Autoencoder</span>로 모델 내부의 복잡한 연산 데이터를 인간이 이해할 수 있는 개념 단위로 분해해 주는 도구를 제공했습니다.</p>
+  <div class="sa" data-nodrag>
+    <div class="sa-sc"><span>모델이 지금</span><button class="sb" data-s="0">강아지 사진을 볼 때</button><button class="sb" data-s="1">역사 질문에 답할 때</button><button class="sb" data-s="2">무작위로 섞기</button></div>
+    <div class="sa-n"><h3>모델 내부의 신호 <small class="mono">뉴런 12개</small></h3><svg viewBox="0 0 600 300"></svg><p>숫자만으로는 무엇을 떠올리는지 알 수 없습니다</p></div>
+    <div class="sa-fn"><svg viewBox="0 0 200 300" aria-hidden="true"><path class="f" d="M10 30L190 110V190L10 270Z"/><path class="a" d="M60 150H150M130 132L152 150L130 168"/></svg><span class="mono">SAE</span><span class="bt"><button class="btn" data-act="dec">분해하기</button></span></div>
+    <div class="sa-c"><h3>개념 단위 <small class="mono">8개</small></h3><ul></ul></div>
+  </div>
+  <small class="sa-src">시연용 · 개념 사전과 신호는 지어낸 값이고, 신호를 개념으로 나누는 계산은 실제로 동작합니다</small>
+  <div class="sa-ibm note"><i class="mt sky"></i><b>IBM</b>의료 AI 에이전트가 치료 방법을 제시하는 과정의 <span class="hl">단계별 논리</span>를 임상의가 확인할 수 있는 화이트박스</div>
+  <div class="sa-pal note"><i class="mt"></i><b>팔란티어 <span class="mono">Palantir</span></b>AIP 컨트롤 타워로 에이전트의 의사결정 과정을 <span class="hl">실시간으로 모니터링</span></div>
+</section>
+
+<!-- 13 검증하고 설명하라 -->
+<section class="slide" id="motto" data-title="검증하고 설명하라">
+  <p class="kicker">실리콘 밸리의 유명한 모토가 바뀌고 있다</p>
+  <h2 class="mt-old"><span class="mt-l">빠르게 움직이고</span> <span class="mt-r">부수라</span><svg class="pen mt-strike" viewBox="0 0 1300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M8 56C300 30 700 62 1292 18"/></svg></h2>
+  <p class="mt-why">일단 빨리 시장에 내놓고, 오류가 나면 그때 고치면서 배우는 것이 훨씬 빠르다는 논리였죠.</p>
+  <p class="mt-to mono">XAI의 시대 →</p>
+  <h2 class="mt-new typed" data-type="{검증}하고 {설명}하라"></h2>
+  <img class="ill mt-ill" src="img/magic.webp" alt="한쪽에 밀어 둔 마술사의 모자와 지팡이, 다른 쪽에 자·돋보기·드라이버·줄자가 든 열린 공구함">
+  <p class="mt-end">AI는 마법의 트릭이 아니라, <span class="hl">신뢰할 수 있고 책임을 질 수 있는 도구</span>라는 것을 증명해야 하는 시대가 된 것입니다.</p>
+  <p class="hand mt-hand">마우스로 ‘부수라’를 건드려 보세요</p>
+</section>
+
+<!-- 14 왜라고 물을 권리 -->
+<section class="slide" id="law" data-title="‘왜?’라고 물을 권리">
+  <p class="kicker">1일 1AI · EU AI 법과 한국 AI 기본법 : AI를 규제하는 세계의 움직임</p>
+  <h2 class="h-l lw-title">‘왜?’라고 물을 <em>권리</em></h2>
+  <p class="lw-gdpr">EU의 <b>일반 데이터 보호규정(GDPR)</b>은 자동화된 의사결정에 대해 <span class="hl">‘유의미한 설명을 받을 권리’</span>를 명시하고 있습니다.</p>
+  <div class="lw" data-nodrag>
+    <svg class="lw-pyr" viewBox="0 0 860 560" aria-label="EU AI 법의 위험 네 단계 피라미드"></svg>
+    <div class="lw-chips"><small class="mono">카드를 끌어 알맞은 단계에 놓으세요</small></div>
+    <p class="lw-score mono">0 / 5</p>
+  </div>
+  <div class="lw-side">
+    <div class="lw-k note"><i class="mt sky"></i><b>한국 · AI 기본법</b><p class="mono lw-dt"><span>2025.1 제정</span><span>2026.1 시행</span></p><p>‘고영향 AI’에 <span class="hl">사전 위험 평가, 인간의 감독 보장, 투명성 확보</span> 등을 의무화</p><small>인공지능 발전과 신뢰 기반 조성 등에 관한 법률</small></div>
+    <div class="lw-us note"><b>미국</b><p>연방 차원의 포괄적 AI 법률은 아직 없음 · <span class="mono">2023</span>년 바이든 대통령이 서명한 AI 행정명령으로 안전성 테스트와 투명성 기준을 마련</p></div>
+  </div>
+  <p class="lw-bal">가장 어려운 점은 <b>혁신</b>과 <b>안전</b> 사이의 균형. AI가 스스로의 판단을 설명할 수 있어야 규제 기관도 기업도 사용자도 그 판단을 <span class="hl">검증하고 신뢰</span>할 수 있습니다.</p>
+</section>
+
+<!-- 15 일리야 수츠케버 -->
+<section class="slide" id="ilya" data-title="일리야 수츠케버">
+  <p class="kicker">인물 탐구 <b>일리야 수츠케버</b> 불을 훔친 뒤 안전장치를 만들러 간 남자</p>
+  <img class="ill il-por" src="img/por_sutskever.webp" alt="일리야 수츠케버를 그린 손그림 초상">
+  <h2 class="il-name">일리야<br>수츠케버</h2>
+  <p class="il-en mono">Ilya Sutskever · 1986 ~</p>
+  <svg class="il-line" viewBox="0 0 1240 120" aria-hidden="true"></svg>
+  <div class="il-c c0"><b class="mono">1986</b><p>소련 고리키(현 니즈니노브고로드)에서 태어나 다섯 살에 이스라엘로, 열여섯 살에 캐나다로</p></div>
+  <div class="il-c c1"><b class="mono">2012</b><p>토론토 대학교, 스승 <b>제프리 힌튼</b>과 함께 <span class="hl">알렉스넷</span>. 엔비디아 GPU 두 장으로 이미지 인식 대회 압도적 우승</p><small>4장의 힌튼 · 10장 멀티모달의 출발점</small></div>
+  <div class="il-c c2"><b class="mono">2015</b><p>오픈AI 공동 창립, 수석 과학자. 그가 주도한 <span class="hl">GPT-4</span>가 생성형 AI 열풍을 일으키다</p><small>시퀀스-투-시퀀스 → 9장·7장 · <span class="nb">GPT-4 → 13장</span></small></div>
+  <div class="il-c c3"><b class="mono">2023.11</b><p>이사회에서 샘 올트먼 CEO의 해임을 주도. 올트먼은 <b>닷새 만에</b> 복귀</p><small>AI 개발 속도와 안전성 사이의 갈등</small></div>
+  <div class="il-c c4"><b class="mono">2024</b><p>5월 회사를 떠나고, 한 달 뒤 <span class="hl">세이프 슈퍼인텔리전스</span><span class="mono">SSI</span> 설립. 상용 제품 없이 목표는 단 하나, ‘안전한 초지능’</p><small>설립 1년도 되지 않아 기업 가치 43조 원 이상</small></div>
+  <img class="ill il-fire" src="img/fire.webp" alt="모닥불 둘레에 벽돌을 한 장씩 쌓아 낮은 벽을 두르는 사람">
+  <blockquote class="il-q note"><span>“2010년대는 스케일링의 시대였다면, 이제 우리는 다시 <b>경이와 발견의 시대</b>로 돌아왔다.”</span><small>— 2024년 로이터와의 인터뷰</small></blockquote>
+  <p class="hand il-hand">불을 건넨 사람이,<br>이제 방화벽을 쌓는다</p>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="14장을 덮으며">
+  <p class="kicker">14장을 덮으며 — PART 3의 마지막 쪽지</p>
+  <h2 class="en-title">이유를 설명하지 못하는 AI에게,<br>생명과 재산을 <em>맡길</em> 수 있을까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>정확하면 맡긴다</b><span>결과가 맞으면 이유는 몰라도</span></button>
+    <button class="vb" data-v="1"><b>설명해야 맡긴다</b><span>‘왜?’에 답할 수 있어야</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>블랙박스</b>더 똑똑해질수록 더 설명하기 어려워진다. 정확도와 설명 가능성의 트레이드오프.</div>
+    <div class="note"><b>세 가지 열쇠</b>처음부터 투명하게, 나중에 바꿔 보며, 내부 회로를 직접 — 블랙박스를 여는 방법.</div>
+    <div class="note"><b>검증하고 설명하라</b>‘왜?’라고 물을 권리가 법이 되고, 설명은 AI 성장의 안전장치가 됐다.</div>
+  </div>
+  <a class="next-note note" href="../"><small>PART 3 끝</small><b>보고 듣고 추론하며, AI는 스스로 답을 찾기 시작했다 — 세 번째 묶음을 덮습니다</b><span class="mono">목록으로 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch14.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
