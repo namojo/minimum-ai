@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12장. AI야, 천천히 생각해봐 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 12장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 연습장에 23 × 47을 한 줄씩 적어 보고, “단계별로 생각해봐” 한 문장을 붙여 답을 바꾸고, 끊어진 사슬을 고치고, 미로에서 되돌아가며 생각의 사슬을 겪어 봅니다.">
+<meta property="og:title" content="12장. AI야, 천천히 생각해봐 : 생각의 사슬로 추론하는 법">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 3 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch12.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 3</b> 보고 듣고 추론하며, AI는 스스로 답을 찾기 시작했다</p>
+  <img class="ill cv-ill" src="img/cover.webp" alt="둥근 머리의 작은 로봇이 책상에 앉아 연필로 공책에 천천히 적고 있고, 공책에서 종이 고리 사슬이 길게 흘러내려 바닥에 구불구불 놓여 있다">
+  <svg class="cv-chain" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h1 class="cv-title typed caret" data-type="AI야,\n천천히\n{생각해봐}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>12</b>장</span></div>
+  <p class="cv-sub">생각의 사슬로 추론하는 법</p>
+  <p class="hand cv-hand">사슬 끝을 잡아 끌어 보세요 →</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 곧장 점프 -->
+<section class="slide" id="jump" data-title="곧장 점프">
+  <p class="kicker">거대언어모델이 처음 등장했을 때, 사람들은 곧 한계를 발견했습니다</p>
+  <h2 class="h-l jp-title">신기할 만큼 <em>척척</em>,<br>그런데 엉뚱하게</h2>
+  <svg class="jp-svg" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="jp-need" pathLength="1" d="M560 600C640 600 640 470 730 470S820 600 910 600 1000 400 1090 400 1180 560 1270 540 1380 330 1460 330"/>
+    <g class="jp-needs"></g>
+    <path class="jp-line" pathLength="1" d="M560 600H1450"/>
+    <g class="jp-dart"><path d="M0 0L-46 -14L-38 0L-46 14Z"/><path class="tail" d="M-38 0H-96"/></g>
+  </svg>
+  <button class="jp-q" data-nodrag><small class="mono">질문</small><span class="t1">AI에게 묻는다</span><span class="t2">복잡한 수학 문제 · 논리적인 해석이 필요한 질문</span><i>눌러서 다시 던지기</i></button>
+  <div class="jp-tg ok"><b>답</b><span>척척!</span></div>
+  <div class="jp-tg right"><b>정답</b><span>여기까지 가야 하는데</span></div>
+  <div class="jp-tg bad"><b>엉뚱한 답</b><span>곧장 날아가 꽂힌 곳</span></div>
+  <p class="jp-how">질문을 받으면 학습 데이터 중 <span class="hl">가장 빠르고 직관적인 답</span>을 묶어 내놓는 방식.</p>
+  <p class="hand jp-hand">= 1차원적인 사고</p>
+</section>
+
+<!-- 03 연습장 -->
+<section class="slide" id="pad" data-title="연습장에 적어 가며">
+  <p class="kicker">생각해 보면 사람도 마찬가지입니다</p>
+  <h2 class="pd-title">“23 곱하기 47이<br><em>얼마야?</em>”</h2>
+  <div class="pd-head">
+    <svg viewBox="0 0 620 460" aria-hidden="true">
+      <path class="pd-face" pathLength="1" d="M150 440C150 380 120 350 104 318C88 286 70 250 86 232C100 216 96 196 96 180C96 92 168 40 252 40C336 40 392 104 392 184C392 250 360 290 340 330C326 360 330 400 340 440"/>
+      <path class="pd-cl" pathLength="1" d="M360 150C340 110 380 70 420 86C440 50 510 50 524 92C574 88 604 130 584 170C610 200 590 250 550 246C540 286 480 296 456 264C420 290 370 270 372 232C334 228 330 170 360 150Z"/>
+      <circle class="pd-dot" cx="356" cy="250" r="9"/><circle class="pd-dot" cx="336" cy="282" r="6"/>
+    </svg>
+    <p class="pd-buzz mono">?</p>
+  </div>
+  <p class="pd-cap">머릿속으로 <b>바로</b> 계산하기는 어렵죠.</p>
+  <div class="pd-pad note" data-nodrag>
+    <i class="pd-ring"></i>
+    <div class="pd-grid"></div>
+  </div>
+  <div class="pd-side" data-nodrag>
+    <p class="pd-lead">그런데 <b>연습장에 적어 가며</b> 풀면</p>
+    <ol class="pd-log"></ol>
+    <div class="pd-ctl"><button class="btn" data-act="write">한 줄 적기</button><button class="btn" data-act="reset">처음부터</button></div>
+    <small class="pd-src">앞의 두 줄은 책의 풀이, 나머지는 같은 방식으로 이어 간 단순 계산입니다.</small>
+  </div>
+</section>
+
+<!-- 04 생각의 사슬 -->
+<section class="slide" id="chain" data-title="생각의 사슬">
+  <p class="kicker">이런 방식으로 AI가 문제를 풀어 나가는 개념</p>
+  <h2 class="h-xl ch-title">생각의 <em>사슬</em></h2>
+  <p class="ch-en mono">Chain of Thought · <b>CoT</b></p>
+  <div class="ch-vs"><span class="q">질문</span><svg viewBox="0 0 300 60" aria-hidden="true"><path pathLength="1" d="M6 30H282M262 14L284 30L262 46"/></svg><span class="a">답</span>
+    <svg class="x" viewBox="0 0 640 120" aria-hidden="true"><path pathLength="1" d="M40 96C200 40 420 30 600 18"/></svg><small>곧장 점프하던 1차원적인 사고 대신 ↓</small></div>
+  <svg class="ch-svg" viewBox="0 0 1920 420" aria-hidden="true"></svg>
+  <p class="hand ch-hand">고리 하나 = 생각 한 단계</p>
+  <p class="ch-def">AI가 단순한 문장 생성기를 넘어,<br><span class="hl">스스로 사유하는 과정을 검토하고 교정하는 논리적 사고</span>를 갖게 된 시작이었습니다.</p>
+  <small class="ch-src">단계 1~2는 책의 풀이, 단계 3~5와 답은 같은 방식으로 이어 간 단순 계산입니다.</small>
+</section>
+
+<!-- 05 추론의 벽 -->
+<section class="slide" id="wall" data-title="추론의 벽">
+  <p class="kicker">2022년 · 구글 리서치의 제이슨 웨이와 연구진, 추론의 벽에 부딪히다</p>
+  <h2 class="h-l wl-title">키우면 <em>다</em> 될까?</h2>
+  <div class="wl" data-nodrag>
+    <svg class="wl-chart" viewBox="0 0 1080 600"></svg>
+    <div class="wl-model"><i></i><span>모델</span></div>
+  </div>
+  <p class="hand wl-hand">손잡이를 오른쪽으로 끌어<br>모델을 키워 보세요</p>
+  <div class="wl-side">
+    <div class="wl-card c1 note"><i class="mt sky"></i><b>스케일링 법칙</b>모델의 크기를 키우거나 학습량을 늘리면 성능이 오른다 — <span class="hl">만병통치약</span>처럼 쓰였습니다.</div>
+    <div class="wl-card c2"><b>그런데</b>아무리 모델이 커져도 <span class="hl">복잡한 산술, 상식, 기호 추론</span>에서는 성능 향상이 정체되고 있었습니다.</div>
+    <div class="wl-card c3"><b>놀라운 실험 결과</b>단순히 정답만을 요구하는 대신, 사람이 문제를 풀 때처럼 <span class="hl">중간 풀이 과정을 예시로</span> 보여 주자 성능이 비약적으로 상승했습니다.</div>
+  </div>
+</section>
+
+<!-- 06 빵가루 -->
+<section class="slide" id="crumbs" data-title="빵가루를 떨어뜨리듯">
+  <p class="kicker">퓨샷 프롬프트 · 몇 가지 예시를 보여 준 뒤 따라 하게 하는 방식</p>
+  <h2 class="h-l cr-title"><em>빵가루</em>를<br>떨어뜨리듯</h2>
+  <p class="cr-txt">헨젤과 그레텔이 빵가루를 떨어뜨려 길을 찾아오듯, AI에게 문제 해결에 필요한 <span class="hl">중간 추론 단계를 예시로</span> 보여 주면서 이를 따라 하게 한 것이죠.</p>
+  <img class="ill cr-ill" src="img/crumbs.webp" alt="손을 잡고 숲길을 걷는 두 아이의 뒷모습. 한 아이가 빵가루를 떨어뜨려 길 위에 점선이 남는다">
+  <svg class="cr-trail" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="cr-prompt note"><i class="mt sky"></i>
+    <small class="cr-lab mono">퓨샷 프롬프트 — 예시</small>
+    <div class="cr-ex e1"></div>
+    <div class="cr-ex e2"></div>
+    <div class="cr-ex q"></div>
+    <div class="cr-ex a"></div>
+  </div>
+  <small class="cr-src">예시 문제는 이 노트에서 만든 것입니다.</small>
+</section>
+
+<!-- 07 한 문장 실험대 -->
+<section class="slide" id="lab" data-title="단 한 문장">
+  <p class="kicker">거의 동시에 · 도쿄대학교의 타케시 코지마, 복잡한 예시 없이 단 한 문장으로</p>
+  <h2 class="lb-title">단 <em>한 문장</em>을 붙였을 뿐인데</h2>
+  <div class="lb" data-nodrag>
+    <div class="lb-modes">
+      <button class="lm on" data-m="0"><b>① 정답만 묻기</b><span>곧장 답을 요구</span></button>
+      <button class="lm" data-m="1"><b>② 풀이 예시 보여 주기</b><span>퓨샷 CoT · 웨이</span></button>
+      <button class="lm" data-m="2"><b>③ “단계별로 생각해봐”</b><span>제로샷 CoT · 코지마</span></button>
+    </div>
+    <div class="lb-prompt note"><small class="mono">프롬프트</small><div class="lb-ptext mono"></div><div class="lb-sticky">단계별로 생각해봐.</div><p class="lb-len mono"></p></div>
+    <div class="lb-prob">
+      <span>문제 크기<small>(자리 수)</small></span>
+      <button class="sz" data-s="1x1">1 × 1</button><button class="sz" data-s="2x1">2 × 1</button><button class="sz on" data-s="2x2">2 × 2</button><button class="sz" data-s="3x2">3 × 2</button>
+      <button class="btn" data-act="new">새 문제</button>
+    </div>
+    <div class="lb-out note"><i class="mt"></i><small class="mono">장난감 모델의 답</small><ol class="lb-lines mono"></ol><p class="lb-ans"></p></div>
+    <div class="lb-test">
+      <button class="btn" data-act="test">문제 20개로 시험</button>
+      <ul class="lb-bars"><li><span>①</span><u><s></s></u><b class="mono">–</b></li><li><span>②</span><u><s></s></u><b class="mono">–</b></li><li><span>③</span><u><s></s></u><b class="mono">–</b></li></ul>
+    </div>
+  </div>
+  <small class="lb-src">시연용 장난감 모델입니다 · 구구단과 어림셈만 ‘직관’으로 알고, 단계별로 풀 때는 한 번에 한 자리씩 계산한다고 정했습니다. 실제 AI의 성능 수치가 아닙니다.</small>
+</section>
+
+<!-- 08 세 가지 이유 -->
+<section class="slide" id="why" data-title="세 가지 이유">
+  <p class="kicker">AI에게 생각의 사슬이 필요한 세 가지 이유</p>
+  <h2 class="wy-title">왜 <em>사슬</em>이어야 할까</h2>
+  <div class="wy-tabs" data-nodrag>
+    <button class="wt on" data-r="0"><i class="mono">1</i><b>복잡한 문제의 파편화</b><p>여러 원인과 결과를 추적하거나 근거 자료가 복잡하게 얽혀 있을 때, AI는 추론 과정에서 사실을 놓치거나 환각 현상을 일으킵니다. 그래서 <span class="hl">중간 단계를 출력하고 저장해서, 이전 출력을 다음 추론의 근거로</span> 활용합니다.</p></button>
+    <button class="wt" data-r="1"><i class="mono">2</i><b>환각 현상의 억제</b><p>AI가 <span class="hl">곧장 결론으로 점프할 때</span> 가장 많은 오류가 발생합니다. 단계를 하나씩 밟으면 논리의 비약이 생기는 지점을 스스로 발견하거나, 전제가 잘못되었을 때 수정할 기회를 얻습니다.</p></button>
+    <button class="wt" data-r="2"><i class="mono">3</i><b>설명 가능성의 확보</b><p>AI가 왜 그런 결론에 도달했는지, 그 과정이 투명해야 합니다. <span class="hl">이유를 설명할 수 있어야 신뢰성이 높아지고</span>, 이는 AI를 실제로 활용하는 데 핵심적인 요소입니다.</p></button>
+  </div>
+  <div class="wy" data-nodrag>
+    <svg class="wy-svg" viewBox="0 0 1100 800"></svg>
+    <div class="wy-links"></div>
+    <div class="wy-ans"><small>답</small><b class="mono"></b><span></span></div>
+    <div class="wy-box"><b class="mono">?</b><span>곧장 점프한 답</span><em class="mono">1,000</em><small>왜 이 답인지 아무것도 남지 않았다</small></div>
+  </div>
+  <p class="wy-msg"></p>
+  <div class="wy-ctl" data-nodrag><button class="btn" data-act="slip">다른 실수 만들기</button></div>
+  <small class="wy-src">23 × 47 풀이는 단순 계산, 고리 속 실수는 시연용으로 넣은 것입니다.</small>
+</section>
+
+<!-- 09 숲 -->
+<section class="slide" id="forest" data-title="사슬을 넘어 숲을">
+  <p class="kicker">CoT 이후의 추론 기법들 · 선형적인 사슬에서 입체적인 구조로</p>
+  <h2 class="fr-title">사슬을 넘어 <em>숲</em>을 보다</h2>
+  <svg class="fr-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="fr-root note"><small class="mono">CoT</small><b>생각의 사슬</b><span>하나의 경로만 따라가는<br>선형적인 사슬</span></div>
+  <div class="fr-list" data-nodrag>
+    <button class="fk on" data-k="tot"><b>사고의 나무</b><span class="mono">Tree of Thoughts · ToT</span></button>
+    <button class="fk" data-k="got"><b>사고의 그래프</b><span class="mono">Graph of Thoughts · GoT</span></button>
+    <button class="fk" data-k="sc"><b>자기 일관성</b><span class="mono">Self-Consistency</span></button>
+    <button class="fk" data-k="react"><b>ReAct</b><span class="mono">Reason + Act</span></button>
+    <button class="fk" data-k="l2m"><b>점진적 해결 프롬프트</b><span class="mono">Least-to-Most Prompting</span></button>
+  </div>
+  <div class="fr-card note">
+    <h3 class="fr-h"></h3>
+    <p class="fr-d"></p>
+    <svg class="fr-dia" viewBox="0 0 760 300" aria-hidden="true"></svg>
+    <small class="fr-x"></small>
+  </div>
+  <p class="fr-foot">여러 추론 방법들이 <span class="hl">질문의 유형에 따라 선택되고</span>, 다양하게 활용됩니다.</p>
+</section>
+
+<!-- 10 자기 일관성 -->
+<section class="slide" id="selfc" data-title="다수결의 원칙">
+  <p class="kicker">자기 일관성 Self-Consistency · 같은 문제에 CoT를 여러 번</p>
+  <h2 class="sc-title">여러 번 풀고,<br><em>다수결</em>로</h2>
+  <p class="sc-lead">동일한 문제에 대해 여러 번의 CoT를 수행한 뒤, <span class="hl">가장 빈번하게 나오는 답</span>을 선택합니다. 개별 사슬의 오류를 다수결로 상쇄하는 방식입니다.</p>
+  <div class="sc" data-nodrag>
+    <div class="sc-ctl"><span>사슬 수</span><button class="sn" data-n="1">1</button><button class="sn" data-n="3">3</button><button class="sn on" data-n="5">5</button><button class="sn" data-n="9">9</button><button class="btn" data-act="run">다시 풀기</button></div>
+    <p class="sc-prob mono"></p>
+    <div class="sc-runs"></div>
+    <div class="sc-tally"><h3>나온 답 세기</h3><ul></ul><p class="sc-verdict"></p></div>
+    <div class="sc-test"><button class="btn" data-act="test">문제 200개로 비교</button><ul class="sc-bars"><li><span>사슬 하나</span><u><s></s></u><b class="mono">–</b></li><li><span class="mj">사슬 5개 다수결</span><u><s></s></u><b class="mono">–</b></li></ul></div>
+  </div>
+  <img class="ill sc-ill" src="img/ballot.webp" alt="투명한 투표함에 접은 종이쪽지들이 떨어져 들어간다">
+  <small class="sc-src">시연용 장난감 모델 · 한 단계를 계산할 때마다 15% 확률로 실수한다고 정했습니다(구구단을 한 줄 더 세거나, 올린 수를 빠뜨리거나). 실수는 매번 다른 곳에서 일어납니다.</small>
+</section>
+
+<!-- 11 두 연구자 -->
+<section class="slide" id="duo" data-title="두 연구자">
+  <p class="kicker">1일 1AI · 제이슨 웨이와 타케시 코지마 : CoT를 발견한 두 연구자</p>
+  <h2 class="du-title">거의 같은 시기, <em>독립적으로</em></h2>
+  <svg class="du-line" viewBox="0 0 1920 200" aria-hidden="true"></svg>
+  <div class="du-card w note"><i class="mt sky"></i>
+    <small class="mono">2022년 1월</small>
+    <b>제이슨 웨이 <i class="mono">Jason Wei</i></b>
+    <span class="du-org">구글 브레인(현 구글 딥마인드) 연구원</span>
+    <p class="du-paper">〈생각의 사슬 프롬프팅은 대규모 언어 모델의 추론 능력을 이끌어낸다〉</p>
+    <p><span class="tag">퓨샷 CoT</span> 중간 풀이 과정이 포함된 예시를 몇 개 보여 준 뒤 비슷한 문제를 풀게 했습니다. 단순히 모델 크기를 키우는 것보다 <span class="hl">수학·상식 추론에서 훨씬 큰 성능 향상</span>.</p>
+  </div>
+  <div class="du-card k note"><i class="mt"></i>
+    <small class="mono">2022년 5월</small>
+    <b>타케시 코지마 <i class="mono">Takeshi Kojima</i></b>
+    <span class="du-org">도쿄대학교 연구자</span>
+    <p class="du-paper">〈대규모 언어 모델은 제로샷 추론기이다〉</p>
+    <p><span class="tag">제로샷 CoT</span> 복잡한 예시를 준비할 필요 없이, 프롬프트 끝에 <span class="hl">“단계별로 생각해봐” 한 문장만</span> 추가해도 추론 능력이 극적으로 향상됩니다.</p>
+  </div>
+  <div class="du-scale" data-nodrag>
+    <svg viewBox="0 0 760 340"></svg>
+    <p class="du-cap">한 줄짜리 문장이 <b>수십억 달러 규모의 모델 확장</b>보다 <span class="hl">특정 과제에서</span> 더 큰 효과를 낸다 — AI 연구 커뮤니티에 큰 반향을 일으켰습니다.</p>
+  </div>
+  <div class="du-lesson note"><i class="mt sky"></i><b>두 연구의 공통된 시사점</b>AI의 잠재 능력은 모델 내부에 이미 존재하고, <span class="hl">올바른 ‘질문 방식’이 그 능력을 이끌어낸다</span>. 8장에서 프롬프트를 ‘잠재된 지능을 깨우는 트리거’라고 했던 이야기와 정확히 맞닿아 있습니다. 두 발견 덕분에 ‘프롬프트 엔지니어링’이라는 새로운 분야가 열리기도 했습니다.</div>
+</section>
+
+<!-- 12 사고의 나무 -->
+<section class="slide" id="maze" data-title="사고의 나무">
+  <p class="kicker">1일 1AI · 사고의 나무 Tree of Thoughts · 2023년 프린스턴 대학교 야오 순유 등</p>
+  <h2 class="mz-title">막다른 길이면 <em>되돌아간다</em></h2>
+  <div class="mz" data-nodrag>
+    <svg class="mz-board" viewBox="0 0 880 560"></svg>
+    <div class="mz-side">
+      <p class="mz-cmp"><b>CoT</b>가 ‘한 줄로 된 메모’라면,<br><b class="o">ToT</b>는 ‘마인드맵’에 가깝습니다.</p>
+      <div class="mz-btns"><button class="btn" data-act="cot">한 갈래로만 · CoT</button><button class="btn" data-act="tot">여러 갈래 + 되돌아가기 · ToT</button><button class="btn" data-act="new">새 미로</button></div>
+      <p class="mz-stat"><span>지나간 칸 <b class="mono">0</b></span><span>막다른 길 <b class="mono">0</b>번</span></p>
+      <p class="mz-msg"></p>
+    </div>
+  </div>
+  <img class="ill mz-ill" src="img/chess.webp" alt="체스판 위 나이트를 들어 올리려는 손과, 나이트에서 여러 칸으로 뻗은 점선 화살표">
+  <p class="hand mz-hand">‘이 수를 두면 상대가 이렇게,<br>그러면 나는 이렇게…’</p>
+  <small class="mz-src">미로는 매번 새로 만드는 시연용입니다. 갈림길에서는 출구에 가까워 보이는 쪽부터 고릅니다.</small>
+</section>
+
+<!-- 13 사고의 그래프 -->
+<section class="slide" id="graph" data-title="사고의 그래프">
+  <p class="kicker">1일 1AI · 사고의 그래프 Graph of Thoughts · 2023년 ETH 취리히 연구진</p>
+  <h2 class="gr-title">따로 가던 생각이 <em>합쳐진다</em></h2>
+  <p class="gr-lead">나무 구조에서는 가지들이 서로 만나지 않지만, 그래프 구조에서는 <span class="hl">서로 다른 사고의 줄기가 합쳐지거나 순환</span>할 수 있습니다.</p>
+  <div class="gr" data-nodrag>
+    <svg class="gr-svg" viewBox="0 0 1920 1080"></svg>
+    <div class="gr-start"><small class="mono">문제</small><b>여행 계획 짜기</b></div>
+    <div class="gr-lane l1"><b class="lane">‘예산’ 줄기</b><div class="chips"></div><p class="out"></p></div>
+    <div class="gr-lane l2"><b class="lane">‘날씨’ 줄기</b><div class="chips"></div><p class="out"></p></div>
+    <div class="gr-merge"><small class="mono">합치기</small><b></b><span></span></div>
+    <div class="gr-ctl">
+      <label class="gr-budget"><span>예산 <b class="mono">30</b>만 원</span><input type="range" min="15" max="50" step="1" value="30"></label>
+      <div class="gr-wx"><span>주말 예보</span><button class="wx on" data-w="sun">맑음</button><button class="wx" data-w="rain">비</button></div>
+    </div>
+  </div>
+  <img class="ill gr-ill" src="img/travel.webp" alt="옷이 담긴 여행 가방, 점선 경로가 그려진 지도, 접힌 우산과 동전 지갑">
+  <small class="gr-src">여행지·비용·날씨 규칙은 시연용으로 지어낸 값입니다.</small>
+</section>
+
+<!-- 14 닫는 질문 -->
+<section class="slide" id="end" data-title="12장을 덮으며">
+  <p class="kicker">12장을 덮으며 — AI의 사고 방식은 점점 인간을 닮아 간다</p>
+  <h2 class="end-title">복잡한 결정 앞에서, <em>당신은?</em></h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>여러 시나리오를<br>동시에 고려한다</b></button>
+    <button class="vb" data-v="1"><b>다른 사람의<br>의견을 종합한다</b></button>
+    <button class="vb" data-v="2"><b>때로는 처음부터<br>다시 생각한다</b></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>천천히, 한 단계씩</b>곧장 결론으로 점프하지 않고 중간 단계를 적어 가며 푼다 — 생각의 사슬(CoT).</div>
+    <i class="lk"></i><div class="note"><b>예시 몇 개, 혹은 한 문장</b><span class="mono">2022</span> 웨이의 퓨샷 CoT와 코지마의 “단계별로 생각해봐”(제로샷 CoT).</div>
+    <i class="lk"></i><div class="note"><b>사슬을 넘어 숲으로</b>사고의 나무·그래프, 자기 일관성, ReAct, 점진적 해결 프롬프트.</div>
+  </div>
+  <a class="next-note" href="../ch13/"><small>다음 쪽지 · 13장</small><b>AI를 나만의 전문가로 만드는 법 : 파인튜닝의 원리와 가능성</b><span class="mono">13장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch12.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

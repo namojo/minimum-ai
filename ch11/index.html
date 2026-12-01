@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11장. AI도 도서관이 필요하다 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 11장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 이 장의 본문을 서고에 꽂아 두고, 디지털 사서에게 질문을 던져 자료를 찾아오게 하고, 청킹·맥락 검색·리랭킹을 손으로 겪어 봅니다.">
+<meta property="og:title" content="11장. AI도 도서관이 필요하다 : RAG, 기억의 한계를 넘어서는 법">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 3 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch11.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 3</b> 보고 듣고 추론하며, AI는 스스로 답을 찾기 시작했다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="높은 서가에 기대 놓은 사다리 꼭대기에 앉아 펼친 책을 들여다보는 앵무새"></div>
+  <h1 class="cv-title typed caret" data-type="AI도\n{도서관}이\n필요하다"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>11</b>장</span></div>
+  <p class="cv-sub">RAG, 기억의 한계를 넘어서는 법</p>
+  <svg class="cv-shelf" viewBox="0 0 760 150" data-nodrag aria-hidden="true"></svg>
+  <p class="hand cv-hand">책등을 건드려 보세요 →</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>화면의 장치는 직접 만질 수 있습니다 · 이 장의 본문이 서고에 꽂혀 있습니다</small></div>
+</section>
+
+<!-- 02 앵무새의 약점 -->
+<section class="slide" id="parrot" data-title="앵무새의 약점">
+  <p class="kicker">똑똑한 앵무새에게도 치명적인 약점이 있습니다</p>
+  <img class="ill pa-ill" src="img/parrot.webp" alt="타자기 앞에 앉아 자신만만하게 타자를 치는 앵무새, 종이가 소용돌이치며 날아오른다">
+  <div class="pa-tags">
+    <p class="pa-tag t1"><span class="hl">기억의 유통기한</span></p>
+    <p class="pa-tag t2"><span class="hl">지식의 한계</span></p>
+  </div>
+  <h2 class="h-l pa-title">학습된 데이터 밖의 세상에선<br><em>태연하게</em> 소설을 쓴다</h2>
+  <p class="hand pa-hand">아무리 화려하게<br>말을 흉내 내도</p>
+  <div class="rag">
+    <p class="rag-lead">이 앵무새에게 <b>‘진실의 이정표’</b>를 세워 주는 핵심 기술</p>
+    <div class="rag-row">
+      <div class="rg-l"><b class="mono">R</b><span class="mono">etrieval</span><i>검색</i></div>
+      <div class="rg-l"><b class="mono">A</b><span class="mono">ugmented</span><i>증강</i></div>
+      <div class="rg-l"><b class="mono">G</b><span class="mono">eneration</span><i>생성</i></div>
+    </div>
+    <p class="rag-ko">검색으로 <span class="hl">보강해서</span> 답을 만든다 — <b>검색 증강 생성</b></p>
+  </div>
+</section>
+
+<!-- 03 암기의 한계 -->
+<section class="slide" id="cram" data-title="암기의 한계">
+  <p class="kicker">암기의 한계 · 천재에게도 도서관이 필요한 이유</p>
+  <h2 class="h-l cr-title">모든 수험 서적을<br><em>통째로</em> 외운다면</h2>
+  <img class="ill cr-ill" src="img/student.webp" alt="양옆으로 높이 쌓인 수험 서적 더미에 파묻혀 머리를 감싸 쥐고 책을 외우는 학생">
+  <div class="cr-def note"><i class="mt sky"></i><b>파인튜닝 <span class="mono">Fine-Tuning</span></b>일명 ‘미세 조정’. AI 모델에 새로운 지식을 <span class="hl">추가 학습</span>시켜 전문성을 높이는 방식입니다.</div>
+  <p class="cr-like">한 명의 수험생에게 세상의 모든 수험 서적을 암기시키는 과정과 비슷합니다.</p>
+  <p class="cr-but">그러나 인간의 뇌가 그러하듯, AI의 암기력에도 <b>치명적인 구멍</b>이 있습니다.</p>
+  <div class="holes">
+    <div class="hole h1"><i></i><small>첫째</small><b>지식의 절벽</b></div>
+    <div class="hole h2"><i></i><small>둘째</small><b>기억의 왜곡</b></div>
+    <div class="hole h3"><i></i><small>셋째</small><b>비용</b></div>
+  </div>
+  <p class="hand cr-hand">구멍 난 암기 노트 →</p>
+</section>
+
+<!-- 04 지식의 절벽 -->
+<section class="slide" id="cliff" data-title="지식의 절벽">
+  <p class="kicker">첫째 구멍 · 지식의 절벽</p>
+  <h2 class="h-l cf-title">학습이 끝난 순간,<br>시계가 <em>멈춥니다</em></h2>
+  <div class="cf" data-nodrag>
+    <svg class="cf-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div class="cf-clock c-ai"><svg viewBox="0 0 200 200"><circle class="fc" cx="100" cy="100" r="84"/><g class="tk"></g><line class="hh" x1="100" y1="100" x2="100" y2="58"/><line class="mh" x1="100" y1="100" x2="100" y2="34"/><circle class="pin" cx="100" cy="100" r="7"/></svg><b>AI의 시계</b><span class="mono">멈춤</span></div>
+    <div class="cf-clock c-world"><svg viewBox="0 0 200 200"><circle class="fc" cx="100" cy="100" r="84"/><g class="tk"></g><line class="hh" x1="100" y1="100" x2="100" y2="58"/><line class="mh" x1="100" y1="100" x2="100" y2="34"/><circle class="pin" cx="100" cy="100" r="7"/></svg><b>세상의 시계</b><span class="mono">흐름</span></div>
+    <button class="cf-knob" aria-label="오늘을 끌어 옮기기"><span>오늘</span></button>
+    <div class="cf-ask note"><small>사용자</small><b>오늘 일어난 뉴스를 알려 줘</b></div>
+    <div class="cf-ans"><small>AI</small><p class="cf-a0">학습이 끝난 바로 그날까지는 알고 있습니다. ‘오늘’ 손잡이를 오른쪽으로 끌어 보세요.</p><svg class="cf-scrib" viewBox="0 0 520 120" aria-hidden="true"></svg></div>
+    <p class="cf-gap"><span>학습 뒤에 생긴 일</span><b class="mono">0</b><i>건</i><small>시연용 · 점 하나가 새 소식 하나</small></p>
+  </div>
+  <p class="cf-foot">학습이 끝나면, AI는 새로운 지식을 <span class="hl">습득할 수 있는 방법이 없습니다</span>. 오늘 일어난 뉴스를 물으면 과거의 지식으로 소설을 쓰기 시작하죠.</p>
+</section>
+
+<!-- 05 기억의 왜곡 -->
+<section class="slide" id="middle" data-title="기억의 왜곡">
+  <p class="kicker">둘째 구멍 · 기억의 왜곡</p>
+  <h2 class="md-title">앞과 뒤는 또렷한데,<br><em>중간</em>은 대충</h2>
+  <p class="md-lead">너무 많은 것을 억지로 외우다 보니, 서로 다른 정보가 머릿속에서 <span class="hl">엉켜 버립니다</span>.</p>
+  <div class="md" data-nodrag>
+    <svg class="md-curve" viewBox="0 0 1680 300" aria-hidden="true"></svg>
+    <div class="md-strip"></div>
+    <div class="md-ctl">
+      <span>AI가 한 번에 읽는 정보의 양</span>
+      <input class="md-n" type="range" min="3" max="15" step="1" value="7" aria-label="정보의 양">
+      <b class="mono md-nv">7</b><i>덩어리</i>
+    </div>
+    <div class="md-read"><small>주황 카드 = 정작 중요한 내용</small><b class="md-rv">또렷하게 기억</b><span class="md-bar"><s></s></span></div>
+  </div>
+  <p class="hand md-hand">주황 카드를 끌어 옮겨 보세요</p>
+  <small class="md-src">개념도 · 곡선은 본문의 설명(정보가 많아질수록 앞·뒤는 잘 기억하고 중간은 대충 넘긴다)을 그린 것으로, 실측값이 아닙니다.</small>
+</section>
+
+<!-- 06 비용 -->
+<section class="slide" id="cost" data-title="비용">
+  <p class="kicker">셋째 구멍 · 비용</p>
+  <h2 class="h-l co-title">새 소식이 올 때마다<br>다시 <em>외운다면</em></h2>
+  <p class="co-big"><span>보통 한 번의 파인튜닝에</span><b>수십만 달러</b><small>가 들기도 합니다</small></p>
+  <p class="co-txt">기업들이 최신 정보를 파인튜닝에 반영하려면 <span class="hl">막대한 비용과 시간</span>이 필요합니다.</p>
+  <div class="co-act" data-nodrag><button class="btn" data-act="tune">새 소식 반영하기 · 파인튜닝 1회</button><button class="btn" data-act="clear">영수증 비우기</button></div>
+  <div class="receipt" data-nodrag>
+    <div class="rc-head"><b>파인튜닝 영수증</b><span class="mono">RECEIPT</span></div>
+    <ol class="rc-lines mono"></ol>
+    <p class="rc-sum mono"><span>합계</span><b>0회</b></p>
+    <small class="rc-src">시연용 영수증 · 1회 금액은 본문의 ‘수십만 달러’를 그대로 적었습니다</small>
+  </div>
+  <div class="co-rag note"><i class="mt sky"></i><b>RAG는 모델에 넣지 않는다</b>RAG의 외부 정보 활용은 모델에 직접 데이터를 넣기보다, <span class="hl">데이터베이스의 정보를 활용</span>한다는 거예요.</div>
+  <p class="hand co-hand">또? 또!</p>
+</section>
+
+<!-- 07 폐쇄형에서 개방형으로 -->
+<section class="slide" id="open" data-title="개방형 지능">
+  <p class="kicker">공학자들이 떠올린 중요한 아이디어</p>
+  <div class="op-half op-l">
+    <svg class="op-head" viewBox="0 0 520 520" aria-hidden="true">
+      <path class="hd" pathLength="1" d="M300 470V400C360 396 392 372 396 330L432 318C440 312 438 302 432 294L406 250C414 150 350 70 246 70C150 70 86 140 86 236C86 302 114 344 150 370V470"/>
+      <g class="bk"></g>
+      <g class="lk"><rect x="214" y="250" width="70" height="56" rx="8"/><path d="M228 250V230A21 21 0 0 1 270 230V250"/></g>
+    </svg>
+    <h3>폐쇄형 지능</h3><p>모든 것을 머릿속에 가둔다</p>
+  </div>
+  <svg class="op-arrow" viewBox="0 0 240 120" aria-hidden="true"><path pathLength="1" d="M10 70C70 20 150 20 214 64M188 40L218 66L184 84"/></svg>
+  <div class="op-half op-r">
+    <div class="print op-print"><img class="ill" src="img/library.webp" alt="책상에 앉은 학자에게 높은 서가에서 책을 골라 건네는 사서"></div>
+    <h3><em>개방형</em> 지능</h3><p>필요할 때 올바른 정보를 찾아낸다</p>
+  </div>
+  <blockquote class="op-q">천재 학자에게 세상의 모든 것을 외우라고 강요할 것이 아니라, <span class="hl">최신식 도서관과 유능한 사서</span>를 붙여 주는 것이 현명하다.</blockquote>
+  <p class="op-rag"><span>그 전환이 바로</span><b class="mono">RAG</b><span>방식입니다</span></p>
+</section>
+
+<!-- 08 리트리버 -->
+<section class="slide" id="retriever" data-title="리트리버">
+  <p class="kicker">리트리버가 사냥감을 물어오듯 · Retrieval의 원리</p>
+  <img class="ill rt-ill" src="img/retriever.webp" alt="두꺼운 책 한 권을 입에 물고 신나게 걸어오는 골든 리트리버">
+  <div class="rt-words mono">
+    <p class="rw w1"><span class="same">Retrie</span><span class="tail">ver</span><small>골든 리트리버</small></p>
+    <p class="rw w2"><span class="same">Retrie</span><span class="tail">val</span><small>RAG의 R · 검색</small></p>
+  </div>
+  <p class="rt-same">같은 어원 — <b>‘되찾아오다’, ‘가져오다’</b></p>
+  <p class="rt-def">컴퓨터공학에서는 방대한 데이터의 우주 속에서 사용자의 질문과 <span class="hl">가장 맥락이 맞닿아 있는</span> ‘단 하나의 지식’을 정교하게 추출해 내는 탐색의 기술을 뜻합니다.</p>
+  <div class="rt-card note"><i class="mt"></i><small>물어 온 것</small><b>단 하나의 지식</b></div>
+  <p class="hand rt-hand">물어 와!</p>
+</section>
+
+<!-- 09 디지털 사서 -->
+<section class="slide" id="librarian" data-title="디지털 사서">
+  <p class="kicker">이 장의 본문을 서고에 그대로 꽂았습니다 · 직접 물어보세요</p>
+  <h2 class="lb-title">사서를 <em>서고</em>로 보낸다</h2>
+  <div class="lb" data-nodrag>
+    <div class="lb-ask">
+      <label class="lb-in"><span class="mono">?</span><input type="text" maxlength="40" placeholder="이 장에 대해 무엇이든 물어보세요" aria-label="질문"><button class="btn" data-act="go">찾기</button></label>
+      <div class="lb-chips"></div>
+    </div>
+    <div class="lb-shelf"><div class="lb-books"></div><p class="lb-cap"><b>서고</b> · 이 책 11장 본문을 주제 단위로 나눈 <span class="mono lb-n">16</span>칸 (68~73쪽)</p></div>
+    <svg class="lb-fly" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div class="lb-desk">
+      <div class="lb-picked"></div>
+      <div class="lb-ans"><small class="lb-who">AI의 답</small><div class="lb-text">질문을 고르거나 직접 써서 <b>찾기</b>를 누르세요. 사서가 서고에서 가장 관련 있는 칸을 가져옵니다.</div></div>
+      <label class="lb-nolib"><input type="checkbox"> 서고 없이, 기억으로만 답하게 하기</label>
+    </div>
+  </div>
+  <small class="lb-src">시연용 · 서가 고르기는 질문과 각 칸의 글자 조각(두 글자씩)이 얼마나 겹치는지를 실제로 계산합니다. 답은 찾아온 문장을 그대로 붙여 보여 주며, 실제 AI는 이 자료를 곁눈질하며 문장을 새로 씁니다.</small>
+</section>
+
+<!-- 10 청킹 -->
+<section class="slide" id="chunk" data-title="청킹">
+  <p class="kicker">사서가 엉뚱한 책을 가져오면 안 된다 · ① 청킹</p>
+  <img class="ill ck-ill" src="img/pineapple.webp" alt="도마 위에 통째로 놓인 파인애플 하나와 한입 크기로 썬 조각들">
+  <h2 class="ck-title">파인애플을<br><em>한입 크기</em>로</h2>
+  <p class="ck-lead">파인애플을 껍질째 통으로 삼킬 수는 없듯, 방대한 정보를 의미 있는 단위로 쪼갭니다. 이 조각이 <b class="mono">청크 Chunk</b>, 쪼개는 일이 <b class="mono">청킹 Chunking</b>.</p>
+  <div class="ck" data-nodrag>
+    <div class="ck-tabs"><button class="ct on" data-m="char"><b>글자 수로 싹둑</b><span>정해진 길이마다 자른다</span></button><button class="ct" data-m="para"><b>문단·주제 단위</b><span>맥락이 온전하도록 나눈다</span></button></div>
+    <div class="ck-size"><span>조각 크기</span><input class="ck-r" type="range" min="20" max="640" step="10" value="60" aria-label="조각 크기"><b class="mono ck-sv">60자</b></div>
+    <p class="ck-q"><small>질문</small> 파인튜닝 한 번에 드는 비용은?</p>
+    <div class="ck-text"></div>
+    <div class="ck-meter">
+      <p class="m1"><small>찾아온 조각</small><b class="mono ck-cnt">—</b></p>
+      <p class="m2"><small>답 문장이 온전한가</small><b class="ck-whole">—</b></p>
+      <p class="m3"><small>조각 속 답의 비율</small><b class="mono ck-dense">—</b><i><s></s></i></p>
+    </div>
+    <p class="ck-msg"></p>
+  </div>
+  <small class="ck-src">글은 본문 68~69쪽 ‘암기의 한계’ 대목 · 조각 고르기는 질문과의 글자 조각 겹침을 실제로 계산합니다(시연용)</small>
+</section>
+
+<!-- 11 맥락 기반 검색 -->
+<section class="slide" id="intent" data-title="맥락 기반 검색">
+  <p class="kicker">② 맥락 기반 검색 · 단어 너머의 의도를 읽는 법</p>
+  <h2 class="in-title">‘배가 고프다’는<br><em>어느 쪽</em>일까</h2>
+  <div class="in" data-nodrag>
+    <div class="in-qs"></div>
+    <div class="in-col c-kw"><h3>단어의 일치 <small>전통적인 검색</small></h3><ol></ol></div>
+    <div class="in-col c-mn"><h3>단어 뒤의 의도 <small>RAG의 검색</small></h3><ol></ol></div>
+  </div>
+  <p class="in-foot">기술적으로는 텍스트를 고차원적인 의미 공간(임베딩)으로 옮겨 사이의 거리를 계산하는 방식과 유사합니다. 낱말뿐 아니라 문장, 문단, 문서 전체를 하나의 <span class="hl">‘의미 덩어리’</span>로 묶어 거리를 잽니다.</p>
+  <p class="hand in-hand">신체적 허기?<br>정서적 갈증?</p>
+  <small class="in-src">시연용 · 여섯 권의 책과 ‘의미 사전’(낱말마다 여섯 가지 뜻의 무게를 손으로 매김)은 지어낸 예입니다. 두 방식의 순위는 실제로 계산합니다.</small>
+</section>
+
+<!-- 12 리랭킹 -->
+<section class="slide" id="rerank" data-title="리랭킹">
+  <p class="kicker">③ 리랭킹 Re-Ranking · 마지막까지 검토하는 편집자의 매서운 눈</p>
+  <h2 class="h-l rr-title">제목만 <em>비슷한</em> 책은<br>걸러 낸다</h2>
+  <img class="ill rr-ill" src="img/editor.webp" alt="돋보기와 빨간 펜을 쥔 손이 원고 더미를 꼼꼼히 살핀다">
+  <div class="rr" data-nodrag>
+    <p class="rr-q"><small>질문</small><b>파인튜닝 한 번에 비용이 얼마나 들까?</b></p>
+    <div class="rr-cards"></div>
+    <div class="rr-ctl"><button class="btn" data-act="review">편집자 검토 시작</button><button class="btn" data-act="reset">처음 순서로</button></div>
+    <p class="rr-msg">사서가 <b>제목</b>이 질문과 닮은 순서대로 네 칸을 가져왔습니다. 그런데 정말 답이 들어 있을까요?</p>
+  </div>
+  <p class="rr-ask"><span class="hl">‘이 문서가 정말 사용자의 궁금증을 해결해 줄 수 있는가?’</span></p>
+  <small class="rr-src">시연용 · 네 칸은 이 장의 본문입니다. 처음 순서는 제목만, 검토 순서는 본문 전체와 질문의 글자 조각 겹침으로 실제로 계산합니다.</small>
+</section>
+
+<!-- 13 환각 -->
+<section class="slide" id="halluc" data-title="환각">
+  <p class="kicker">1일 1AI · 환각 현상 : AI가 소설을 쓰는 이유</p>
+  <h2 class="ha-title">사실인가가 아니라<br><em>그럴듯한가</em></h2>
+  <div class="ha" data-nodrag>
+    <p class="ha-frame"><small>AI가 이어 쓰는 문장</small>이 책 11장의 제목은 “AI도 <span class="ha-blank"><b>?</b></span> 필요하다”</p>
+    <div class="ha-bars"></div>
+    <div class="ha-ctl"><button class="btn" data-act="pick">다음 단어 고르기</button><label class="ha-rag"><input type="checkbox"> 서고 확인하기 <span>(RAG)</span></label></div>
+    <div class="ha-src-card"><small>서고에서 찾은 자료 · 68쪽</small><b>■ 11장. AI도 <span class="hl">도서관이</span> 필요하다</b></div>
+    <p class="ha-msg">거대언어모델은 <b>‘다음에 올 확률이 가장 높은 단어’</b>를 예측하는 방식으로 작동합니다.</p>
+  </div>
+  <div class="ha-case note"><i class="mt sky"></i><img class="ha-gavel" src="img/gavel.webp" alt="판사봉과 서류 더미"><b>가짜 판례 사건</b>뉴욕의 한 변호사가 소송 준비 중 AI가 생성한 <span class="hl">가짜 판례</span>를 법원에 제출했다가 징계를 받았습니다. 존재하지 않는 논문의 제목과 저자를 지어내기도 합니다.</div>
+  <div class="ha-end"><p>RAG는 외부의 신뢰할 수 있는 자료를 참조해 ‘그럴듯하지만 거짓인 답변’의 가능성을 크게 낮추고, 12장의 생각의 사슬(CoT)도 환각 억제에 효과적입니다.</p><p class="ha-must">그래도 <b>완전히 제거하는 것은 불가능</b> — 중요한 정보는 반드시 확인하는 습관.</p></div>
+  <small class="ha-note">시연용 · 막대의 확률은 설명을 위해 지어낸 값입니다</small>
+</section>
+
+<!-- 14 파인튜닝 vs RAG -->
+<section class="slide" id="versus" data-title="파인튜닝 vs RAG">
+  <p class="kicker">1일 1AI · 파인튜닝 vs RAG : AI를 똑똑하게 만드는 두 가지 길</p>
+  <h2 class="vs-title">두뇌를 바꿀까,<br><em>참고 자료</em>를 줄까</h2>
+  <img class="ill vs-ill" src="img/doctor.webp" alt="책상 위에 백과사전과 논문 더미를 펼쳐 두고 청진기를 목에 건 의사">
+  <div class="vs" data-nodrag>
+    <button class="sw s-ft" data-k="ft"><i class="tg"><s></s></i><b>파인튜닝</b><span>의대를 졸업해 의학 지식을 머릿속에 내재화한 의사 · 두뇌 자체를 바꾼다</span></button>
+    <button class="sw s-rg" data-k="rg"><i class="tg"><s></s></i><b>RAG</b><span>백과사전과 최신 논문을 옆에 두고 수시로 참고하며 진료 · 두뇌는 그대로</span></button>
+    <div class="vs-rows">
+      <div class="vr" data-r="fast"><p>별도의 자료 없이 빠른 판단</p><b></b></div>
+      <div class="vr" data-r="new"><p>새로운 연구 결과가 나왔다</p><b></b></div>
+      <div class="vr" data-r="read"><p>자료를 제대로 해석한다</p><b></b></div>
+    </div>
+    <p class="vs-msg"></p>
+  </div>
+  <p class="hand vs-hand">둘 다 켜 보세요</p>
+</section>
+
+<!-- 15 닫는 질문 -->
+<section class="slide" id="end" data-title="11장을 덮으며">
+  <p class="kicker">11장을 덮으며 — 열린 질문</p>
+  <h2 class="end-title">출처를 단 AI의 답, <em>그대로</em> 믿을까?</h2>
+  <div class="vote" data-nodrag><button class="vb" data-v="y"><b>믿는다</b><span>서고에서 찾아온 자료가 있으니까</span></button><button class="vb" data-v="n"><b>한 번 더 확인한다</b><span>중요한 정보라면</span></button></div>
+  <p class="vote-out"></p>
+  <p class="chain-lead">외우는 앵무새에서, 찾아서 답하는 AI로 — 이 장의 세 쪽지.</p>
+  <div class="recap">
+    <div class="note"><b>암기의 한계</b>지식의 절벽, 기억의 왜곡, 비용. 파인튜닝만으로는 오늘의 세상을 따라잡기 어렵다.</div>
+    <i class="lk"></i><div class="note"><b>사서가 찾아온다</b>잘게 나눠 정리하고(청킹), 의도로 찾고(맥락 검색), 다시 골라(리랭킹) 곁눈질하며 답한다.</div>
+    <i class="lk"></i><div class="note"><b>환각을 줄이는 길</b>신뢰할 수 있는 자료를 참조하게 한다. 파인튜닝과는 경쟁이 아니라 보완 관계.</div>
+  </div>
+  <a class="next-note" href="../ch12/"><small>다음 쪽지 · 12장</small><b>AI야, 천천히 생각해봐 : 생각의 사슬로 추론하는 법</b><span class="mono">12장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch11.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
