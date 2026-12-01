@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10장. AI도 눈과 귀가 생겼다 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 10장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 사진·글·소리를 하나의 좌표계로 옮기고, CLIP처럼 짝을 맞추는 학습을 돌려 보고, 처음 보는 사막여우를 맞혀 봅니다.">
+<meta property="og:title" content="10장. AI도 눈과 귀가 생겼다 : 멀티모달, 텍스트의 감옥을 탈출하다">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 3 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch10.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 3</b> 보고 듣고 추론하며, AI는 스스로 답을 찾기 시작했다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="두루마리 종이와 책으로 만든 새장 문을 열고 걸어 나오는 작은 로봇. 헤드폰을 쓰고 카메라를 눈에 댄 채 바깥의 나비와 사과를 바라본다"></div>
+  <h1 class="cv-title typed caret" data-type="AI도 눈과\n귀가 {생겼다}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>10</b>장</span></div>
+  <p class="cv-sub">멀티모달, 텍스트의 감옥을 탈출하다</p>
+  <svg class="cv-sense" viewBox="0 0 420 170" data-nodrag>
+    <g class="cv-eye"><path class="lid" d="M20 84C70 26 170 26 220 84C170 142 70 142 20 84Z"/><g class="iris"><circle class="ir" cx="120" cy="84" r="34"/><circle class="pu" cx="120" cy="84" r="15"/><circle class="gl" cx="110" cy="74" r="5"/></g><path class="blink" d="M20 84C70 26 170 26 220 84"/></g>
+    <g class="cv-ear"><path class="shell" d="M300 40C340 20 382 46 378 88C375 116 352 122 348 140C344 158 320 160 312 146"/><path class="in" d="M318 78C326 60 352 62 352 84C352 98 338 100 336 112"/><g class="waves"></g></g>
+  </svg>
+  <p class="hand cv-hand">눈은 커서를 따라가고,<br>화면을 누르면 귀가 듣습니다</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>화면의 장치는 직접 만질 수 있습니다 · 소리는 아래 ‘소리 켜기’로</small></div>
+</section>
+
+<!-- 02 가장 짧은 소설 -->
+<section class="slide" id="story" data-title="가장 짧은 소설">
+  <p class="kicker">세상에서 가장 짧은 소설이라고 불리는 문장</p>
+  <h2 class="st-line typed" data-type="“팝니다: 아기 신발,\n한 번도 {신지 않았음}”"></h2>
+  <p class="st-en mono">For Sale: baby shoes, never worn</p>
+  <figure class="st-hem"><img class="ill" src="img/hemingway.webp" alt="타자기 앞에 앉은 어니스트 헤밍웨이(손그림)"><figcaption>헤밍웨이가 썼다고 알려진 문장</figcaption></figure>
+  <div class="st-tabs" data-nodrag><button class="tab on" data-m="human"><b>사람이 읽으면</b><span>머릿속에 즉각 펼쳐진다</span></button><button class="tab" data-m="ai"><b>예전 AI가 읽으면</b><span>글자만 들어온다</span></button></div>
+  <div class="st-stage">
+    <div class="st-sh"><img class="ill st-shoes" src="img/shoes.webp" alt="한 번도 신지 않은 작은 아기 신발 한 켤레"></div>
+    <div class="st-bs">
+      <div class="st-b b1"><i class="mt sky"></i><small>눈 · 시각적 이미지</small><b>신지 않은 하얀 신발</b></div>
+      <div class="st-b b2"><i class="mt"></i><small>귀 · 목소리</small><b>아이를 잃은 부모의<br>비통한 목소리</b><svg class="st-wave" viewBox="0 0 300 60"><path d=""/></svg></div>
+      <div class="st-b b3"><i class="mt sky"></i><small>마음 · 거대한 맥락</small><b>말로 다 설명할 수 없는 슬픔</b></div>
+    </div>
+    <div class="st-set mono"><span class="br">{</span><span class="br r">}</span></div>
+  </div>
+  <p class="st-cap"><span class="t1">인간은 텍스트 하나만으로도 <span class="hl">오감을 자극하는 입체적인 경험</span>을 재구성합니다.</span><span class="t2">그러나 AI에게 이 문장은 <span class="hl">나열된 단어들의 집합</span>에 불과했습니다.</span></p>
+  <p class="hand st-hand">세상을 입체적으로 느끼고 연결하려면 —<br>멀티모달 AI의 등장이 필요했다</p>
+</section>
+
+<!-- 03 모달이란 -->
+<section class="slide" id="modal" data-title="모달이란">
+  <p class="kicker">‘모달’이란 무엇인가 : 정보를 받아들이는 감각의 채널</p>
+  <h2 class="md-word mono">Modal<span>ity</span></h2>
+  <p class="hand md-hand2">‘모달리티’에서 나온 말</p>
+  <p class="md-def">심리학과 신경과학에서 <span class="hl">‘정보를 수용하는 고유한 통로’</span>를 뜻하는 모달리티에서 나온 표현. 시각, 청각, 촉각 등 각기 다른 감각 기관이 받아들이는 정보의 형식을 말합니다.</p>
+  <svg class="md-svg" viewBox="0 0 1920 1080">
+    <path class="md-ch c0" pathLength="1" d="M470 560C700 560 760 640 1020 690"/>
+    <path class="md-ch c1" pathLength="1" d="M470 720C700 720 760 720 1020 720"/>
+    <path class="md-ch c2" pathLength="1" d="M470 880C700 880 760 800 1020 750"/>
+    <path class="md-one" pathLength="1" d="M1238 720H1446"/>
+    <g class="md-dots"></g>
+  </svg>
+  <div class="md-in i0"><svg viewBox="0 0 80 50"><path d="M4 25C20 4 60 4 76 25C60 46 20 46 4 25Z"/><circle cx="40" cy="25" r="10"/></svg><b>시각</b><span>보고</span></div>
+  <div class="md-in i1"><svg viewBox="0 0 80 50"><path d="M30 8C48 0 64 12 62 28C61 38 52 40 50 46"/><path d="M8 18Q16 25 8 32M16 12Q28 25 16 38"/></svg><b>청각</b><span>듣고</span></div>
+  <div class="md-in i2"><svg viewBox="0 0 80 50"><path d="M18 46V22C18 16 26 16 26 22V14C26 8 34 8 34 14V12C34 6 42 6 42 12V16C42 10 50 10 50 16V34C50 42 44 46 38 46Z"/></svg><b>촉각</b><span>만지고</span></div>
+  <div class="md-head"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="84"/></svg><b>통합</b><span>하나의 인식</span></div>
+  <div class="md-out"><b>멀티모달</b><span>단일 감각이 아닌, 여러 감각을<br><span class="hl">통합해서 인식</span>할 수 있다는 뜻</span></div>
+  <p class="hand md-hand">멀티 + 모달<br>= 여러 개의 통로</p>
+</section>
+
+<!-- 04 길 위의 세 감각 -->
+<section class="slide" id="street" data-title="동시에 세 가지">
+  <p class="kicker">인간은 태생적으로 멀티모달적 존재입니다</p>
+  <div class="sr-pic">
+    <img class="ill" src="img/street.webp" alt="횡단보도 앞에 선 사람의 뒷모습, 위에는 표지판과 빨간불 신호등, 뒤에서는 자동차가 경적을 울린다">
+    <span class="sr-sign"><b>횡단보도</b></span>
+    <i class="sr-glow"></i>
+    <div class="sr-cov c-col"><span>색을 못 본다</span></div>
+    <div class="sr-cov c-snd"><span>소리를 못 듣는다</span></div>
+    <div class="sr-cov c-txt"><span>글자를 못 읽는다</span></div>
+  </div>
+  <div class="sr-side" data-nodrag>
+    <h2 class="sr-title">걸으면서,<br><em>동시에</em> 세 가지</h2>
+    <div class="sr-sw">
+      <button class="sw on" data-s="txt"><i></i><b>글자 읽기</b><span>표지판</span></button>
+      <button class="sw on" data-s="col"><i></i><b>색 알아보기</b><span>신호등</span></button>
+      <button class="sw on" data-s="snd"><i></i><b>소리에 반응</b><span>뒤에서 오는 차의 경적</span></button>
+    </div>
+    <div class="sr-pre"><button class="btn" data-p="human">사람처럼 · 셋 다</button><button class="btn" data-p="old">전통적인 AI처럼 · 글자만</button></div>
+    <div class="sr-ans"><small>지금, 건널까?</small><b></b><p></p></div>
+    <small class="sr-src">시연용 장면 · 표지판 글자와 판단 규칙은 이해를 돕기 위해 지어낸 예시입니다.</small>
+  </div>
+  <p class="sr-foot">전통적인 AI에게 세상은 <span class="hl">텍스트라는 기호체계로만</span> 존재했습니다. 멀티모달 AI의 등장은 기계가 드디어 인간처럼 오감을 통해 세상을 입체적으로 인지하기 시작했다는 뜻입니다.</p>
+</section>
+
+<!-- 05 텍스트의 감옥 -->
+<section class="slide" id="prison" data-title="텍스트의 감옥">
+  <p class="kicker">텍스트의 감옥 : AI는 왜 오랫동안 눈과 귀가 없었을까?</p>
+  <h2 class="h-l pr-title">텍스트의<br><em>감옥</em></h2>
+  <p class="pr-lead">요즘 AI는 우리가 찍은 사진을 이해하고, 특정 사람의 사진을 찾아주기도 합니다. 그런데 얼마 전까지만 해도 <b>텍스트 기반 질문과 답변</b>에만 머물렀습니다.</p>
+  <img class="ill pr-ill" src="img/library.webp" alt="책등을 쌓아 만든 감옥 안에서 책을 읽는 작은 로봇, 바깥에는 해와 나무와 새">
+  <p class="hand pr-hand">인간은 텍스트만으로도 이미지를 상상하는데,<br>AI는 왜 그러지 못했을까?</p>
+  <div class="pr-card k1 note"><i class="mt"></i><small class="mono">첫째</small><b>데이터의 밀도와 유형</b>텍스트는 인류 지식의 <span class="hl">가장 정제된 압축 파일</span>. 이미지나 영상보다 훨씬 적은 연산 자원으로 고차원의 논리를 학습시킬 수 있었습니다. 인류가 수천 년 쌓아 온 대도서관 덕분에, 초기 AI 모델은 전부 텍스트로만 만들어졌습니다.</div>
+  <div class="pr-card k2 note"><i class="mt sky"></i><small class="mono">둘째</small><b>구조화의 용이성</b>언어는 인간이 고도로 추상화한 기호 체계. 패턴을 읽고 연결하기만 하면 맥락이 이어졌습니다. 반면 이미지나 오디오는 <span class="hl">비정형 데이터의 끝판왕</span>입니다.</div>
+</section>
+
+<!-- 06 숫자의 바다 -->
+<section class="slide" id="nums" data-title="기계가 받는 숫자">
+  <p class="kicker">수백만 개의 픽셀과 파형 속에서 의미를 추출하려면</p>
+  <div class="nm-view" data-nodrag>
+    <canvas width="640" height="640"></canvas>
+    <div class="nm-txt"><span><b>사</b><i class="mono">49,324</i></span><span><b>과</b><i class="mono">44,284</i></span></div>
+    <button class="nm-play btn">▶ 들어 보기</button>
+    <p class="nm-axis mono"></p>
+  </div>
+  <div class="nm-side" data-nodrag>
+    <h2 class="nm-title">기계에게는<br>모두 <em>숫자</em></h2>
+    <div class="nm-tabs"><button class="tab" data-k="txt"><b>글</b><span>‘사과’</span></button><button class="tab on" data-k="img"><b>사진</b><span>사과 한 알</span></button><button class="tab" data-k="snd"><b>소리</b><span>개구리 울음</span></button></div>
+    <div class="nm-ctl"><span>얼마나 자세히</span><div class="nm-track"><i class="nm-fill"></i><button class="nm-knob" aria-label="해상도"></button></div><output class="mono"></output></div>
+    <p class="nm-count"><b class="mono">0</b><span>개의 숫자</span></p>
+    <p class="nm-how"></p>
+  </div>
+  <p class="hand nm-hand">개구리 울음소리와 가장 비슷한 소리를 찾으려면<br>얼마나 복잡한 연산이 필요할까?</p>
+  <div class="nm-primer note"><i class="mt"></i><b>결과적으로, 텍스트는 ‘입문서’</b>세상을 직접 경험하기 전에 읽어야 했던 일종의 입문서. 실제 세계의 <span class="hl">질감이나 소리는 배제될 수밖에 없었던</span> 기술적 한계가 있었습니다.</div>
+  <small class="nm-src">단순 계산 · 사진은 픽셀마다 빨강·초록·파랑 3개, 소리는 1초 동안 잰 횟수, 글은 컴퓨터가 글자에 붙인 번호(유니코드)로 셌습니다. 개구리 소리는 시연용 합성음입니다.</small>
+</section>
+
+<!-- 07 공동 임베딩 공간 -->
+<section class="slide" id="shared" data-title="하나의 좌표계">
+  <p class="kicker">감각을 수학으로 연결하다 : 멀티모달의 작동 원리</p>
+  <h2 class="sh-title">서로 다른 감각을<br>하나의 <em>좌표계</em>로</h2>
+  <p class="sh-apple">‘사과’를 바라보면 <span class="hl">동그란 외형, 빨간 색깔, 시큼달큼한 맛, 사각거리는 촉감</span>이 동시에 떠오르죠. AI도 이와 비슷하게 동작합니다.</p>
+  <div class="sh-rows" data-nodrag>
+    <div class="sh-row r-img"><p class="sh-enc"><b>시각 인코더</b><span>형태·색상 정보를 추출</span></p><div class="sh-cards"></div></div>
+    <div class="sh-row r-txt"><p class="sh-enc"><b>텍스트 인코더</b><span>낱말을 좌표로</span></p><div class="sh-cards"></div></div>
+    <div class="sh-row r-snd"><p class="sh-enc"><b>오디오 인코더</b><span>소리를 좌표로</span></p><div class="sh-cards"></div></div>
+  </div>
+  <div class="sh-map" data-nodrag><svg viewBox="0 0 780 600"></svg><p class="sh-read mono">카드를 눌러 좌표계로 보내 보세요</p><button class="sh-clear">지우기</button></div>
+  <div class="sh-def note"><i class="mt sky"></i><b>공동 임베딩 공간</b>시각 정보와 텍스트 정보가 같은 좌표계를 공유하면, ‘사과’라는 단어와 이미지가 <span class="hl">동일한 개념의 다른 표현</span>으로 인식됩니다.</div>
+  <small class="sh-src">시연용 · 2차원으로 줄인 작은 모델입니다. 다음 다음 쪽의 CLIP 방식으로 미리 학습시킨 세 인코더가 실제로 좌표를 계산합니다(옅은 글씨는 텍스트 인코더가 놓은 자리).</small>
+</section>
+
+<!-- 08 셀프 · 크로스 어텐션 -->
+<section class="slide" id="cross" data-title="크로스 어텐션">
+  <p class="kicker">셀프 어텐션과 크로스 어텐션</p>
+  <h2 class="cr-title">같은 질문, <em>사진</em> 한 장</h2>
+  <div class="cr-q" data-nodrag></div>
+  <div class="cr-pic" data-nodrag><div class="print"><img class="ill" src="img/kitchen.webp" alt="도마 위에 잘라놓은 양파와 칼, 그 옆 가스레인지 위에서 기름에 달궈지는 후라이팬"></div><div class="cr-grid"></div><p class="cr-off">사진 없음 — 글만 본다</p></div>
+  <div class="cr-side" data-nodrag>
+    <div class="cr-tabs"><button class="tab on" data-m="self"><b>셀프 어텐션</b><span>문장 안의 낱말끼리</span></button><button class="tab" data-m="cross"><b>크로스 어텐션</b><span>낱말 ↔ 사진</span></button></div>
+    <p class="cr-how"></p>
+    <div class="cr-ans"><small>AI의 답</small><b></b></div>
+    <small class="cr-src">시연용 · 낱말과 사진 칸의 특징 숫자는 손으로 넣은 예시이고, 점수(소프트맥스)는 실제로 계산합니다. 답 문장도 예시입니다.</small>
+  </div>
+  <p class="hand cr-hand">낱말을 눌러,<br>무엇을 보는지 확인!</p>
+</section>
+
+<!-- 09 비즈니스 -->
+<section class="slide" id="biz" data-title="비즈니스의 풍경">
+  <p class="kicker">멀티모달이 바꾸는 비즈니스의 풍경</p>
+  <h2 class="h-l bz-title">눈과 귀가 생긴 <em>AI</em>가 하는 일</h2>
+  <div class="bz-card z1"><i class="mt"></i><img src="img/biz_search.webp" alt="스마트폰으로 재킷을 찍는 손"><small class="mono">01</small><b>검색과 발견의 혁명</b><p>검색창에 단어를 치는 대신 <span class="hl">사진을 찍어 검색</span>합니다.</p><q>이 옷과 비슷한 느낌의 신발을 찾아줘</q><p>색상만 매칭하지 않고, 사진 속 ‘분위기’와 ‘스타일’이라는 추상적 가치를 텍스트 맥락과 결합해서 제안합니다.</p></div>
+  <div class="bz-card z2"><i class="mt sky"></i><img src="img/biz_voice.webp" alt="깨진 머그잔이 든 찢어진 택배 상자와 전화 수화기"><small class="mono">02</small><b>고객 경험의 다차원적 분석</b><p>고객 <span class="hl">목소리의 미세한 떨림</span>과 실제 파손된 제품 상태를 함께 분석합니다.</p><p>고객의 심리 상태와 실망감을 실시간으로 파악해서 공감된 대응이 가능해집니다.</p></div>
+  <div class="bz-card z3"><i class="mt"></i><img src="img/biz_parts.webp" alt="닳은 톱니바퀴와 설계 도면, 구겨진 영수증 더미"><small class="mono">03</small><b>비정형 데이터의 자산화</b><p>복잡한 설계 도면, 공장 부품의 마모 영상, 수만 장의 손글씨 영수증을 AI가 직접 취합·분석해서, 교체해야 할 부품을 정확한 제조사에 발주합니다.</p><p>사람이 눈으로 확인해야 했던 <span class="hl">검수 업무가 지능화</span>됩니다.</p></div>
+</section>
+
+<!-- 10 체화된 지능 -->
+<section class="slide" id="robot" data-title="체화된 지능">
+  <p class="kicker">멀티모달 AI의 종착지</p>
+  <p class="rb-pre">물리적 세계와 <span class="hl">실시간으로 상호작용하는</span></p>
+  <h2 class="rb-title">체화된<br><em>지능</em></h2>
+  <div class="rb-flow"><span>보고</span><i>+</i><span>듣고</span><i>+</i><span>읽고</span><i>→</i><span class="go">돌아다니며 행동한다</span></div>
+  <p class="rb-txt">멀티모달의 세상이 펼쳐지면, 인간의 물리적인 공간에서 실제로 돌아다니며 행동하는 <b>로보틱스 AI의 시대</b>가 열리게 됩니다.</p>
+  <img class="ill rb-ill" src="img/robot.webp" alt="공장 바닥을 걸으며 상자를 두 손으로 나르는 로봇, 옆에는 컨베이어 벨트와 로봇 팔">
+  <p class="hand rb-hand">텍스트의 감옥 밖으로,<br>이제는 몸까지</p>
+</section>
+
+<!-- 11 CLIP -->
+<section class="slide" id="clip" data-title="CLIP">
+  <p class="kicker">1일 1AI · CLIP : 텍스트와 이미지를 하나로 연결한 기술</p>
+  <div class="cl-map" data-nodrag><svg viewBox="0 0 960 760"></svg><p class="cl-tag mono">축척은 자동으로 맞춥니다</p><p class="hand cl-hand"></p></div>
+  <div class="cl-side" data-nodrag>
+    <h2 class="cl-title mono">CLIP</h2>
+    <p class="cl-full mono"><b>C</b>ontrastive <b>L</b>anguage-<b>I</b>mage <b>P</b>re-training</p>
+    <p class="cl-who">오픈AI · <b class="mono">2021</b> · 공동 임베딩 공간을 실제로 구현해 멀티모달 AI 시대를 연 대표 기술</p>
+    <p class="cl-how">인터넷에서 수억 쌍의 <b>‘이미지-텍스트 설명’</b>을 모아, 이미지 인코더와 텍스트 인코더를 동시에 훈련합니다. <span class="hl">올바른 쌍은 같은 좌표 근처에, 엉뚱한 쌍은 멀리.</span></p>
+    <div class="cl-btns"><button class="btn" data-act="run">▶ 학습</button><button class="btn" data-act="reset">처음부터</button></div>
+    <div class="cl-stat"><p><span>학습</span><b class="mono cl-step">0</b><i>걸음</i></p><p><span>짝 맞힘</span><b class="mono cl-ok">0</b><i>/ 8</i></p></div>
+    <svg class="cl-loss" viewBox="0 0 560 120"><path class="ax" d="M40 8V96H556"/><path class="ln" d=""/><text x="0" y="20">오차</text><text x="40" y="118">학습 →</text></svg>
+    <small class="cl-src">시연용 · 8쌍, 2차원으로 줄였습니다. 실제 CLIP은 수억 쌍으로 이 과정을 수억 번 반복합니다. 점선은 각 사진과 그 짝 설명을 잇고, 주황은 ‘가장 가까운 설명이 제 짝’인 사진입니다.</small>
+  </div>
+</section>
+
+<!-- 12 제로샷 -->
+<section class="slide" id="zero" data-title="제로샷">
+  <p class="kicker">CLIP이 혁명적이었던 이유 · 제로샷</p>
+  <h2 class="zr-title">본 적 없는데,<br><em>맞혔다</em></h2>
+  <svg class="zr-svg" viewBox="0 0 1920 1080"></svg>
+  <div class="zr-fox"><img src="img/fox.webp" alt="모래 언덕 위에 앉은 귀가 큰 사막여우"><span>학습에 한 번도 쓰지 않은 사진</span></div>
+  <div class="zr-cands"><p class="zr-head">사진과 가까운 설명 순위</p></div>
+  <div class="zr-ctl" data-nodrag><button class="btn" data-act="again">다른 출발점에서 다시 학습</button><p class="zr-msg"></p></div>
+  <p class="zr-txt">‘사막여우’ 사진을 학습시킨 적이 없어도, ‘사막여우’라는 텍스트의 벡터와 해당 이미지의 벡터가 <span class="hl">가장 가까우면 정답</span>을 맞힙니다.</p>
+  <div class="zr-note note"><i class="mt sky"></i><b>그다음 이야기</b>CLIP의 이 원리는 이후 <span class="hl">달리<span class="nb">DALL-E</span>, 미드저니</span> 같은 이미지 생성 AI의 기반이 되었고, ‘사진을 찍어 검색하는’ 서비스의 핵심 기술이기도 합니다.</div>
+  <small class="zr-src">시연용 · 앞 쪽과 같은 작은 모델. 퍼센트는 유사도(가까움)를 소프트맥스로 바꾼 값입니다. 2차원으로 줄인 탓에 출발점에 따라 다른 설명과 헷갈리기도 합니다.</small>
+</section>
+
+<!-- 13 인코더와 디코더 -->
+<section class="slide" id="codec" data-title="인코더와 디코더">
+  <p class="kicker">1일 1AI · 인코더와 디코더 : AI의 번역기와 생성기</p>
+  <h2 class="h-l cd-title">통역사의 <em>두 귀와 입</em></h2>
+  <svg class="cd-svg" viewBox="0 0 1920 1080"></svg>
+  <div class="cd-n n-in"><small>원본 데이터</small><b>한국어 연설</b></div>
+  <div class="cd-box enc"><small class="mono">ENCODER</small><b>인코더</b><span>부호화하는 장치</span><p>원본을 AI가 처리할 수 있는 벡터로 — 연설을 듣고 <span class="hl">핵심 의미를 파악</span>하는 과정</p></div>
+  <div class="cd-vec"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>벡터</span></div>
+  <div class="cd-box dec"><small class="mono">DECODER</small><b>디코더</b><span>해독하는 장치</span><p>벡터를 다시 사람이 이해할 수 있는 텍스트·이미지·소리로 — 파악한 의미를 <span class="hl">영어로 말하는</span> 과정</p></div>
+  <div class="cd-n n-out"><small>사람이 이해하는 형태</small><b>영어로 말하기</b></div>
+  <div class="cd-tabs" data-nodrag><button class="tab on" data-v="both"><b>트랜스포머</b><span>원래는 둘 다 (7장)</span></button><button class="tab" data-v="enc"><b>BERT</b><span>구글 · 인코더만</span></button><button class="tab" data-v="dec"><b>GPT</b><span>오픈AI · 디코더만</span></button></div>
+  <p class="cd-msg"></p>
+</section>
+
+<!-- 14 유엔 총회 -->
+<section class="slide" id="un" data-title="통역사들의 공용어">
+  <p class="kicker">멀티모달 AI 안의 여러 인코더</p>
+  <div class="print un-print"><img class="ill" src="img/un.webp" alt="통역 부스 안에서 헤드셋을 쓴 두 통역사, 유리창 너머 둥근 회의장의 대표단"></div>
+  <svg class="un-svg" viewBox="0 0 1920 1080"><path class="un-l l0" pathLength="1" d="M1320 232C1440 232 1460 420 1548 446"/><path class="un-l l1" pathLength="1" d="M1320 462H1548"/><path class="un-l l2" pathLength="1" d="M1320 692C1440 692 1460 504 1548 478"/><g class="un-dots"></g></svg>
+  <div class="un-e e0"><b>이미지 인코더</b><span>사진</span></div>
+  <div class="un-e e1"><b>텍스트 인코더</b><span>글</span></div>
+  <div class="un-e e2"><b>오디오 인코더</b><span>소리</span></div>
+  <div class="un-c"><svg viewBox="0 0 300 300"><path d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><b>공동<br>임베딩<br>공간</b></div>
+  <blockquote class="un-q note"><i class="mt"></i>마치 <span class="hl">유엔 총회에서 각국 통역사들이</span> 자국어를 하나의 공용어로 번역하여 소통하는 것과 같은 원리입니다.</blockquote>
+  <p class="un-txt">여러 종류의 인코더가 각각 다른 감각 데이터를 처리한 뒤, 공동 임베딩 공간에서 만나 서로의 정보를 교환합니다.</p>
+</section>
+
+<!-- 15 닫는 질문 -->
+<section class="slide" id="end" data-title="10장을 덮으며">
+  <p class="kicker">10장을 덮으며 — 열린 질문</p>
+  <h2 class="end-title">눈과 귀가 생긴 AI에게 <em>무엇을</em> 맡길까?</h2>
+  <div class="vote" data-nodrag><button class="vb" data-v="a"><b>사진으로 찾기</b><span>분위기와 스타일까지</span></button><button class="vb" data-v="b"><b>목소리에 공감하기</b><span>떨림과 실망감까지</span></button><button class="vb" data-v="c"><b>눈으로 검수하기</b><span>마모와 손글씨까지</span></button></div>
+  <p class="vote-out"></p>
+  <p class="chain-lead">텍스트로만 세상을 읽던 AI가 보고 듣기 시작하기까지 — 세 장의 쪽지로 정리합니다.</p>
+  <div class="recap">
+    <div class="note"><b>텍스트의 감옥</b>텍스트는 정제된 압축 파일이라 먼저 배웠다. 이미지·오디오는 비정형 데이터의 끝판왕이었다.</div>
+    <i class="lk"></i><div class="note"><b>공동 임베딩 공간</b>사진·글·소리를 하나의 좌표계로. <span class="mono">2021</span> CLIP은 올바른 쌍을 가까이 두는 법을 배웠다.</div>
+    <i class="lk"></i><div class="note"><b>대화하는 데이터</b>크로스 어텐션으로 글과 사진이 서로를 참조한다. 종착지는 체화된 지능.</div>
+  </div>
+  <a class="next-note" href="../ch11/"><small>다음 쪽지 · 11장</small><b>AI도 도서관이 필요하다 : RAG, 기억의 한계를 넘어서는 법</b><span class="mono">11장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch10.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

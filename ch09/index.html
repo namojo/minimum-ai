@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9장. 단어에도 주소가 있다면? — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 9장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 이웃을 바꿔 단어의 자리를 옮기고, 왕 − 남자 + 여자를 좌표 위에서 계산하고, 설명만으로 항성 지도에서 낱말을 찾아봅니다.">
+<meta property="og:title" content="9장. 단어에도 주소가 있다면? : AI가 의미를 숫자로 이해하는 법">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 3 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M12 52V12M12 52H52' stroke='%2332378C' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='38' cy='26' r='8' fill='%23EC6337'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch09.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 3</b> 보고 듣고 추론하며, AI는 스스로 답을 찾기 시작했다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="사다리에 올라 돋보기로 별자리를 올려다보는 사람, 별 가운데 왕관·사과·바나나·냉장고·자동차가 떠 있다"></div>
+  <svg class="cv-field" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h1 class="cv-title typed caret" data-type="단어에도\n{주소}가 있다면?"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>9</b>장</span></div>
+  <p class="cv-sub">AI가 의미를 숫자로 이해하는 법</p>
+  <p class="hand cv-hand">낱말마다 좌표 하나씩 →</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>오른쪽 그림 위로 마우스를 움직이면 그 자리의 ‘주소’가 읽힙니다 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 계산할 뿐 -->
+<section class="slide" id="calc" data-title="숫자를 계산할 뿐">
+  <p class="kicker">우리가 인공지능과 대화하며 느끼는 경이로움의 이면</p>
+  <h2 class="ca-title typed" data-type="‘의미’를 이해하는 것이 아니라,\n다음에 올 가장 적절한 {‘숫자’}를 계산할 뿐"></h2>
+  <div class="ca-stage" data-nodrag>
+    <p class="ca-say">“잘하는 짓이다”</p>
+    <div class="ca-bits mono" aria-hidden="true"></div>
+  </div>
+  <div class="ca-read r1"><small>글자 그대로 읽으면</small><b>칭찬<i class="strike"></i></b></div>
+  <div class="ca-read r2"><small>숨어 있는 ‘의도’</small><b>칭찬이 아닙니다</b></div>
+  <div class="ca-ctl" data-nodrag><button class="btn" data-act="eye">컴퓨터의 눈으로 보기</button><small class="ca-cap">실제로 이 문장을 컴퓨터에 저장하는 UTF-8 비트(단순 계산)</small></div>
+  <p class="ca-txt">인간의 언어는 본질적으로 <span class="hl">‘모호함’의 바다</span>입니다. 컴퓨터는 0과 1의 세계에서 살기 때문에, 이런 비꼬는 말을 쉽게 이해하지 못합니다.</p>
+  <p class="hand ca-hand">모든 대화에는<br>‘의도’가 숨어 있다</p>
+</section>
+
+<!-- 03 발상을 바꾸다 -->
+<section class="slide" id="shift" data-title="발상을 바꾸다">
+  <p class="kicker">초기 AI 연구자들은 모든 문법 규칙을 직접 입력하려 했습니다</p>
+  <h2 class="h-l sh-title">규칙을 넣다가,<br><em>예측</em>하게 하다</h2>
+  <img class="ill sh-ill" src="img/living.webp" alt="펼친 규칙 책에서 덩굴로 된 생물이 빠져나와 사방으로 자라고, 옆에 쌓인 카드가 쓰러진다">
+  <div class="sh-board">
+    <div class="sh-col"><h3>규칙 <b class="mono">0</b></h3><div class="sh-pile r"></div></div>
+    <div class="sh-col"><h3>예외 <b class="mono">0</b></h3><div class="sh-pile x"></div></div>
+    <small>개념도 · 숫자는 흐름을 보여 주는 시연용입니다</small>
+  </div>
+  <p class="sh-txt">언어는 살아있는 생물처럼 매 순간 변했고,<br><span class="hl">예외는 규칙보다 많았습니다.</span></p>
+  <div class="sh-quote note"><i class="mt"></i><small>결국 연구자들은 발상을 바꿉니다</small><b>“언어를 이해시키려 하지 말고,<br>통계적으로 <span class="hl">예측</span>하게 하자”</b></div>
+</section>
+
+<!-- 04 확률적 앵무새 -->
+<section class="slide" id="parrot" data-title="확률적 앵무새">
+  <p class="kicker">AI가 확률에 집착하는 앵무새가 된 까닭</p>
+  <h2 class="h-l pa-title">확률적 <em>앵무새</em></h2>
+  <p class="pa-en mono">Stochastic Parrot</p>
+  <img class="ill pa-ill" src="img/parrot.webp" alt="횃대에 앉아 입을 벌린 앵무새, 부리에서 음표가 주사위와 점으로 바뀌어 흩어진다">
+  <p class="pa-lead">초기의 거대언어모델이 하는 일은 단순했습니다. 앞에 나온 단어들을 보고, <b>다음 칸에 올 확률이 가장 높은 단어</b>를 골라내는 것.</p>
+  <div class="pa-box" data-nodrag>
+    <p class="pa-sent">학교에 <span class="pa-blank"><span class="w">&nbsp;</span></span></p>
+    <ul class="pa-bars">
+      <li data-w="가다"><b>가다</b><u><s></s></u><i class="mono">70%</i></li>
+      <li data-w="있다"><b>있다</b><u><s></s></u><i class="mono">20%</i></li>
+      <li data-w="…"><b>그 밖</b><u><s></s></u><i class="mono">10%</i></li>
+    </ul>
+    <small>‘가다’ 70% · ‘있다’ 20%는 책의 예 · ‘그 밖’ 10%는 나머지를 단순 계산한 값 · 막대를 누르면 빈칸에 들어갑니다</small>
+  </div>
+  <div class="pa-crit note"><i class="mt sky"></i><b>냉소적인 비판</b>뜻도 모른 채 주인과 대화하며 보상을 바라는 앵무새처럼, AI도 그저 데이터의 바다에서 배운 <span class="hl">확률의 노래</span>를 부르고 있을 뿐이다.</div>
+  <p class="hand pa-hand">하지만 진정한 대화 상대가 되려면,<br>단어를 ‘의미’로 분석할 장치가 필요했다</p>
+</section>
+
+<!-- 05 고유번호 -->
+<section class="slide" id="ids" data-title="고유번호의 한계">
+  <p class="kicker">확률 계산을 하려면 단어를 숫자로 바꿔야 합니다</p>
+  <h2 class="h-l id-title">처음엔 <em>번호표</em>를 붙였다</h2>
+  <div class="id-wrap" data-nodrag>
+    <svg class="id-svg" viewBox="0 0 1680 420"></svg>
+  </div>
+  <div class="id-ctl" data-nodrag><button class="btn" data-act="shuffle">번호 다시 붙이기</button><button class="btn" data-act="reset">처음 번호로</button></div>
+  <p class="id-tally"><span>다시 붙인 횟수</span> <b class="mono n">0</b> <span>· 그중 ‘바나나’가 더 가까웠던 횟수</span> <b class="mono k">0</b></p>
+  <p class="id-msg">1번 ‘사과’와 2번 ‘바나나’ 사이에는 <b>아무런 수학적 관계가 없었습니다.</b> 번호를 다시 붙여 보세요.</p>
+  <small class="id-src">1번 사과 · 2번 바나나는 책의 예, 나머지 번호는 시연용입니다 · ‘거리’는 두 번호의 차이입니다</small>
+  <div class="id-note note"><i class="mt sky"></i>컴퓨터 눈에는 <b>‘사과’와 ‘자동차’가 ‘사과’와 ‘바나나’만큼이나 무관</b>해 보였던 겁니다. 이 문제를 해결하며 등장한 것이 바로 <span class="hl">워드 투 벡터 Word2Vec</span>입니다.</div>
+</section>
+
+<!-- 06 이웃 -->
+<section class="slide" id="nbr" data-title="단어의 이웃">
+  <p class="kicker">단어에도 이웃이 있다 : 워드 투 벡터가 발견한 언어의 사회성</p>
+  <h2 class="nb-title">의미는 <em>이웃</em>이 정한다</h2>
+  <p class="nb-lead">단어의 의미는 그 단어 자체가 아니라, <span class="hl">함께 어울리는 이웃들</span>에 의해 결정된다.</p>
+  <div class="nb" data-nodrag>
+    <div class="nb-plane"><svg class="nb-svg" viewBox="0 0 900 600"></svg><small>평면 위 거리 = 1 − (겹치는 이웃의 비율) · 점들이 스스로 자리를 찾습니다</small></div>
+    <div class="nb-side">
+      <div class="nb-words"></div>
+      <h3 class="nb-h"><b class="nb-sel">냉장고</b>의 이웃 목록 <span>— 눌러서 넣고 빼 보세요</span></h3>
+      <div class="nb-chips"></div>
+      <ol class="nb-dist mono"></ol>
+      <small class="nb-src">‘왕’과 ‘왕비’의 이웃은 책의 예, 다른 낱말의 이웃은 시연용입니다</small>
+    </div>
+  </div>
+  <div class="nb-emb note"><i class="mt"></i><b>이것이 ‘임베딩 Embedding’의 시작</b>이제 컴퓨터는 단어를 ‘기호’가 아닌, 좌표 공간의 <span class="hl">‘거리’</span>로 인식합니다. 왕과 왕비는 서로 당기는 힘이 강한 관계, 왕과 냉장고는 아주 먼 관계.</div>
+</section>
+
+<!-- 07 왕 - 남자 + 여자 -->
+<section class="slide" id="arith" data-title="왕 − 남자 + 여자">
+  <p class="kicker">임베딩에서는 방향과 거리로 결과를 추론하고 연산할 수 있다</p>
+  <h2 class="ar-title">방향을 <em>옮겨 붙이는</em> 계산</h2>
+  <div class="ar" data-nodrag>
+    <div class="ar-eq"><button class="slot s0" data-s="0">왕</button><i>−</i><button class="slot s1" data-s="1">남자</button><i>+</i><button class="slot s2" data-s="2">여자</button><i>=</i><span class="ans">?</span></div>
+    <div class="ar-pre"><span>책의 수식</span><button class="pc on" data-p="0">왕 − 남자 + 여자</button><button class="pc" data-p="1">파리 − 프랑스 + 일본</button><button class="pc" data-p="2">좋다 − 좋음 + 나쁨</button></div>
+    <svg class="ar-svg" viewBox="0 0 1680 560"></svg>
+    <p class="ar-msg"></p>
+  </div>
+  <small class="ar-src">세 수식은 책의 예 · 낱말의 좌표는 시연용으로 그린 2차원 지도입니다 · 지도 위 낱말을 눌러 수식의 칸을 차례로 바꿀 수 있습니다</small>
+  <div class="ar-chat"><p class="q">왕이 남자가 아니고 여자라면 뭐라고 부르지?</p><p class="a">여왕입니다.</p></div>
+  <p class="hand ar-hand">우연이 아닙니다!</p>
+</section>
+
+<!-- 08 사과의 맥락 -->
+<section class="slide" id="apple" data-title="사과의 여러 얼굴">
+  <p class="kicker">인간의 언어는 너무나 입체적입니다</p>
+  <h2 class="ap-title">‘사과’ 한 단어에<br>얽힌 <em>맥락</em>들</h2>
+  <div class="ap" data-nodrag>
+    <ol class="ap-qs"></ol>
+    <div class="ap-ctl"><button class="btn" data-act="add">+ 차원 하나 더</button><button class="btn" data-act="sub">− 하나 빼기</button></div>
+    <div class="ap-field"></div>
+    <p class="ap-cnt"><span>아직 겹쳐서 구분 못 하는 쌍</span><b class="mono">15</b></p>
+  </div>
+  <p class="ap-txt">2D 지도에 이 모든 정보를 담으려 하니, <span class="hl">정보가 겹치고 뭉개지는</span> 문제가 생겼습니다.</p>
+  <small class="ap-src">1~3번 질문은 책의 예, 4번 질문과 각 카드의 답은 시연용입니다</small>
+  <p class="hand ap-hand">차원이 늘어날수록<br>겹치지 않고 갈라진다</p>
+</section>
+
+<!-- 09 1,536차원 -->
+<section class="slide" id="dims" data-title="1,536차원의 우주">
+  <p class="kicker">1,536차원의 우주 : 영화 〈인터스텔라〉의 그 장면을 떠올려보세요</p>
+  <p class="dm-big"><b class="mono">2</b><span>차원</span></p>
+  <p class="dm-lead">현대의 AI, 특히 <b>GPT-4</b> 같은 모델은 이 지도의 차원을 대폭 늘렸습니다. <span class="hl">무려 1,536차원</span>으로.</p>
+  <img class="ill dm-ill" src="img/tesseract.webp" alt="같은 방이 입체 격자처럼 끝없이 이어진 공간 속에 떠 있는 우주인">
+  <div class="dm-tess note"><i class="mt sky"></i>블랙홀 속 테서렉트에 갇힌 <b>쿠퍼</b>는 딸 <b>머피</b>의 방을 시간대별로, 각도별로 동시에 내려다봅니다. 3차원에서는 불가능했던 일이 4차원에서는 가능했죠. 그런데 AI의 공간은 <b class="mono">1,536</b>차원입니다.</div>
+  <div class="dm-bar" data-nodrag>
+    <canvas width="1536" height="150"></canvas>
+    <p class="dm-read mono"><b>‘사과’</b> <span>위에 마우스를 올려 차원을 하나씩 읽어 보세요</span></p>
+    <small>‘사과’를 바라보는 1,536가지 관점 — 한 줄이 차원 하나 · 막대의 값은 시연용 무작위 숫자입니다</small>
+  </div>
+</section>
+
+<!-- 10 벡터 데이터베이스 -->
+<section class="slide" id="vdb" data-title="벡터 데이터베이스">
+  <p class="kicker">기억의 우주를 항해하는 나침반 : 벡터 데이터베이스</p>
+  <h2 class="vd-title">목록표가 아니라 <em>항성 지도</em></h2>
+  <div class="vd" data-nodrag>
+    <div class="vd-q"><input class="vd-in" type="text" maxlength="40" spellcheck="false" aria-label="찾고 싶은 것을 설명하세요" placeholder="찾고 싶은 것을 설명해 보세요"><button class="btn" data-act="go">찾기</button></div>
+    <div class="vd-pre"><button class="pc" data-q="빨갛고 아삭하며 뉴턴에게 영감을 준 것">빨갛고 아삭하며 뉴턴에게 영감을 준 것</button><button class="pc" data-q="식초와 겨자 넣어서 차갑게 먹는 면 음식">식초와 겨자 넣어서 차갑게 먹는 면 음식</button></div>
+    <div class="vd-list"><h3>전통적인 데이터베이스 <small>가나다순 목록표</small></h3><ol class="mono"></ol><p class="vd-kw"></p></div>
+    <div class="vd-map"><h3>벡터 DB <small>항성 지도</small></h3><svg viewBox="0 0 1000 560"></svg><ol class="vd-res"></ol></div>
+  </div>
+  <small class="vd-src">두 설명과 냉면·초계국수는 책의 예 · 별의 좌표와 특징(빨강·아삭함·면·차가움 등 13가지)은 시연용으로 만든 작은 임베딩입니다</small>
+</section>
+
+<!-- 11 지도 위를 걷다 -->
+<section class="slide" id="walk" data-title="지도 위를 함께 걷는 일">
+  <p class="kicker">숫자로 그려진 거대한 지도</p>
+  <svg class="wk-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <img class="ill wk-ill" src="img/walk.webp" alt="거대한 지도 위를 나란히 걸어가는 사람과 작은 로봇">
+  <h2 class="wk-title">우리가 AI와 나누는 대화는 결국<br>숫자로 그려진 거대한 지도 위를<br><em>함께 걷는 일</em>입니다</h2>
+  <p class="wk-sub">이 차가운 숫자의 공간이 역설적으로 인간의 가장 복잡한 언어적 맥락을 <span class="hl">가장 정교하게</span> 담아내고 있죠.</p>
+</section>
+
+<!-- 12 1일 1AI 워드 투 벡터 -->
+<section class="slide" id="w2v" data-title="1일 1AI · 워드 투 벡터">
+  <p class="kicker">1일 1AI · 워드 투 벡터 : 단어에 좌표를 부여한 혁명</p>
+  <svg class="wv-line" viewBox="0 0 1920 1080" aria-hidden="true"><path class="wv-p" pathLength="1" d="M120 560H1790M1766 542L1792 560L1766 578"/></svg>
+  <figure class="wv-por p1"><img class="ill" src="img/por_firth.webp" alt="존 루퍼트 퍼스 초상(손그림)"></figure>
+  <figure class="wv-por p2"><img class="ill" src="img/por_mikolov.webp" alt="토마스 미콜로프 초상(손그림)"></figure>
+  <div class="wv-y y1"><b class="mono">1957</b><span>학문적 뿌리</span></div>
+  <div class="wv-y y2"><b class="mono">2013</b><span>워드 투 벡터 발표</span></div>
+  <p class="wv-cap c1">존 루퍼트 퍼스<span class="mono">John Rupert Firth</span><small>영국의 언어학자</small></p>
+  <p class="wv-cap c2">토마스 미콜로프<span class="mono">Tomas Mikolov</span><small>구글의 연구원 · 동료들과 함께 발표</small></p>
+  <blockquote class="wv-q"><small>1957년에 남긴 유명한 문장</small><span>“단어의 의미는<br>그 단어가 어울리는<br><em>친구들</em>로 알 수 있다.”</span></blockquote>
+  <div class="wv-shock note"><i class="mt"></i><b>학계는 큰 충격을 받았습니다</b>단어를 <span class="hl">수백 차원의 벡터(숫자 배열)</span>로 변환했더니, 단어들 사이의 의미 관계가 수학적 연산으로 표현된 것입니다.</div>
+  <ul class="wv-eqs mono"><li>왕 − 남자 + 여자 = <b>왕비</b></li><li>파리 − 프랑스 + 일본 = <b>도쿄</b></li><li>좋다 − 좋음 + 나쁨 = <b>나쁘다</b></li></ul>
+  <p class="hand wv-hand">‘의미의 좌표’로 다루기 시작한<br>역사적 전환점</p>
+</section>
+
+<!-- 13 CBOW · 스킵그램 -->
+<section class="slide" id="cbow" data-title="CBOW와 스킵그램">
+  <p class="kicker">1일 1AI · 워드 투 벡터의 두 가지 학습 방식</p>
+  <h2 class="cb-title">빈칸 채우기 <i>vs</i> <em>연관 단어 맞히기</em></h2>
+  <div class="cb" data-nodrag>
+    <div class="cb-tabs"><button class="mt-t on" data-m="cbow"><b class="mono">CBOW</b><span>Continuous Bag of Words · 주변 단어 → 가운데 빈칸</span></button><button class="mt-t" data-m="sg"><b class="mono">Skip-gram</b><span>스킵그램 · 하나의 단어 → 주변 단어들</span></button></div>
+    <div class="cb-sent"><div class="cb-win"><i>창</i></div></div>
+    <div class="cb-ctl"><span>창의 크기</span><button class="tg on" data-w="1">양옆 1개</button><button class="tg" data-w="2">양옆 2개</button><button class="btn" data-act="slide">▶ 창 밀며 문제 만들기</button></div>
+    <div class="cb-quiz"></div>
+    <p class="cb-cnt"><span>이 문장 하나로 만든 문제</span><b class="mono">0</b><i>개</i><small class="cb-tot"></small></p>
+  </div>
+  <small class="cb-src">문장은 시연용 예시입니다 · 낱말을 눌러 가운데 단어를 바꿀 수 있습니다</small>
+  <p class="cb-foot">이 단순하면서도 강력한 아이디어가 이후 <b>GPT</b>, <b>BERT</b> 등 모든 현대 언어 모델의 기초가 되었습니다.</p>
+</section>
+
+<!-- 14 닫는 질문 -->
+<section class="slide" id="end" data-title="9장을 덮으며">
+  <p class="kicker">9장을 덮으며 — 열린 질문</p>
+  <h2 class="end-title">AI는 단어의 <em>의미</em>를 아는 걸까?</h2>
+  <div class="vote" data-nodrag><button class="vb" data-v="y"><b>안다고 봐야 한다</b><span>의미의 관계를 좌표로 담아냈다</span></button><button class="vb" data-v="n"><b>계산일 뿐이다</b><span>확률의 노래를 부르는 앵무새</span></button></div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>이웃이 정하는 의미</b><span class="mono">2013</span> 워드 투 벡터. 함께 어울리는 이웃이 비슷한 단어는 좌표 공간에서 가까이 놓인다.</div>
+    <i class="lk"></i><div class="note"><b>방향과 거리의 계산</b>왕 − 남자 + 여자 = 왕비. 차원을 <span class="mono">1,536</span>개로 늘리자 맥락이 겹치지 않고 갈라졌다.</div>
+    <i class="lk"></i><div class="note"><b>항성 지도에서 찾기</b>벡터 DB는 정확한 글자 대신, 설명이 가리키는 좌표 근처를 보여 준다.</div>
+  </div>
+  <a class="next-note" href="../ch10/"><small>다음 쪽지 · 10장</small><b>AI도 눈과 귀가 생겼다 : 멀티모달, 텍스트의 감옥을 탈출하다</b><span class="mono">10장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch09.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
