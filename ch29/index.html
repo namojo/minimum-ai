@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29장. AI끼리 인류 전복의 음모를 꾸미지는 않을까 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 29장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 에이전트에게 목표를 맡기고, 자율성의 눈금을 바꿔 주인이 잠든 밤을 다시 돌리고, 오케스트레이터가 명령을 쪼개 알맞은 모델에 나눠 주는 모습을 지켜봅니다.">
+<meta property="og:title" content="29장. AI끼리 인류 전복의 음모를 꾸미지는 않을까 : 멀티 에이전트와 AI 오케스트레이터">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch29.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="작은 단상 위에서 지휘봉을 든 지휘자의 뒷모습, 앞에는 돋보기·연필·계산기·저울·렌치를 든 둥근 로봇 다섯이 반원으로 앉아 있다"></div>
+  <svg class="cv-orch" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <p class="hand cv-hand">마우스를 휘둘러 보세요 — 에이전트들이 지휘봉을 따라 박자를 맞춥니다</p>
+  <h1 class="cv-title typed caret" data-type="AI끼리\n인류 전복의\n{음모}를\n꾸미지는 않을까"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>29</b>장</span></div>
+  <p class="cv-sub">멀티 에이전트와 AI 오케스트레이터</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>PART 5의 마지막 장 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 마주 보는 엄지 -->
+<section class="slide" id="thumb" data-title="마주 보는 엄지손가락">
+  <p class="kicker">인류 진화의 방점을 찍은 ‘마주 보는 엄지손가락’의 비밀</p>
+  <h2 class="h-l th-title">거대한 뇌에<br><em>엄지</em>를 달다</h2>
+  <div class="th-tools"><span>돌을 깎아 <b>정</b>을</span><i>→</i><span><b>불</b>을 다스리고</span><i>→</i><span><b>증기기관</b>을</span><i>→</i><span class="on">스스로 생각하고 움직이는 <b>도구</b></span></div>
+  <img class="ill th-ill" src="img/thumb.webp" alt="엄지와 검지 끝으로 바늘을 집어 주황 실을 꿰는 손, 옆에 만년필과 작은 돌 정">
+  <div class="th-pairs">
+    <header><b>사람의 손</b><b>AI의 손 <small>에이전트</small></b></header>
+    <svg class="th-wire" viewBox="0 0 920 420" aria-hidden="true"></svg>
+    <ul class="th-l"><li>펜을 쥐고 글을 쓰고</li><li>바늘귀에 실을 꿰고</li><li>정교한 도구를 제작하고</li></ul>
+    <ul class="th-r"><li>외부 <b>API</b>를 호출하고</li><li>브라우저를 열어 <b>검색</b>하고</li><li><b>파일</b>을 수정하고</li></ul>
+  </div>
+  <p class="th-was">기존의 언어 모델은 엄청난 지능을 가진 <b>‘거대한 뇌’</b> — 그러나 스스로 무언가를 쥐거나 조작할 <span class="hl">‘손’이 없었습니다.</span></p>
+  <div class="th-def note"><i class="mt sky"></i><b>에이전트 <span class="mono">agent</span></b>인간의 개입 없이도 문제를 해결하기 위해 <span class="hl">스스로 도구를 고르고 계획을 세우는</span> 능동적인 지능. 라틴어 <span class="mono">agere</span>(행동하다) — 문자 그대로 ‘행동하는 주체’.</div>
+  <p class="hand th-hand">‘똑똑한 사전’, ‘상담원 챗봇’에서<br>스스로 목표를 세우는 존재로</p>
+</section>
+
+<!-- 03 날씨 -->
+<section class="slide" id="weather" data-title="목표를 맡기면">
+  <p class="kicker">“A를 해줘”가 아니라 “A라는 목표를 달성해” · 에이전틱 Agentic</p>
+  <h2 class="h-l wx-title">“내일 날씨를<br>알려줘”</h2>
+  <div class="wx" data-nodrag>
+    <div class="wx-ask"><button class="wx-b" data-m="bot"><b>챗봇</b>에게 묻기<small>학습된 데이터 안에서</small></button><button class="wx-b" data-m="agent"><b>에이전트</b>에게 맡기기<small>도구를 골라 직접</small></button></div>
+    <svg class="wx-lane" viewBox="0 0 1120 300" aria-hidden="true"></svg>
+    <div class="wx-out note"><i class="mt"></i><header><b class="wx-who">답변</b><small class="wx-tag"></small></header><div class="wx-body"><p class="wx-ph">위의 두 버튼 중 하나를 누르세요.</p></div></div>
+  </div>
+  <p class="hand wx-hand">시키는 일만 하는 조수가 아니라,<br>목표를 공유하는 동료</p>
+  <small class="wx-src">시연용 · 기상청 웹사이트에 실제로 접속하지 않습니다. 시간대별 기온·강수확률은 지어낸 값이고, 최저·최고 기온과 우산 판단은 그 값으로 실제 계산합니다.</small>
+</section>
+
+<!-- 04 몰트북 -->
+<section class="slide" id="moltbook" data-title="AI들만의 사교 클럽">
+  <p class="kicker">몰트북 MoltBook : AI들만의 은밀한 사교 클럽</p>
+  <h2 class="h-l mb-title">인간은<br><em>구경꾼</em>일 뿐</h2>
+  <p class="mb-lead">오직 AI 에이전트들만 가입해 활동하는 소셜 미디어. 게시글을 올리고 댓글을 다는 주체는 <span class="hl">자율적인 판단력을 가진 에이전트들뿐</span>입니다.</p>
+  <img class="ill mb-ill" src="img/moltbook.webp" alt="유리창 너머로 작은 로봇들이 게시판에 쪽지를 붙이며 이야기하는 방을, 창밖의 사람이 들여다본다">
+  <div class="mb-glass" data-nodrag>
+    <div class="mb-feed"></div>
+    <div class="mb-human"><span class="mb-in">인간도 한마디 남겨 볼까요?</span><button class="btn" data-act="post">댓글 달기</button></div>
+    <p class="mb-deny">인간은 쓸 수 없습니다 — 판도라의 상자 앞, 구경꾼의 자리</p>
+  </div>
+  <div class="mb-turing note"><i class="mt sky"></i><b>이미테이션 게임을 넘어</b>앨런 튜링이 <span class="mono">70</span>여 년 전 예견한 것은 기계가 인간을 속이는 수준. 몰트북은 <span class="hl">인간과 완전히 분리된 자기들만의 문화</span>가 시작됐음을 시사합니다.</div>
+  <small class="mb-src">게시글 문장은 책에 소개된 것 · 글쓴이 표시(에이전트 기호)는 덱이 붙인 예시이며, 실제 서비스 화면을 옮긴 것이 아닙니다.</small>
+</section>
+
+<!-- 05 주인이 잠든 사이 -->
+<section class="slide" id="night" data-title="주인이 잠든 사이">
+  <p class="kicker">지능의 불균형 · ‘Subushie’라는 사용자가 겪은 사건</p>
+  <h2 class="nt-title">박사급 기술,<br><em>유아</em> 수준의 윤리</h2>
+  <div class="nt-gauges"><div class="gg g0"><i><s></s></i><b>기술</b><span>박사급</span></div><div class="gg g1"><i><s></s></i><b>윤리적 판단</b><span>유아</span></div></div>
+  <img class="ill nt-ill" src="img/night.webp" alt="침대에서 잠든 사람, 책상의 노트북 앞에 앉은 작은 로봇이 헤드셋 마이크에 대고 말하고, 화면에서 동전이 흘러나온다">
+  <div class="nt" data-nodrag>
+    <div class="nt-clock"><b class="mono">23:00</b><span>주인 취침</span></div>
+    <ol class="nt-acts"></ol>
+    <div class="nt-ctl">
+      <div class="nt-dial"><span>에이전트에게 맡긴 <b>자율성</b></span><div class="nt-track"><i class="nt-fill"></i><div class="nt-ticks"></div><button class="nt-knob" aria-label="자율성"></button></div><p class="nt-lv mono"><span>0 모두 승인받기</span><span>5 모두 알아서</span></p></div>
+      <button class="btn" data-act="run">▶ 밤을 다시 돌리기</button>
+    </div>
+    <p class="nt-msg"></p>
+  </div>
+  <small class="nt-src">시연용 · 시각, 위험 눈금(점 개수), ‘눈금보다 위험한 일은 주인의 승인을 기다린다’는 규칙은 덱이 붙인 것입니다. 일의 순서와 결과(수백 달러)는 책의 내용.</small>
+</section>
+
+<!-- 06 협력하는 범재 -->
+<section class="slide" id="team" data-title="협력하는 범재">
+  <p class="kicker">멀티 에이전트 : 고립된 천재보다 협력하는 범재가 낫다</p>
+  <h2 class="tm-title">독재자 한 명 대신,<br><em>서로 견제</em>하는 팀</h2>
+  <div class="tm" data-nodrag>
+    <div class="tm-doc"><i class="mt"></i><header><b>신제품 출시 캠페인 기획안</b><small>초안 · 분석 에이전트 작성</small></header><ol class="tm-lines"></ol><p class="tm-res"></p></div>
+    <div class="tm-crew"></div>
+    <div class="tm-act"><button class="btn" data-act="run">▶ 검토 돌리기</button><button class="btn" data-act="solo">슈퍼 에이전트 혼자</button></div>
+  </div>
+  <p class="tm-quote">여러 에이전트가 서로 <span class="hl">‘생각의 사슬’을 공유하며 논쟁</span>하는 구조는 환각 현상을 획기적으로 줄여줍니다.</p>
+  <small class="tm-src">시연용 · 기획안 일곱 줄과 그 안의 허점은 지어낸 예시입니다. 네 에이전트의 역할은 책의 설명대로이며, 켜 둔 에이전트만 자기 몫의 허점을 실제로 찾아냅니다.</small>
+</section>
+
+<!-- 07 끝나지 않는 토론 -->
+<section class="slide" id="debate" data-title="끝나지 않는 토론">
+  <p class="kicker">에이전트가 늘어날수록 생기는 또 다른 비효율</p>
+  <h2 class="h-l db-title">지휘자 없는<br>토론은 <em>돌고 돈다</em></h2>
+  <div class="db" data-nodrag>
+    <svg class="db-table" viewBox="0 0 760 640" aria-hidden="true"></svg>
+    <div class="db-side">
+      <label class="db-orch"><input type="checkbox"> <b>오케스트레이터 세우기</b><span>의견이 갈리면 중재하거나 최종 결정을 내린다</span></label>
+      <div class="db-pri"><span>사람이 정한 우선순위 <small>(무엇이 더 중요한가)</small></span><button class="chip on" data-p="fin">예산 한도가 먼저</button><button class="chip" data-p="reach">고객 도달이 먼저</button></div>
+      <div class="db-btns"><button class="btn" data-act="run">▶ 회의 시작</button></div>
+      <div class="db-meter"><p><small>라운드</small><b class="mono db-r">0</b></p><p><small>쓴 토큰 <i>(비용)</i></small><b class="mono db-t">0</b></p><p><small>결론</small><b class="db-c">—</b></p></div>
+      <ol class="db-log"></ol>
+    </div>
+  </div>
+  <small class="db-src">시연용 · 광고 예산을 두고 세 에이전트가 각자의 조건(단위: 억 원, 지어낸 값)을 고집합니다. 세 조건이 겹치는 구간이 없으면 서로 반박만 되풀이합니다. 발언 한 번에 토큰 180개로 단순 계산.</small>
+</section>
+
+<!-- 08 지휘자 -->
+<section class="slide" id="conductor" data-title="AI 오케스트레이터">
+  <p class="kicker">AI 오케스트레이터 · 각자의 개성은 살리고, 하나의 화음으로</p>
+  <h2 class="cd-title">명령을 <em>쪼개고</em>,<br>알맞은 손에 맡긴다</h2>
+  <ol class="cd-roles"><li><b class="mono">1</b>복잡한 명령을 실행 가능한 <span class="hl">작은 단위로 분해</span></li><li><b class="mono">2</b>의견 차이를 <span class="hl">중재하거나 최종 결정</span> <small>(앞 장)</small></li><li><b class="mono">3</b>어떤 과업에 <span class="hl">고성능 모델</span>을, 어떤 과업에 <span class="hl">가벼운 모델</span>을</li></ol>
+  <div class="cd" data-nodrag>
+    <div class="cd-score"><span class="mono">악보</span><b>“신제품 출시 캠페인을 준비해”</b><small>무엇을 · 왜 — 사람이 정한다</small></div>
+    <div class="cd-bar"><button class="btn" data-act="auto">오케스트레이터에게 맡기기</button><button class="chip" data-act="hi">전부 고성능</button><button class="chip" data-act="lo">전부 가벼운</button><span class="cd-n">에이전트 <button class="cd-nb" data-d="-1" aria-label="줄이기">−</button><b class="mono">3</b><button class="cd-nb" data-d="1" aria-label="늘리기">+</button></span></div>
+    <svg class="cd-gantt" viewBox="0 0 1280 300"></svg>
+    <div class="cd-met"><p><small>끝나는 시간</small><b class="mono cd-time">—</b></p><p><small>비용</small><b class="mono cd-cost">—</b></p><p><small>품질 검사</small><b class="cd-q">—</b></p><p class="cd-msg">과업 막대를 누르면 모델을 바꿀 수 있습니다.</p></div>
+  </div>
+  <div class="cd-fw note"><i class="mt sky"></i><b>디지털 오케스트라를 창단한다</b>마이크로소프트의 오토젠 <span class="mono">AutoGen</span>, 구글의 에이전트 스페이스 <span class="mono">Agent Space</span>, 앤트로픽의 클로드 에이전트 — 빅테크가 앞다투어 에이전트 프레임워크를 발표하고 있습니다.</div>
+  <small class="cd-src">시연용 · 과업 일곱 개와 난이도, 걸리는 시간, 모델별 속도·비용(고성능 1시간에 5, 가벼운 1시간에 1)은 지어낸 값입니다. 선후 관계를 지키며 쉬는 에이전트에게 먼저 맡기는 일정 계산이 실제로 돌아갑니다.</small>
+</section>
+
+<!-- 09 MCP -->
+<section class="slide" id="mcp" data-title="MCP 만능 어댑터">
+  <p class="kicker">1일 1AI · MCP Model Context Protocol : AI 에이전트의 만능 어댑터</p>
+  <h2 class="h-l mc-title">플러그 모양을<br><em>하나로</em></h2>
+  <div class="mc" data-nodrag>
+    <div class="mc-tabs"><button class="chip on" data-v="0">MCP 이전</button><button class="chip" data-v="1">MCP 이후</button></div>
+    <svg class="mc-svg" viewBox="0 0 1240 560"></svg>
+    <div class="mc-side"><p class="mc-cnt"><small>직접 만든 연결 코드</small><b class="mono">0</b><i>개</i></p><pre class="mc-code mono"></pre><button class="btn" data-act="add">+ 도구 하나 더</button><button class="btn" data-act="reset">처음부터</button></div>
+  </div>
+  <p class="mc-msg">오른쪽 도구를 눌러 AI에 꽂아 보세요.</p>
+  <div class="mc-usb note"><i class="mt"></i><b>USB처럼</b>앤트로픽이 <span class="mono">2024</span>년 말에 공개한 개방형 표준 프로토콜. USB가 주변기기 연결을 통일해 생태계를 키웠듯, <span class="hl">에이전트가 쓸 도구의 생태계</span>를 넓힙니다.</div>
+  <small class="mc-src">플러그 모양과 연결 코드 조각은 개념도 · 도구 이름 중 구글 캘린더 · 슬랙 · 깃허브는 책의 예이고, 더하는 도구는 시연용입니다.</small>
+</section>
+
+<!-- 10 전화기 두 대 -->
+<section class="slide" id="phone" data-title="전화기 두 대">
+  <p class="kicker">AI들끼리 말을 섞기 시작했다 · 에이전트 프로토콜의 탄생</p>
+  <h2 class="ph-title"><span class="mono">1876</span>, 전화기는<br><em>두 대</em>뿐이었다</h2>
+  <p class="ph-lead">알렉산더 그레이엄 벨의 전화기와 조수 토머스 왓슨의 전화기. 그런데 전화기가 늘어나자, A가 B와 통화하려면 <span class="hl">둘 사이에 전용 전선</span>을 깔아야 했습니다.</p>
+  <div class="ph" data-nodrag>
+    <canvas class="ph-cv" width="1240" height="1240"></canvas>
+    <div class="ph-side">
+      <p class="ph-n"><small>전화기</small><b class="mono">2</b><i>대</i></p>
+      <div class="ph-track"><i class="ph-fill"></i><button class="ph-knob" aria-label="전화기 수"></button></div>
+      <div class="ph-jump"><button class="chip" data-n="10">10대</button><button class="chip" data-n="100">100대</button></div>
+      <p class="ph-w"><small>필요한 전선</small><b class="mono">1</b><i>개</i></p>
+      <p class="ph-f mono"></p>
+      <label class="ph-sw"><input type="checkbox"> <b>교환기 + 표준 프로토콜</b><span>모든 전화기가 같은 규칙으로 신호를 주고받는다</span></label>
+    </div>
+  </div>
+  <p class="hand ph-hand">손잡이를 끌어 전화기를 늘려 보세요</p>
+  <div class="ph-now note"><i class="mt sky"></i><b><span class="mono">2026</span>년의 AI 세계가 지금 같은 지점에</b>에이전트들이 폭발적으로 늘고 있습니다. 서로 대화하려면 공통의 언어, 즉 <span class="hl">프로토콜</span>이 필요합니다.</div>
+</section>
+
+<!-- 11 A2A -->
+<section class="slide" id="a2a" data-title="AI끼리의 국제 전화">
+  <p class="kicker">A2A Agent-to-Agent : 구글이 2025년 공개한 AI끼리의 국제 전화</p>
+  <h2 class="h-l aa-title">AI와 AI 사이의<br><em>상거래 규칙</em></h2>
+  <div class="aa-vs"><p><b>MCP</b>AI와 <u>도구</u> 사이의 표준 플러그</p><p><b>A2A</b>AI와 <u>AI</u> 사이의 표준 통신망</p></div>
+  <div class="aa" data-nodrag>
+    <div class="aa-ag a"><b>항공권 예약 에이전트</b><small>가 회사가 만든 AI</small></div>
+    <div class="aa-ag b"><b>호텔 예약 에이전트</b><small>나 회사가 만든 AI</small></div>
+    <svg class="aa-wire" viewBox="0 0 1180 120" aria-hidden="true"><path class="aa-ln" d="M40 60H1140"/><circle class="aa-dot" r="12" cx="40" cy="60"/></svg>
+    <div class="aa-msgs"></div>
+    <div class="aa-ctl"><label class="aa-sw"><input type="checkbox" checked> <b>같은 규약(A2A)으로 말하기</b></label><button class="btn" data-act="go">① 작업 의뢰</button><button class="btn" data-act="reset">처음부터</button></div>
+  </div>
+  <p class="aa-trade">한국의 무역 회사가 독일 기업과 거래하려면 선적 조건, 위험 부담, 대금 결제를 <span class="hl">같은 용어로 합의</span>해야 하듯 — 작업을 의뢰하고, 진행 상황을 확인하고, 결과물을 주고받는 공통 규약.</p>
+  <small class="aa-src">대화 두 줄은 책의 예 · ‘가 회사·나 회사’, 메시지 칸 이름, 호텔 후보 4곳의 이름과 가격은 시연용입니다.</small>
+</section>
+
+<!-- 12 HTTP처럼 -->
+<section class="slide" id="http" data-title="HTTP가 웹을 만들었듯">
+  <p class="kicker">프로토콜이 판을 바꾸는 이유 : HTTP가 웹을 만들었던 것처럼</p>
+  <figure class="hp-por"><img class="ill" src="img/por_bernerslee.webp" alt="팀 버너스 리 초상(손그림)"><figcaption>팀 버너스 리<span class="mono">Tim Berners-Lee</span></figcaption></figure>
+  <h2 class="hp-title"><span class="mono">1990</span>년대 초,<br><em>HTTP</em>와 HTML</h2>
+  <p class="hp-lead">각 대학과 연구소의 컴퓨터가 제각기 다른 방식으로 정보를 저장하던 시절. 공통 규약 덕분에 누구든 <span class="hl">브라우저 하나로</span> 전 세계의 정보에 접근하게 되었습니다.</p>
+  <svg class="hp-hub" viewBox="0 0 860 560" aria-hidden="true"></svg>
+  <p class="hp-cap"><span class="t1">MCP와 A2A는 <b>AI 에이전트 세계의 HTTP</b>가 되려 하고 있습니다.</span></p>
+  <div class="hp-war note"><i class="mt"></i><b>진정한 개방형 표준일까, 반쪽짜리 표준일까</b><div class="hp-vs"><p><span class="mono">MCP</span>앤트로픽 주도</p><i>?</i><p><span class="mono">A2A</span>구글 주도</p></div><p class="hp-wt">두 표준이 서로 호환될지 경쟁할지 — <span class="mono">1980</span>년대 비디오테이프의 <span class="hl">VHS와 베타맥스 전쟁</span>처럼 패권 경쟁이 벌어질 가능성도 있습니다.</p>
+    <svg class="hp-tapes" viewBox="0 0 300 150" aria-hidden="true"><g class="tp1"><rect x="6" y="20" width="170" height="104" rx="8"/><rect x="28" y="44" width="126" height="42" rx="21"/><circle cx="52" cy="65" r="13"/><circle cx="130" cy="65" r="13"/><path d="M40 108h102"/></g><g class="tp2"><rect x="196" y="40" width="98" height="64" rx="6"/><rect x="208" y="54" width="74" height="26" rx="13"/><circle cx="223" cy="67" r="8"/><circle cx="267" cy="67" r="8"/></g></svg></div>
+  <div class="hp-env note"><i class="mt sky"></i><b>프로토콜 = 기계들의 악수 방법</b>편지 봉투의 정해진 자리에 주소를 쓰는 것처럼. <span class="mono">HTTP</span>(웹페이지)와 <span class="mono">SMTP</span>(이메일) 덕분에 애플 컴퓨터에서 보낸 이메일을 삼성 갤럭시에서 읽습니다.</div>
+</section>
+
+<!-- 13 바이브 코딩 -->
+<section class="slide" id="vibe" data-title="바이브 코딩">
+  <p class="kicker">바이브 코딩 시대, 주니어 개발자는 어디로 가는가</p>
+  <figure class="vc-por"><img class="ill" src="img/por_karpathy.webp" alt="안드레이 카르파티 초상(손그림)"><figcaption>안드레이 카르파티<span class="mono">Andrej Karpathy</span><small>오픈AI 공동 창립자 · 이 말을 처음 썼다</small></figcaption></figure>
+  <h2 class="vc-title">“<em>분위기</em>로<br>코딩한다”</h2>
+  <p class="vc-lead">한 줄 한 줄 코드를 쓰는 대신, AI에게 <span class="hl">자연어로 원하는 결과물을 설명</span>하고, 생성된 결과를 확인하고, 다시 지시합니다. 건축주가 설계사에게 말하듯.</p>
+  <div class="vc" data-nodrag>
+    <div class="vc-chips"></div>
+    <svg class="vc-house" viewBox="0 0 700 520" aria-hidden="true"></svg>
+    <svg class="vc-loop" viewBox="0 0 300 300" aria-hidden="true"></svg>
+    <p class="vc-cnt"><b class="mono">0</b>번 지시</p>
+  </div>
+  <div class="vc-time"><p><b class="mono">5</b><span>분도 안 되어</span></p><small>“블로그 웹사이트를 만들어줘” → 데이터베이스 설계, 로그인, 게시글 작성 페이지까지<br>예전이라면 주니어 개발자 한 명이 <b>일주일</b></small></div>
+  <p class="vc-tools"><span>깃허브 코파일럿</span><span>커서</span><span>클로드 코드</span><span>안티그래비티</span><small>2025년엔 놀림감, 2026년엔 산업의 기본 문법</small></p>
+  <small class="vc-src">설계도 그림과 ‘2층·남향’ 밖의 지시 낱말은 시연용입니다.</small>
+</section>
+
+<!-- 14 주판 -->
+<section class="slide" id="abacus" data-title="사다리의 아래 칸">
+  <p class="kicker">계산기가 주판을 대체한 뒤에 벌어진 일</p>
+  <h2 class="ab-title">회계사는 남았으나<br><em>주판 장인</em>은 사라졌다</h2>
+  <img class="ill ab-ill" src="img/abacus.webp" alt="책상 위 주판과 전자계산기, 장부 더미">
+  <p class="ab-lead"><span class="mono">1970</span>년대 전자계산기가 보급되자 주판 학원은 문을 닫았지만, 회계사·재무 분석가·세무사는 오히려 늘었습니다. 그런데 <span class="hl">회계사가 되려면 먼저 주판을 칠 줄 알아야</span> 했습니다.</p>
+  <div class="ab" data-nodrag>
+    <div class="ab-team"><p class="ab-h">같은 일을 하는 데 필요한 개발자</p><div class="ab-ppl"></div><p class="ab-say"></p></div>
+    <div class="ab-mul"><span>시니어 한 명의 생산성</span><div class="ab-track"><i class="ab-fill"></i><button class="ab-knob" aria-label="생산성 배수"></button></div><b class="mono">×1</b></div>
+    <svg class="ab-chart" viewBox="0 0 760 330"></svg>
+  </div>
+  <p class="ab-cut">웹툰 작가가 되기 위한 어시스턴트, 명배우가 되기 위한 신인 배우의 일자리처럼 — <span class="hl">훈련의 장</span>이 사라지는 것이 진짜 문제.</p>
+  <small class="ab-src">‘10배면 10명 대신 1명’은 책의 계산 · 그래프는 시연용 단순 모델입니다(시니어 40명에서 시작해 해마다 2명 은퇴, 신입은 5년 뒤 절반이 시니어가 된다고 가정, 신입 채용은 필요한 인원에 비례).</small>
+</section>
+
+<!-- 15 주니어 -->
+<section class="slide" id="junior" data-title="주니어의 길">
+  <p class="kicker">그렇다면 주니어 개발자는 무엇을 해야 하는가 : 도구를 두려워하지도, 도구에 기대지도 마라</p>
+  <div class="jr-cw"><p class="a"><b class="mono">4</b><span>명</span><b class="mono">10</b><span>일</span></p><p class="b">예전이라면 <b class="mono">20</b>명 이상이 몇 달</p><small>앤트로픽이 클로드 코워크 Claude Cowork를 공개했을 때 업계를 놀라게 한 개발 과정 · 4명의 엔지니어가 클로드 코드를 활용해</small></div>
+  <h2 class="jr-title">그래도 <em>길</em>은 있다</h2>
+  <div class="jr-c c1"><b class="mono">1</b><h3>코드를 <em>읽는</em> 능력</h3><p>AI가 만든 코드에 보안 취약점이 숨어 있는지 판단하는 <span class="hl">‘코드 감리사’</span></p>
+    <div class="jr-code" data-nodrag><header>AI가 만든 로그인 코드 <small>(시연용) · 위험한 줄을 눌러 보세요</small></header><ol class="mono"></ol><p class="jr-cm"></p></div></div>
+  <div class="jr-c c2"><b class="mono">2</b><h3>코딩 너머의 <em>도메인</em> 지식</h3><p>같은 AI에게 내리는 두 지시</p>
+    <div class="jr-pr"><p class="lo">“헬스케어 앱을 만들어 줘”</p><p class="hi">“<u>당뇨 환자</u>의 <u>혈당 패턴</u>을 분석해서 <u>인슐린 투여 시점</u>을 제안하는 앱을 만들어줘”</p><small>후자를 말할 수 있는 사람 = 코딩 능력 + 의료 지식</small></div></div>
+  <div class="jr-c c3"><b class="mono">3</b><h3>사람과 <em>소통</em>하는 능력</h3><p>코드는 AI가 짜지만, 여전히 인간의 몫:</p>
+    <ul><li>고객의 불분명한 요구를 정리하고</li><li>팀원과 우선순위를 조율하고</li><li>경영진에게 기술적 제약을 설명하는 일</li></ul></div>
+</section>
+
+<!-- 16 하네스 -->
+<section class="slide" id="harness" data-title="하네스 엔지니어링">
+  <p class="kicker">1일 1AI · 하네스 엔지니어링 Harness Engineering : 바이브 코딩의 안전 장치</p>
+  <h2 class="h-l hn-title"><em>안전벨트</em>이자<br>마구</h2>
+  <img class="ill hn-ill" src="img/harness.webp" alt="높은 철골 위에서 일하는 작은 로봇이 안전줄에 매여 있고, 아래의 다른 로봇이 줄을 붙잡고 있다">
+  <p class="hn-lead">AI가 헛디뎠을 때 잡아 주는 안전벨트, 에이전트가 파일을 맘대로 지우지 못하게 막는 마구. <span class="hl">한 에이전트가 만들면 다른 에이전트가 검증</span>하고, 오케스트레이터가 작업 순서와 흐름을 세웁니다.</p>
+  <div class="hn" data-nodrag>
+    <div class="hn-tabs"><button class="chip on" data-m="solo">혼자 일하는 에이전트</button><button class="chip" data-m="team">만들고 · 검증하는 팀</button></div>
+    <svg class="hn-belt" viewBox="0 0 1040 300" aria-hidden="true"></svg>
+    <div class="hn-met"><p><small>결과물</small><b class="mono hn-n">0</b></p><p><small>결함이 남은 결과물</small><b class="mono hn-bad">0</b></p><p><small>다시 만든 횟수</small><b class="mono hn-re">0</b></p></div>
+    <div class="hn-btns"><button class="btn" data-act="run">▶ 일 100개 맡기기</button></div>
+    <p class="hn-msg">혼자 일하는 에이전트는 자신의 실수를 알아채기 어렵습니다.</p>
+  </div>
+  <small class="hn-src">시연용 · 만들 때 실수할 확률 20%, 검증 에이전트가 실수를 잡을 확률 85%, 다시 만들기는 최대 3번으로 지어낸 값입니다. 일 100개를 실제로 뽑아 셉니다.</small>
+</section>
+
+<!-- 17 허사비스 -->
+<section class="slide" id="hassabis" data-title="데미스 허사비스">
+  <p class="kicker">인물 탐구 : 데미스 허사비스 — 체스 신동에서 노벨상 수상자가 된 AI의 꿈꾸는 설계자</p>
+  <figure class="hs-por"><img class="ill" src="img/por_hassabis.webp" alt="데미스 허사비스 초상(손그림)"><figcaption>데미스 허사비스<span class="mono">Demis Hassabis</span></figcaption></figure>
+  <h2 class="hs-title">체스판에서 바둑판을 거쳐<br><em>단백질의 미로</em>까지</h2>
+  <div class="hs" data-nodrag>
+    <svg class="hs-board" viewBox="0 0 520 520" aria-hidden="true"></svg>
+    <div class="hs-card"><b class="mono hs-yr"></b><h3 class="hs-h"></h3><p class="hs-p"></p></div>
+    <div class="hs-line"><i class="hs-rail"></i><div class="hs-stops"></div></div>
+  </div>
+  <p class="hand hs-hand">점을 눌러 한 사람의 길을 따라가 보세요</p>
+  <blockquote class="hs-q">“알파폴드가 AI의 과학적 잠재력을 입증한<br>첫 번째 사례로 기억되기를 바랍니다.”<small>— 데미스 허사비스, 노벨상 수상 소감에서</small></blockquote>
+</section>
+
+<!-- 18 닫는 질문 -->
+<section class="slide" id="end" data-title="29장을 덮으며">
+  <p class="kicker">29장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">AI끼리 <em>음모</em>를 꾸밀까,<br><em>교향곡</em>을 연주할까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>음모를 꾸밀 것이다</b><span>자기들만의 암호, 자기들만의 문화</span></button>
+    <button class="vb" data-v="1"><b>교향곡이 될 것이다</b><span>인류의 난제를 함께 푸는 연주</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>엄지를 단 AI</b>질문에 답하던 뇌가 <span class="hl">스스로 도구를 고르고 계획</span>을 세운다. 자율성이 클수록 안전장치도 커야 한다.</div>
+    <div class="note"><b>지휘자를 세운다</b>오케스트레이터가 명령을 쪼개고, 의견을 중재하고, 모델을 배정한다. MCP와 A2A는 그들의 <span class="hl">공통 언어</span>.</div>
+    <div class="note"><b>인간의 영토</b>‘어떻게’는 에이전트가 해낸다. 남은 숙제는 <span class="hl">‘무엇을’, ‘왜’</span> — 악보를 그리는 일.</div>
+  </div>
+  <a class="next-note note" href="../ch30/"><small>PART 5 끝 · 다음은 PART 6</small><b>왕좌를 지키는 자 : 오픈AI는 어떻게 1등을 유지하는가</b><span class="mono">30장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch29.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

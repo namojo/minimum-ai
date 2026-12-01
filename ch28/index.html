@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28장. AGI : 우리는 이미 29일째 밤에 서 있는가 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 28장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 하루에 두 배씩 자라는 연못을 하루씩 넘겨 보고, 눈대중 예측이 얼마나 빗나가는지 재 보고, 한 가지 재주만 가진 기계와 겨뤄 보고, AI의 단계를 사람들 사이에 세워 봅니다.">
+<meta property="og:title" content="28장. AGI : 우리는 이미 29일째 밤에 서 있는가">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch28.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="연꽃잎이 수면의 절반을 덮은 둥근 호수, 짧은 나무 다리 끝에 선 사람의 뒷모습, 낮게 뜬 초승달"></div>
+  <svg class="cv-rip" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <p class="cv-agi mono">AGI :</p>
+  <h1 class="cv-title typed caret" data-type="우리는 이미\n29일째 밤에\n{서 있는가}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>28</b>장</span></div>
+  <p class="hand cv-hand">수면에 마우스를 대 보세요 — 물결이 번집니다</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>AGI = Artificial General Intelligence, 일반 인공지능 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 하루에 두 배 -->
+<section class="slide" id="pond" data-title="하루에 두 배">
+  <p class="kicker">호수에 연꽃이 피기 시작했습니다 · 매일 그 면적이 두 배씩 늘어난다고 가정해 봅시다</p>
+  <h2 class="pd-title">30일째에 다 찬다면,<br><em>절반</em>은 언제?</h2>
+  <div class="pd" data-nodrag>
+    <div class="pd-lake"><canvas width="980" height="600"></canvas><svg viewBox="0 0 980 600" aria-hidden="true"><ellipse class="pd-rim" cx="490" cy="300" rx="472" ry="282"/></svg></div>
+    <div class="pd-read"><p class="pd-day"><b class="mono">1</b><span>일째</span></p><p class="pd-pct"><small>호수의</small><b class="mono">0.000000186</b><i>%</i></p><p class="pd-bar"><i></i></p><p class="pd-say"></p></div>
+    <div class="pd-strip"></div>
+    <div class="pd-ctl"><button class="btn" data-act="play">▶ 1일부터 하루씩</button><p class="pd-msg">아래 칸에서 <b>절반이 차는 날</b>이라고 생각하는 날을 먼저 눌러 보세요.</p></div>
+  </div>
+  <p class="hand pd-hand"></p>
+  <small class="pd-src">단순 계산 · 30일째의 면적을 1로 두고 하루 거슬러 갈 때마다 절반으로 나눈 값(2<sup>날짜−30</sup>)입니다 · 연꽃잎 그림은 그 넓이만큼 실제로 칠합니다</small>
+</section>
+
+<!-- 03 겨우 4분의 1 -->
+<section class="slide" id="ease" data-title="겨우 4분의 1">
+  <p class="kicker">사람들은 28일까지도 여유를 부리다가 · 마지막 하루 이틀 사이에 경악합니다</p>
+  <h2 class="es-title">“<em>겨우</em> 4분의 1밖에<br>안 찼네”</h2>
+  <svg class="es-chart" viewBox="0 0 1000 520" data-nodrag></svg>
+  <div class="es-side" data-nodrag>
+    <p class="es-today"><span>오늘은</span><b class="mono">28</b><span>일째</span><small>호수의 <b class="mono es-cov">25</b>%가 찼다</small></p>
+    <div class="es-track"><i class="es-rail"></i><i class="es-fill"></i><button class="es-knob" aria-label="오늘 날짜"></button><p class="es-ticks mono"><span>1</span><span>10</span><span>20</span><span>29</span></p></div>
+    <div class="es-cards"><div class="es-card lin"><small>눈대중 · 지금까지의 속도 그대로라면 다 차기까지</small><p>앞으로 <b class="mono es-lin">84</b><span class="es-lu">일</span></p></div>
+    <div class="es-card exp"><small>실제 · 하루에 두 배씩이라면 다 차기까지</small><p>앞으로 <b class="mono es-exp">2</b><span>일</span></p></div></div>
+  </div>
+  <div class="es-kz note"><i class="mt sky"></i><b>레이 커즈와일 · 《특이점이 온다》</b>미래학자 레이 커즈와일<span class="mono">Ray Kurzweil</span>은 우리가 지금 <span class="hl">이 28일과 29일 언저리 어딘가</span>에 서 있다고 주장했습니다.</div>
+  <p class="es-now">2026년을 살아가는 우리에게, 그 말이 더 이상 <span class="hl">먼 미래의 추상적인 이야기</span>처럼 들리지 않습니다.</p>
+  <small class="es-src">단순 계산 · 눈대중 = 첫날부터 오늘까지 찬 만큼이 매일 똑같이 늘어난다고 보고 그은 직선 · 손잡이를 끌어 날짜를 바꿔 보세요</small>
+</section>
+
+<!-- 04 좁은 인공지능 -->
+<section class="slide" id="narrow" data-title="좁은 인공지능">
+  <p class="kicker">이세돌 9단을 바둑판에서 꺾은 알파고 · 엄밀히 말하면 ‘좁은 인공지능’</p>
+  <h2 class="h-l nw-title">한 가지 재주만<br>가진 <em>천재</em></h2>
+  <img class="ill nw-ill" src="img/board.webp" alt="바둑돌이 놓인 나무 바둑판과 그 옆의 점심 그릇, 젓가락, 접힌 메뉴판">
+  <div class="nw" data-nodrag>
+    <svg class="nw-board" viewBox="0 0 480 480"></svg>
+    <p class="nw-score"><span>당신 <b class="mono s-w">0</b>승</span><span>무승부 <b class="mono s-d">0</b></span><span>기계 <b class="mono s-l">0</b>승</span></p>
+    <div class="nw-term">
+      <header><b>한 가지 재주 기계</b><small>판을 끝까지 읽는다</small></header>
+      <ol class="nw-log mono"></ol>
+      <form class="nw-form"><input class="nw-in" type="text" maxlength="40" placeholder="칸 번호(1~9)나 아무 말이나" autocomplete="off" spellcheck="false"><button class="btn" type="submit">보내기</button></form>
+      <div class="nw-chips"><button type="button" class="chip" data-q="다음 수는 어디?">다음 수는 어디?</button><button type="button" class="chip" data-q="오늘 점심 뭐 먹을까요?">오늘 점심 뭐 먹을까요?</button><button type="button" class="chip" data-q="처음부터">새 판</button></div>
+    </div>
+  </div>
+  <p class="nw-msg">세상 어느 누구도 따라갈 수 없을 만큼 바둑을 잘 두지만, <span class="hl">“오늘 점심 뭐 먹을까요?”</span>라는 질문 앞에서는 완전히 무용지물이 됩니다.</p>
+  <p class="hand nw-hand">칸을 눌러 이겨 보세요<br>— 이길 수 없습니다</p>
+  <small class="nw-src">시연용 · 바둑 대신 틱택토. 당신이 ×, 기계가 ○입니다. 이 작은 판에서 기계는 모든 수를 끝까지 읽어(미니맥스) 절대 지지 않습니다.</small>
+</section>
+
+<!-- 05 범용 지능 -->
+<section class="slide" id="general" data-title="범용 지능">
+  <p class="kicker">반면 AGI Artificial General Intelligence, 일반 인공지능은 다릅니다</p>
+  <h2 class="gn-title typed" data-type="스스로 학습하고 추론하며,\n낯선 환경에서도 유연하게 적응하는\n{인간 수준의 범용 지능}"></h2>
+  <div class="gn-ex">
+    <div class="note e0"><i class="mt sky"></i><b>사만다</b>영화 〈그녀(Her)〉에서 스칼렛 요한슨의 목소리로 등장하는 AI</div>
+    <div class="note e1"><i class="mt"></i><b>자비스</b>아이언맨 옆에서 모든 상황을 파악하고 처리해 주는 AI</div>
+  </div>
+  <svg class="gn-map" viewBox="0 0 640 560" data-nodrag></svg>
+  <div class="gn-tabs" data-nodrag><button class="chip on" data-k="ani">좁은 AI</button><button class="chip" data-k="agi">AGI</button></div>
+  <p class="gn-cap">재주 지도 <span>(개념도)</span> — 눌러서 바꿔 보세요</p>
+  <img class="ill gn-ill" src="img/general.webp" alt="처음 보는 파이프와 톱니바퀴 장치 앞에서 머리를 긁적이며 수첩을 든 둥근 머리 로봇">
+  <div class="gn-not"><s>특정 시험에서 <b class="mono">100</b>점을 받는 기계</s><p>처음 맞닥뜨린 문제 앞에서도 인간처럼</p><div class="gn-st"><span>당황하고,</span><span>고민하고,</span><span>해결책을 만들어내는 AI</span></div></div>
+  <p class="gn-q">그렇다면 그 문턱에 우리는 얼마나 가까이 와 있을까요.</p>
+</section>
+
+<!-- 06 천재들의 시간표 -->
+<section class="slide" id="clocks" data-title="천재들의 시간표">
+  <p class="kicker">천재들의 시간표가 다른 이유 · AGI는 언제 오는가</p>
+  <h2 class="ck-title">전문가들의 의견은<br>정말 <em>제각각</em>입니다</h2>
+  <div class="ck-mine note" data-nodrag><small>내 예측 — 아래 주황 손잡이를 끌어 보세요</small><p><b class="mono ck-yr">6</b>년 뒤</p><span class="ck-agree"></span></div>
+  <svg class="ck-svg" viewBox="0 0 1700 600" data-nodrag></svg>
+  <small class="ck-src">개념도 · 책이 소개한 전망을 책의 시점(2026년)에서 ‘몇 년 뒤’로 나란히 놓았습니다 · 연도가 적힌 것은 커즈와일의 2029년뿐 · 발언 시점은 사람마다 다릅니다</small>
+</section>
+
+<!-- 07 언제가 아니라 어떻게 -->
+<section class="slide" id="how" data-title="언제가 아니라 어떻게">
+  <p class="kicker">이 혼란스러운 예측의 소용돌이 속에서 놓치지 말아야 할 핵심</p>
+  <p class="hw-lead">AGI가 <span class="hw-y">2029년<i></i></span>에 오든 <span class="hw-y">2035년<i></i></span>에 오든</p>
+  <div class="hw-big"><span class="hw-when">언제<svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M20 150C160 120 380 170 580 104"/><path pathLength="1" d="M30 196C200 160 400 200 570 150"/></svg></span><span class="hw-ar">→</span><span class="hw-how">어떻게</span></div>
+  <p class="hw-body">더 중요한 것은 <span class="hl">그 문이 열리는 방식</span>과, 우리가 그 앞에서 <span class="hl">어떤 준비를 하고 있느냐</span>입니다.</p>
+  <p class="hand hw-hand">“언제”의 문제가 아니라<br>“어떻게”의 문제</p>
+</section>
+
+<!-- 08 성적표 대신 -->
+<section class="slide" id="report" data-title="성적표 대신">
+  <p class="kicker">2026년 현재, AI 업계에는 묘한 분위기가 감돌고 있습니다</p>
+  <h2 class="h-l rp-title">몇 점이 아니라<br><em>무엇을</em></h2>
+  <div class="rp-old note"><i class="mt sky"></i><small>불과 2년 전 — 새 모델이 나올 때마다 쏟아진 성적표</small>
+    <p class="rp-l"><span>수학 올림피아드 <b>금메달</b></span><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 24C150 16 420 28 596 14"/></svg></p>
+    <p class="rp-l"><span>변호사 시험 <b>상위 몇 퍼센트</b> 통과</span><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 20C200 30 400 12 596 22"/></svg></p>
+    <p class="rp-l"><span>“우리 모델이 벤치마크에서 <b>몇 점</b>입니다”</span><svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 22C180 14 380 30 596 18"/></svg></p>
+    <p class="rp-fade">그런 수치가 점점 의미를 잃어가고 있습니다</p>
+  </div>
+  <div class="rp-new"><small>오픈AI와 앤트로픽이 거의 동시에 신모델을 내놓으면서 앞세운 것</small><p>“이것으로 <em>무엇을 할 수 있는가</em>”</p><span>기계가 시험 문제를 잘 푸는 단계를 이미 넘어서서, <span class="hl">실제 세상의 문제를 다루기 시작했다</span>는 신호입니다.</span></div>
+  <svg class="rp-run" viewBox="0 0 1700 300" aria-hidden="true"><path class="rp-ground" d="M40 250H1660"/><path class="rp-path" pathLength="1" d="M120 250C520 250 820 240 1060 200S1460 90 1640 30"/></svg>
+  <blockquote class="rp-q"><p class="rp-qt typed" data-type="“우리는 이미 {사건의 지평선}을 넘어섰고,\n이륙은 시작됐다”"></p><small>— 샘 올트먼</small></blockquote>
+  <div class="rp-stop t0"><b class="mono">2025</b><p>AI 에이전트가 <span class="hl">실질적인 인지 업무</span>를 수행하기 시작</p></div>
+  <div class="rp-stop t1"><b class="mono">2026</b><p><span class="hl">새로운 통찰</span>을 도출하는 시스템</p></div>
+  <div class="rp-stop t2"><b class="mono">2027</b><p>실제 현장에서 일하는 <span class="hl">로봇</span></p></div>
+  <p class="hand rp-hand">연꽃으로 치면 — 28일과 29일 사이 어딘가</p>
+</section>
+
+<!-- 09 무릎은 어디에 -->
+<section class="slide" id="knee" data-title="무릎은 어디에">
+  <p class="kicker">무너지는 연구의 벽 · AGI는 갑자기 온다</p>
+  <h2 class="kn-title">기술은 늘 <em>갑자기</em><br>오는 것처럼 보인다</h2>
+  <svg class="kn-chart" viewBox="0 0 1160 560" data-nodrag></svg>
+  <div class="kn-side" data-nodrag>
+    <p class="kn-lb">세로 눈금의 꼭대기</p>
+    <div class="kn-zoom"><button class="kn-b" data-z="-1" aria-label="눈금 크게">−</button><b class="mono kn-top">100%</b><button class="kn-b" data-z="1" aria-label="눈금 작게">+</button></div>
+    <div class="kn-track"><i class="kn-rail"></i><button class="kn-knob" aria-label="눈금"></button><p class="mono"><span>100%</span><span>0.0001%</span></p></div>
+    <p class="kn-out"><span>이 눈금에서 곡선이 ‘갑자기’ 솟는 날</span><b class="mono kn-day">26.7</b><i>일째</i></p>
+    <p class="kn-msg">어느 눈금으로 보아도 곡선은 <span class="hl">마지막 며칠</span>에만 솟아 보입니다. 모양이 같기 때문입니다.</p>
+    <small class="kn-src">단순 계산 · 앞의 연못 곡선(2<sup>날짜−30</sup>)을 그대로 그립니다 · ‘갑자기 솟는 날’ = 곡선이 그 눈금 꼭대기의 10%를 넘는 날</small>
+  </div>
+  <div class="kn-f f0 note"><i class="mt sky"></i><b class="mono">2017</b>구글이 〈Attention Is All You Need〉 논문을 발표했을 때, 대부분은 이것이 <span class="hl">5년 뒤 챗GPT</span>로 이어질 것을 알지 못했습니다.</div>
+  <div class="kn-f f1 note"><i class="mt"></i><b class="mono">2022.11</b>챗GPT가 등장했을 때, 불과 <span class="hl">1년 만에 1억 명</span>이 사용할 것이라 예상한 사람은 거의 없었습니다.</div>
+</section>
+
+<!-- 10 다섯 단계 -->
+<section class="slide" id="levels" data-title="다섯 단계">
+  <p class="kicker">1일 1AI · 구글 딥마인드는 2023년 논문에서 AGI의 수준을 5단계로 분류했습니다</p>
+  <h2 class="lv-title">AI를 <em>사람들 사이</em>에<br>세워 보면</h2>
+  <div class="lv-read note" data-nodrag><small>이 AI는 숙련 성인 100명 중</small><p><b class="mono lv-n">62</b>명보다 잘한다</p><div class="lv-lvl"><b class="mono lv-k">2</b><span class="lv-nm">단계 · 유능 Competent</span></div><span class="lv-def"></span></div>
+  <svg class="lv-svg" viewBox="0 0 1700 520" data-nodrag></svg>
+  <div class="lv-now note"><i class="mt sky"></i><b>그렇다면 지금은?</b>이 분류에 따르면 현재의 챗GPT나 제미나이는 <span class="hl">일부 영역에서 1~2단계</span>. 2단계를 달성한 시스템은 2026년 현재도 공식적으로는 없다고 하지만 —</div>
+  <div class="lv-blur"><span>법률 검토</span><span>논문 분석</span><span>코드 작성</span><p>같은 특정 영역에서 이미 그 <span class="hl">경계가 흐릿해지고</span> 있습니다.</p></div>
+  <small class="lv-src">시연용 · 사람들의 실력 점수는 지어낸 값, 단계 기준은 책의 분류입니다 · 주황 AI를 끌어 보세요</small>
+</section>
+
+<!-- 11 지능의 가격 -->
+<section class="slide" id="price" data-title="지능의 가격">
+  <p class="kicker">AGI가 도래했을 때 인류에게 벌어질 가장 거대한 변화는 무엇일까요</p>
+  <h2 class="pr-title">“지능의 가격이<br><em>0</em>에 수렴할 것”</h2>
+  <p class="pr-air">많은 전문가들의 말 — 지금 전기가 켜진 것을 당연하게 여기듯, 어디에나 존재하는 AI 지능을 <span class="hl">공기처럼 소비하는 세상</span></p>
+  <div class="pr-meter" data-nodrag><small>지능의 가격 <i>(개념도)</i></small><div class="pr-track"><i class="pr-rail"></i><i class="pr-fill"></i><button class="pr-knob" aria-label="지능의 가격"></button></div><p class="mono"><span>지금</span><span>0</span></p></div>
+  <div class="pr-col c0"><h3>충격</h3><ul><li class="pi">화이트칼라 직무에 <span class="hl">전례 없는 충격</span></li><li class="pi">며칠 걸릴 일을 몇 시간 만에 처리하는 수준이 아니라</li><li class="pi">평생 해왔던 지적 작업을 AI가 <span class="hl">통째로</span> 가져가는</li><li class="pi">직업의 지형 자체가 바뀌는 세상</li></ul></div>
+  <div class="print pr-door"><img class="ill" src="img/door.webp" alt="살짝 열린 나무 문틈으로 주황 빛이 바닥까지 길게 쏟아지고, 왼쪽에서 손 하나가 문손잡이로 다가간다"></div>
+  <div class="pr-col c1"><h3>풍요</h3><ul><li class="pi">수백 년 동안 풀지 못한 <span class="hl">난치병의 실마리</span>를 하룻밤 사이에</li><li class="pi"><span class="hl">기후 변화</span>의 해결책을 제시하거나</li><li class="pi">지구 반대편의 가난한 아이들에게 세계 최고의 교육을 <span class="hl">무료로</span></li><li class="pi">— 풍요의 시대가 열릴 수도</li></ul></div>
+  <div class="pr-end note"><i class="mt"></i>그 문 너머가 유토피아인지 디스토피아인지는 아무도 모릅니다. 다만 한 가지는 확실합니다. 그 문이 열리는 방식을 결정하는 것은 <span class="hl">기술이 아니라, 그 기술을 다루는 인간</span>입니다.</div>
+  <p class="pr-alt">올트먼은 AGI를 <b>“인간의 의지를 증폭시키는 가장 강력한 도구”</b>라고 표현했습니다.</p>
+  <p class="hand pr-hand">손잡이를 0까지 끌어 보세요</p>
+</section>
+
+<!-- 12 29일째 밤 -->
+<section class="slide night" id="night" data-title="29일째 밤">
+  <p class="kicker">연꽃이 수면을 덮기 전에, 우리가 할 수 있는 것</p>
+  <div class="nt-lake" data-nodrag><canvas width="1100" height="640"></canvas></div>
+  <p class="nt-lead">호수의 연꽃은 이미 <span class="nt-hl">수면의 절반</span>을 넘어섰습니다.<br>나머지 절반이 뒤덮이는 것은 생각보다 훨씬 빠를 것입니다.</p>
+  <div class="nt-ctl" data-nodrag><button class="btn" data-act="dawn">밤이 지나면 ▶</button><p class="nt-clock mono"><b>29</b>일째 <span>50%</span></p></div>
+  <div class="nt-race"><small>2026년, 지금 이 순간에도</small><p><b>오픈AI</b><b>앤트로픽</b><b>구글 딥마인드</b><b>xAI</b></p><span>같은 거인들이 <span class="nt-hl">조 단위의 달러</span>를 쏟아부으며 경쟁을 벌이고 있고, 어디선가는 AGI의 퍼즐 조각을 맞추는 논문이 완성되고 있을지 모릅니다.</span></div>
+  <p class="nt-quiet">그 순간은 우리가 예상하는 것보다 훨씬 더 <b>갑작스럽게</b>, 훨씬 더 <b>조용하게</b> 찾아올 것입니다.</p>
+  <h2 class="nt-ask">여러분은 그 29일째 밤을<br>어디서 <em>맞이하실</em> 건가요.</h2>
+</section>
+
+<!-- 13 1일 1AI · 특이점 -->
+<section class="slide" id="singular" data-title="1일 1AI · 특이점">
+  <p class="kicker">1일 1AI · AGI : 인간 수준의 범용 인공지능</p>
+  <figure class="sg-por"><img class="ill" src="img/por_kurzweil.webp" alt="레이 커즈와일 초상(손그림)"><figcaption>레이 커즈와일<span class="mono">Ray Kurzweil</span></figcaption></figure>
+  <div class="sg-who"><p>구글의 <b>엔지니어링 디렉터</b>이자 《특이점이 온다》의 저자.</p><p>기술 발전의 <span class="hl">가속화</span>를 주장하는 대표적인 미래학자입니다.</p></div>
+  <h2 class="sg-title"><span class="mono">Singularity</span><em>특이점</em></h2>
+  <p class="sg-def">AI가 <span class="hl">인간 지능을 넘어서는 순간</span>. 이후에는 기술 발전의 속도가 인간이 예측할 수 없을 만큼 빨라진다는 개념입니다.</p>
+  <svg class="sg-fold" viewBox="0 0 760 300" data-nodrag></svg>
+  <p class="sg-fcap">본문의 연꽃 비유가 바로 이 <b>지수함수적 성장</b> — 격자를 눌러 하루씩 두 배로 <span>(단순 계산 · 32×32 격자)</span></p>
+  <div class="sg-pair"><div class="note"><b>ANI <small>좁은 인공지능</small></b>특정 과제에만 뛰어난 현재의 AI</div><div class="note"><i class="mt"></i><b>AGI <small>일반 인공지능</small></b>인간처럼 어떤 지적 과제든 수행할 수 있는 AI</div></div>
+  <p class="sg-end">AGI의 도래가 <b>4년 후</b>인지 <b>10년 후</b>인지는 불확실하지만, 그에 대비하는 것은 <span class="hl">이미 현재의 과제</span>가 되었습니다.</p>
+</section>
+
+<!-- 14 닫는 질문 -->
+<section class="slide" id="end" data-title="28장을 덮으며">
+  <p class="kicker">28장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">29일째 밤, 당신에게 AI는<br><em>경쟁자</em>인가, <em>파트너</em>인가?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>대체해야 할 경쟁자</b><span>내 일을 가져갈 상대</span></button>
+    <button class="vb" data-v="1"><b>능력을 넓혀 줄 파트너</b><span>내 능력을 수십 배로</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>하루에 두 배</b>30일째에 다 차는 호수는 <span class="hl">29일째에 절반</span>. 28일까지는 겨우 4분의 1이라 여유를 부리다 마지막 하루 이틀에 경악한다.</div>
+    <div class="note"><b>좁은 AI와 AGI</b>바둑만 잘 두는 알파고와, 낯선 문제 앞에서도 적응하는 범용 지능. 딥마인드 5단계로 지금은 일부 영역에서 1~2단계.</div>
+    <div class="note"><b>언제가 아니라 어떻게</b>전망은 제각각. 그 문이 열리는 방식을 정하는 것은 <span class="hl">기술이 아니라 인간</span>이다.</div>
+  </div>
+  <a class="next-note note" href="../ch29/"><small>다음 쪽지 · 29장</small><b>AI끼리 인류 전복의 음모를 꾸미지는 않을까 : 멀티 에이전트와 AI 오케스트레이터</b><span class="mono">29장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch28.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
