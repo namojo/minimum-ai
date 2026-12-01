@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>31장. 검색의 제국이 AI 전쟁에 뛰어들다 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 31장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 질문이 채팅창으로 옮겨 갈 때 검색 광고가 어떻게 줄어드는지 계산하고, 말로 옮기면 사라지는 색감·흐름·떨림을 겪어 보고, 사진에 동그라미를 그려 봅니다.">
+<meta property="og:title" content="31장. 검색의 제국이 AI 전쟁에 뛰어들다 : 구글 제미나이">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 6 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch31.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 6</b> AI 산업 지형도</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="언덕 위에 성탑처럼 선 거대한 돋보기, 손잡이에 기댄 사다리로 작은 사람이 올라가 깃발을 꽂고, 필름·음표·액자·말풍선이 렌즈 쪽으로 모여든다"></div>
+  <div class="cv-lens" aria-hidden="true"><i></i></div>
+  <h1 class="cv-title typed caret" data-type="검색의 제국이\nAI 전쟁에\n{뛰어들다}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>31</b>장</span></div>
+  <p class="cv-sub">구글 제미나이</p>
+  <p class="hand cv-hand">돋보기 하나로 세상을 지배하던 제국의 반격</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>그림 위로 마우스를 움직이면 돋보기가 따라갑니다 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 거인의 비상 -->
+<section class="slide" id="red" data-title="코드 레드">
+  <p class="kicker">불과 몇 년 전까지만 해도 상상하기 어려웠던 일</p>
+  <h2 class="rd-title">‘구글’과 ‘위기’를<br>같은 문장에?</h2>
+  <div class="rd-crowns">
+    <p class="rd-cr c1"><span class="mono">01</span>인터넷 검색의 <b>지배자</b></p>
+    <p class="rd-cr c2"><span class="mono">02</span>광고 수익의 <b>황제</b></p>
+    <p class="rd-cr c3"><span class="mono">03</span>세상의 모든 정보를 손에 쥔 <b>거인</b></p>
+  </div>
+  <p class="rd-why">위기감을 느낄 이유가 없었습니다.</p>
+  <img class="ill rd-ill" src="img/giant.webp" alt="색인 카드와 서랍 더미 위에 앉아 커다란 돋보기를 든 거인이, 옆에서 깜빡이는 주황 경고등 쪽으로 놀라 고개를 돌린다">
+  <div class="rd-alarm">
+    <p class="rd-when">그런데 챗GPT가 등장하던 그 순간, 구글 내부에는</p>
+    <svg class="rd-code" viewBox="0 0 900 190" aria-hidden="true"><text x="6" y="160">코드 레드</text></svg>
+    <svg class="pen rd-circ" viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg>
+  </div>
+  <div class="rd-fact note"><i class="mt sky"></i>
+    <img class="rd-por" src="img/por_pichai.webp" alt="순다르 피차이 초상(손그림)">
+    <p class="rd-date mono">2022.12</p>
+    <p class="rd-who"><b>순다르 피차이</b><span class="mono">Sundar Pichai</span>구글 CEO가 직접 비상 상태를 선포 — 뉴욕타임스 보도</p>
+    <p class="rd-def"><span class="hl">코드 레드</span> 군대나 기업에서 최고 수준의 비상사태를 뜻하는 용어</p>
+  </div>
+  <p class="hand rd-hand">검색창 대신,<br>AI 채팅창으로!</p>
+</section>
+
+<!-- 03 질문이 채팅창으로 -->
+<section class="slide" id="flow" data-title="검색창과 채팅창">
+  <p class="kicker">1일 1AI · 구글이 이토록 긴박하게 반응한 이유</p>
+  <h2 class="h-l fl-title">질문이 <em>채팅창</em>으로<br>옮겨 가면</h2>
+  <div class="fl" data-nodrag>
+    <svg class="fl-svg" viewBox="0 0 1920 1080">
+      <path class="fl-lane l0" d="M330 640C520 640 560 452 760 452"/>
+      <path class="fl-lane l1" d="M330 640C520 640 560 790 760 790"/>
+      <g class="fl-people"></g>
+      <g class="fl-dots"></g>
+    </svg>
+    <div class="fl-box fl-search"><div class="fl-bar"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="11"/><path d="M25 25L35 35"/></svg><span>검색창</span></div>
+      <ul class="fl-res"><li class="ad"><b class="mono">광고</b><i></i></li><li><i></i></li><li><i></i></li></ul>
+      <p class="fl-cap">질문 → 광고와 함께 검색 결과</p></div>
+    <div class="fl-box fl-chat"><div class="fl-q"><span>질문</span></div><div class="fl-a"><span>AI가 바로 답</span></div>
+      <p class="fl-cap">검색 결과 페이지를 거치지 않는다</p></div>
+    <div class="fl-who"><b>사람들의 질문</b><span class="mono">시연용 흐름</span></div>
+    <div class="fl-rev">
+      <h3>구글 매출 <small>= 100으로 놓으면</small></h3>
+      <div class="fl-stack"><div class="fl-ad"><b class="mono">57</b><span>검색 광고</span></div><div class="fl-gone"><span>줄어든 몫</span></div><div class="fl-etc"><b class="mono">43</b><span>그 밖의 매출</span></div></div>
+      <p class="fl-total">전체 <b class="mono">100</b></p>
+    </div>
+    <div class="fl-ctl">
+      <p class="fl-lab">AI 채팅창으로 옮겨 간 질문</p>
+      <div class="fl-track"><i class="fl-fill"></i><button class="fl-knob" aria-label="채팅창으로 옮겨 간 질문 비율"></button></div>
+      <p class="fl-pct mono"><b>0</b>%</p>
+    </div>
+    <p class="fl-msg"></p>
+  </div>
+  <small class="fl-src">구글 매출 중 약 57%가 검색 광고(책). 나머지는 단순 계산 — 다른 매출은 그대로이고, 검색 광고 수익은 검색 결과 페이지를 보는 사람 수에 비례한다고 가정했습니다.</small>
+</section>
+
+<!-- 04 재료는 구글이 -->
+<section class="slide" id="irony" data-title="재료를 건넨 쪽">
+  <p class="kicker">재미있게도 · 챗GPT의 핵심 기술을 제공한 당사자</p>
+  <h2 class="h-l ir-title">재료는<br><em>구글</em>이 건넸다</h2>
+  <div class="ir-chain">
+    <div class="ir-n a"><small>구글 연구진</small><b>트랜스포머</b><span>AI 관련 기술 논문의 대부분도</span></div>
+    <svg class="pen ir-arr" viewBox="0 0 260 120" aria-hidden="true"><path pathLength="1" d="M8 70C70 20 170 18 240 60M214 40L242 62L210 78"/></svg>
+    <div class="ir-n b"><small>오픈AI</small><b>챗GPT</b><span>먼저 제품으로 내놓다</span></div>
+  </div>
+  <p class="ir-ref">트랜스포머 이야기는 <b>7장</b>에서</p>
+  <div class="ir-go note"><i class="mt sky"></i>
+    <svg viewBox="0 0 160 160" aria-hidden="true"><path class="g" d="M20 20H140V140H20ZM50 20V140M80 20V140M110 20V140M20 50H140M20 80H140M20 110H140"/><circle class="w" cx="50" cy="50" r="12"/><circle class="k" cx="80" cy="80" r="12"/><circle class="w" cx="110" cy="80" r="12"/><circle class="k" cx="80" cy="110" r="12"/></svg>
+    <p><b class="mono">2016</b>구글 딥마인드의 <b class="in">알파고</b>, 이세돌 9단을 바둑 대결에서 꺾다</p>
+    <small>누구보다 먼저 인간 수준의 AI를 개발할 것이라 여겨졌기에 — 선두를 빼앗긴 것은 큰 충격</small>
+  </div>
+  <img class="ill ir-ill" src="img/fence.webp" alt="울타리 너머로 재료 바구니를 건넨 사람이, 그 재료로 만든 케이크를 높이 든 이웃을 놀란 얼굴로 바라본다">
+  <div class="ir-rumor"><p class="hand">음모론까지 등장!</p><p>“검색 서비스 수익이 줄어들 수 있어서 AI 개발에 <span class="hl">미온적</span>이었던 것 아니냐”</p></div>
+  <div class="ir-dil note"><i class="mt"></i><b>혁신자의 딜레마</b>기존 사업이 너무 잘되고 있으면, 그것을 위협할 수 있는 새로운 기술을 <span class="hl">적극적으로 상용화하기 어렵다</span>. 구글은 기술은 만들었지만 제품화에서 오픈AI에 뒤처졌습니다.</div>
+</section>
+
+<!-- 05 총동원 -->
+<section class="slide" id="all" data-title="모든 역량을 엮다">
+  <p class="kicker">2024년 · 구글의 모든 역량을 결집해 오픈AI에 맞서다</p>
+  <h2 class="h-l al-title">모든 것을<br><em>엮다</em></h2>
+  <svg class="al-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="al-hub"><small class="mono">2024</small><b>제미나이</b><span>Gemini</span></div>
+  <div class="al-n n0" data-i="0"><b>구글 딥마인드</b><span>연구 역량</span></div>
+  <div class="al-n n1" data-i="1"><b>유튜브</b><span>영상 데이터</span></div>
+  <div class="al-n n2" data-i="2"><b>구글 검색</b><span>웹 접근성</span></div>
+  <div class="al-n n3" data-i="3"><b>구글 워크스페이스</b><span>생산성 도구</span></div>
+  <div class="al-n n4" data-i="4"><b>구글 클라우드</b><span>막강한 인프라</span></div>
+  <div class="al-n n5" data-i="5"><b>TPU</b><span>GPU를 대체할 수 있는 칩 업그레이드</span></div>
+  <p class="al-say">따로 있던 것들을 엮은 <span class="hl">통합 AI 플랫폼</span>으로의 전환을 선언하다</p>
+  <p class="hand al-hand">카드를 눌러 보세요 —<br>힘이 가운데로 모입니다</p>
+</section>
+
+<!-- 06 태생부터 다르다 -->
+<section class="slide" id="born" data-title="태생부터 멀티모달">
+  <p class="kicker">태어날 때부터 멀티모달 · “우린 태생부터 다르다”</p>
+  <h2 class="h-l bn-title">출발선부터<br><em>다르다</em></h2>
+  <div class="bn-row r0">
+    <p class="bn-who">GPT 시리즈 · 클로드</p>
+    <div class="bn-line"><span class="bn-b txt">텍스트</span><i class="bn-later mono">나중에 추가 →</i><span class="bn-b add a1"><i class="mt sky"></i>이미지</span><span class="bn-b add a2"><i class="mt"></i>오디오</span><span class="bn-b add a3"><i class="mt sky"></i>비디오</span></div>
+    <p class="bn-cap">텍스트 기반의 언어 모델로 시작해, 다른 감각을 하나씩 덧붙였다</p>
+  </div>
+  <div class="bn-row r1">
+    <p class="bn-who">제미나이</p>
+    <div class="bn-one"><small class="mono">처음부터 하나의 신경망</small><span>텍스트</span><span>이미지</span><span>오디오</span><span>영상</span></div>
+    <p class="bn-cap">처음부터 멀티모달로 설계 — 모두를 <span class="hl">동등하게</span> 처리한다</p>
+  </div>
+  <img class="ill bn-ill" src="img/kids.webp" alt="왼쪽엔 덧창을 닫은 방에서 두꺼운 책만 읽는 아이, 오른쪽엔 햇살 아래 들판에서 나비를 보고 새소리를 듣는 아이">
+  <p class="bn-k k0">책으로만 세상을 배운 아이</p>
+  <p class="bn-k k1">직접 보고 듣고 느끼며 자란 아이</p>
+  <p class="hand bn-hand">태어날 때부터 여러 언어를<br>동시에 배운 언어 신동처럼</p>
+</section>
+
+<!-- 07 말로 옮기면 -->
+<section class="slide" id="loss" data-title="말로 옮기면 사라지는 것">
+  <p class="kicker">기존 모델은 텍스트로 번역된 데이터를 거쳐 세상을 이해하려 애썼다</p>
+  <h2 class="ls-title">말로 옮기는 순간<br><em>사라지는</em> 것</h2>
+  <div class="ls" data-nodrag>
+    <div class="ls-src"><p class="ls-h">원래 장면</p><svg class="ls-f f0" viewBox="0 0 440 280"></svg></div>
+    <div class="ls-sl">
+      <label class="ls-r"><b>색감</b><span class="ls-ends"><i>주황</i><i>파랑</i></span><input type="range" min="0" max="100" value="18" data-k="tone"></label>
+      <label class="ls-r"><b>흐름</b><span class="ls-ends"><i>방향</i><i class="mono ls-deg">0°</i></span><input type="range" min="0" max="359" value="30" data-k="dir"></label>
+      <label class="ls-r"><b>빠르기</b><span class="ls-ends"><i>느리게</i><i>빠르게</i></span><input type="range" min="0" max="100" value="70" data-k="spd"></label>
+      <label class="ls-r"><b>떨림</b><span class="ls-ends"><i>잔잔</i><i>떨림</i></span><input type="range" min="0" max="100" value="62" data-k="trem"></label>
+      <button class="btn ls-rnd" data-act="rnd">무작위 장면</button>
+    </div>
+    <svg class="ls-wire" viewBox="0 0 1920 1080" aria-hidden="true">
+      <path class="w0" d="M590 380C640 380 640 330 700 330"/><path class="w1" d="M1200 330C1240 330 1250 320 1290 320"/>
+      <path class="w2" d="M590 420C700 420 700 772 820 772H1250C1290 772 1290 714 1330 714"/>
+    </svg>
+    <div class="ls-txt"><p class="ls-h">텍스트로 옮기기</p><p class="ls-say mono"></p>
+      <ul class="ls-err"><li data-k="tone"><span>색감</span><i><u></u></i><b class="mono">0%</b></li><li data-k="dir"><span>흐름</span><i><u></u></i><b class="mono">0%</b></li><li data-k="trem"><span>떨림</span><i><u></u></i><b class="mono">0%</b></li></ul>
+    </div>
+    <div class="ls-out o0"><p class="ls-h">글만 듣고 다시 그린 장면</p><svg class="ls-f f1" viewBox="0 0 440 280"></svg></div>
+    <div class="ls-out o1"><p class="ls-h">그 자체의 언어로 받은 장면</p><svg class="ls-f f2" viewBox="0 0 440 280"></svg></div>
+    <p class="ls-direct"><b>손실 없음</b>이미지의 색감, 영상의 흐름, 오디오의 떨림을 그대로</p>
+  </div>
+  <div class="ls-deep note"><i class="mt sky"></i><b>그래서, 추론이 깊다</b>텍스트와 시각 정보 사이의 연결 고리를 처음부터 하나의 신경망 안에서 학습했기에 — <span class="hl">수백 페이지의 도표가 섞인 리포트</span>를 분석하거나, <span class="hl">복잡한 물리 실험 영상</span>을 보고 원리를 설명할 때 강하다.</div>
+  <small class="ls-src">개념도 · 시연용 — 글로 옮길 때 생기는 손실을 단순하게 흉내 냈습니다. 낱말 목록(색 3개, 방향 8개, 빠르기 2개, 떨림 3개)과 어긋남 계산은 실제로 동작합니다.</small>
+</section>
+
+<!-- 08 보면서 말한다 -->
+<section class="slide" id="track" data-title="실시간으로 보고 말하기">
+  <p class="kicker">실시간 반응성 · 영상 속 사물의 움직임을 추적하며 대화하다</p>
+  <h2 class="h-l tk-title">보면서, 바로 <em>말한다</em></h2>
+  <div class="tk" data-nodrag>
+    <div class="tk-frame"><canvas width="480" height="280"></canvas><svg class="tk-ov" viewBox="0 0 480 280"><rect class="tk-box" x="0" y="0" width="10" height="10"/><text class="tk-lb" x="0" y="0">공</text></svg><span class="tk-rec mono">● 실시간</span></div>
+    <p class="tk-help">주황 공을 끌어 움직여 보세요. 가만두면 공이 혼자 굴러갑니다.</p>
+    <div class="tk-chat"><p class="tk-h">AI <small>화면을 보며 말하는 중</small></p><ol class="tk-log"></ol></div>
+  </div>
+  <div class="tk-gen note"><i class="mt"></i><b>보는 것에서, 만드는 것으로</b>
+    <div class="tk-io"><span>글</span><span>그림</span><span>영상</span><span>소리</span><i>→</i><span class="o">이미지</span><span class="o">동영상</span><span class="o">음악</span></div>
+    <p>최신 제미나이는 이미지 생성은 물론 동영상과 음악 제작까지 — <span class="hl">멀티모달로 인식하고 멀티모달로 만들어낸다</span></p></div>
+  <p class="hand tk-hand">연주되는 음악의 분위기도<br>즉각적으로 읽어 낸다</p>
+  <small class="tk-src">시연용 — 화면의 픽셀에서 주황색을 찾아 위치와 움직임을 계산하는 아주 단순한 추적입니다. 실제 모델은 훨씬 복잡합니다.</small>
+</section>
+
+<!-- 09 무료라는 무기 -->
+<section class="slide" id="free" data-title="무료라는 무기">
+  <p class="kicker">무료부터 초호화 기업용 서비스까지 · 구글의 가장 영리한 전략</p>
+  <h2 class="h-l fr-title">누구보다 먼저,<br><em>무료</em>로</h2>
+  <div class="fr-tag">
+    <svg class="fr-shape" viewBox="0 0 720 560" aria-hidden="true"><path d="M60 20H660Q700 20 700 60V500Q700 540 660 540H60Q20 540 20 500V60Q20 20 60 20Z"/><circle cx="360" cy="70" r="22"/><path class="str" d="M360 48C350 -10 320 -60 280 -110"/></svg>
+    <p class="fr-big">무료 플랜</p>
+    <ul class="fr-list">
+      <li><svg viewBox="0 0 40 40"><path pathLength="1" d="M6 21L16 31L35 8"/></svg><b>제미나이 3.0 Flash</b> 무제한 사용</li>
+      <li><svg viewBox="0 0 40 40"><path pathLength="1" d="M6 21L16 31L35 8"/></svg>실시간 <b>화면 공유</b></li>
+      <li><svg viewBox="0 0 40 40"><path pathLength="1" d="M6 21L16 31L35 8"/></svg><b>웹캠 공유</b></li>
+      <li><svg viewBox="0 0 40 40"><path pathLength="1" d="M6 21L16 31L35 8"/></svg><b>음성 대화</b>까지</li>
+    </ul>
+  </div>
+  <div class="fr-vs">
+    <p class="fr-vh">음성 대화</p>
+    <div class="fr-c c0"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 28H46V54H14ZM20 28V18A10 10 0 0 1 40 18V28"/></svg><b>경쟁사들</b><span>유료 기능으로 묶어 두다</span></div>
+    <div class="fr-c c1"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 28H46V54H14ZM20 28V18A10 10 0 0 1 39 13"/></svg><b>구글</b><span>무료로 개방하다</span></div>
+  </div>
+  <p class="hand fr-hand">AI 민주화의 선봉!</p>
+  <div class="fr-stairs">
+    <div class="fr-st s0"><b>무료</b><span>누구나</span></div>
+    <div class="fr-st s1"><b>유료 요금제</b><span>요금에 따라 사용 횟수와 기능을 크게 확장</span></div>
+    <div class="fr-st s2"><b>기업용</b><span>초호화 서비스까지</span></div>
+    <p class="fr-gen">이미지·영상 생성도 <span class="hl">무료 버전과 유료 버전</span>으로 나눠 선택의 폭을 넓혔다</p>
+  </div>
+</section>
+
+<!-- 10 동그라미만 그리면 -->
+<section class="slide" id="circle" data-title="동그라미만 그리면">
+  <p class="kicker">삼성 갤럭시 스마트폰 사용자에게 · 일상에서 손쉽게 쓰는 AI</p>
+  <h2 class="h-l ci-title">동그라미만<br><em>그리면</em></h2>
+  <div class="ci" data-nodrag>
+    <div class="ci-photo"><i class="mt sky"></i><img src="img/flatlay.webp" alt="흰 탁자 위에 다육 화분, 운동화 한 짝, 받침 접시 위 찻잔, 동그란 안경, 필름 카메라가 띄엄띄엄 놓여 있다"><svg class="ci-ink" viewBox="0 0 960 640"><path class="ci-stroke" d=""/><g class="ci-marks"></g></svg><small class="mono">사진 · 시연용 그림</small></div>
+    <div class="ci-res"><p class="ci-h">동그라미 안</p><p class="ci-what">—</p><p class="ci-q mono"></p><p class="ci-msg">사진 위에 손가락으로 그리듯, 마우스를 누른 채 물건 하나를 빙 둘러 보세요.</p></div>
+  </div>
+  <div class="ci-dev note"><i class="mt"></i><b>기기 안에서, 바로</b>이런 기능 중 일부는 인터넷 연결 없이 <span class="hl">기기 자체에서 작동하는 온디바이스 AI</span>로 구현됩니다.
+    <div class="ci-two"><p><b>개인정보 보호</b>민감한 데이터를 기기 밖으로 보내지 않는다</p><p><b>빠른 속도</b>네트워크 없이도 작동한다</p></div></div>
+  <p class="hand ci-hand">두 마리 토끼!</p>
+  <p class="ci-foot">AI 이미지 수정 기능까지 — 클라우드와 온디바이스를 영리하게 결합했다</p>
+</section>
+
+<!-- 11 딥 리서치 -->
+<section class="slide" id="deep" data-title="딥 리서치">
+  <p class="kicker">가장 실용적인 혁신은 요금제가 아니라 서비스 자체에</p>
+  <h2 class="h-l dp-title">주제를 던지면,<br><em>보고서</em>가 온다</h2>
+  <img class="ill dp-ill" src="img/research.webp" alt="작은 로봇 조수가 긴 탁자를 따라 흩어진 서류철에서 종이를 모아 두꺼운 보고서로 묶어 옆구리에 낀다">
+  <div class="dp" data-nodrag>
+    <div class="dp-top"><span class="dp-lab">주제</span><button class="dp-t on" data-t="0">전기차 배터리</button><button class="dp-t" data-t="1">동네 카페 창업</button><button class="dp-t" data-t="2">조선 시대 달력</button><button class="btn dp-go" data-act="go">▶ 맡기기</button></div>
+    <svg class="dp-route" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M315 540H1625"/></svg>
+    <div class="dp-st s0"><i class="mono">1</i><b>계획 세우기</b><ul class="dp-plan"></ul></div>
+    <div class="dp-st s1"><i class="mono">2</i><b>웹사이트 탐색</b><div class="dp-sites"></div><p class="dp-cnt"><b class="mono">0</b>곳</p></div>
+    <div class="dp-st s2"><i class="mono">3</i><b>정보 수집</b><div class="dp-notes"></div></div>
+    <div class="dp-st s3"><i class="mono">4</i><b>종합 보고서</b><div class="dp-rep"><i></i><i></i><i></i><span class="mono">0쪽</span></div></div>
+    <i class="dp-bot"></i>
+  </div>
+  <div class="dp-when"><p class="dp-wh">누가 먼저?</p><div class="dp-tl"><p><b class="mono">2024.12</b>구글, 딥 리서치를 <span class="hl">연구 수준</span>으로 발표</p><p><b class="mono">2025.2</b>상용화된 제품으로는 오픈AI가 먼저 출시</p></div></div>
+  <div class="dp-agent note"><i class="mt sky"></i><b>다음은 AI 에이전트</b>컴퓨터 화면을 직접 보고 — 웹 브라우저에서 항공권을 예약하고, 스프레드시트를 직접 작성하고, 이메일에 답장까지. 구글은 이 모든 것을 대신하는 <span class="hl">에이전트 기능</span>을 개발하는 프로젝트를 진행하고 있습니다.</div>
+  <small class="dp-src">주제·계획·사이트 수·쪽수는 시연용입니다. ‘계획 → 수십 개 웹사이트 탐색 → 수집 → 종합 보고서’의 순서는 책의 설명입니다.</small>
+</section>
+
+<!-- 12 나보다 나를 -->
+<section class="slide" id="me" data-title="나를 아는 비서">
+  <p class="kicker">일상의 모든 접점에서 축적된 데이터 · 초개인화된 비서</p>
+  <h2 class="h-l me-title">나보다 나를<br>더 잘 아는 <em>비서</em></h2>
+  <div class="me" data-nodrag>
+    <div class="me-srcs">
+      <button class="me-s" data-k="mail"><b>지메일</b><span>우리가 사용하는 메일</span></button>
+      <button class="me-s" data-k="tube"><b>유튜브</b><span>취향이 담겨 있는 영상</span></button>
+      <button class="me-s" data-k="map"><b>구글 지도</b><span>발길이 닿은 곳마다</span></button>
+    </div>
+    <svg class="me-fig" viewBox="0 0 420 520" aria-hidden="true">
+      <path class="me-body" d="M70 500C70 380 130 320 210 320S350 380 350 500Z"/><circle class="me-head" cx="210" cy="200" r="92"/>
+      <g class="me-tag t-mail"><rect x="20" y="40" width="150" height="62" rx="6"/><text x="95" y="80">일정</text></g>
+      <g class="me-tag t-tube"><rect x="262" y="18" width="150" height="62" rx="6"/><text x="337" y="58">취향</text></g>
+      <g class="me-tag t-map"><rect x="250" y="320" width="160" height="62" rx="6"/><text x="330" y="360">발길</text></g>
+    </svg>
+    <p class="me-know">나를 아는 정도 <span class="me-bar"><i></i><i></i><i></i></span></p>
+    <div class="me-chat">
+      <p class="me-ask">이번 주말에 뭐 하면 좋을까?</p>
+      <p class="me-ans"></p>
+    </div>
+  </div>
+  <div class="me-wall"><svg viewBox="0 0 600 220" aria-hidden="true"><path class="wl" d="M20 210V70H70V40H110V70H170V40H210V70H270V40H310V70H370V40H410V70H470V40H510V70H580V210Z"/><path class="br" d="M20 120H580M20 165H580M120 70V120M240 70V120M360 70V120M480 70V120M60 120V165M180 120V165M300 120V165M420 120V165M540 120V165M120 165V210M240 165V210M360 165V210M480 165V210"/></svg>
+    <p><b>구글만의 거대한 성벽</b>파편화된 정보를 가진 경쟁사들이 쉽게 넘볼 수 없다</p></div>
+  <small class="me-src">답변은 시연용으로 지어낸 예입니다. 켜는 데이터가 많을수록 답이 구체적으로 바뀌는 규칙만 실제로 동작합니다.</small>
+</section>
+
+<!-- 13 AI 공장 -->
+<section class="slide" id="stack" data-title="풀스택 AI 공장">
+  <p class="kicker">구글의 가장 큰 경쟁력 · 소프트웨어, 기술력, 인프라를 모두 풀스택으로</p>
+  <h2 class="h-l sk-title">검색 회사에서<br><em>AI 공장</em>으로</h2>
+  <img class="ill sk-ill" src="img/factory.webp" alt="층층이 잘라 보인 공장 건물: 아래층엔 칩, 가운데층엔 서버 선반, 위층엔 주황으로 빛나는 엔진, 옥상엔 봉투·지도·달력·필름이 놓였다">
+  <div class="sk" data-nodrag>
+    <div class="sk-tower">
+      <div class="sk-fl f3" data-f="3"><span class="mono">4층</span><em>애플리케이션</em><p class="sk-slot">빈 층</p></div>
+      <div class="sk-fl f2" data-f="2"><span class="mono">3층</span><em>모델·기술력</em><p class="sk-slot">빈 층</p></div>
+      <div class="sk-fl f1" data-f="1"><span class="mono">2층</span><em>인프라</em><p class="sk-slot">빈 층</p></div>
+      <div class="sk-fl f0" data-f="0"><span class="mono">1층</span><em>칩</em><p class="sk-slot">빈 층</p></div>
+    </div>
+    <div class="sk-parts">
+      <button class="sk-p" data-f="2"><b>구글 딥마인드 · 제미나이</b><span>연구 역량과 모델</span></button>
+      <button class="sk-p" data-f="0"><b>TPU</b><span>자체 개발한 AI 칩</span></button>
+      <button class="sk-p" data-f="3"><b>검색 · 지메일 · 유튜브 · 지도 · 워크스페이스</b><span>우리가 매일 쓰는 서비스</span></button>
+      <button class="sk-p" data-f="1"><b>구글 클라우드</b><span>데이터센터와 막강한 인프라</span></button>
+    </div>
+    <p class="sk-msg">오른쪽 부품을 눌러 공장의 알맞은 층에 넣어 보세요.</p>
+    <div class="sk-rw"><button class="btn sk-reset" data-act="reset">다시 쌓기</button></div>
+  </div>
+  <div class="sk-done note"><i class="mt"></i><b>수직 계열화</b>인프라에서 애플리케이션까지. 과거의 구글이 ‘검색’으로 세상을 지배했다면, 2026년의 구글은 <span class="hl">전 세계 AI가 돌아가는 가장 효율적인 AI 공장</span>을 소유한 기업으로서 왕좌를 되찾으려 한다.</div>
+</section>
+
+<!-- 14 하루 3분 -->
+<section class="slide" id="tpu" data-title="하루 3분의 계산">
+  <p class="kicker">1일 1AI · TPU가 탄생한 배경에는 절박함이 있었다</p>
+  <h2 class="h-l tp-title">하루 <em>3분</em>의 계산</h2>
+  <p class="tp-lead"><b class="mono">2013</b>년경 구글의 내부 분석 — 만약 <span class="hl">모든 안드로이드 사용자</span>가 하루에 음성 검색을 쓴다면?</p>
+  <div class="tp" data-nodrag>
+    <svg class="tp-dc" viewBox="0 0 1100 360" aria-hidden="true"><path class="tp-ground" d="M0 330H1100"/><g class="tp-blds"></g></svg>
+    <p class="tp-need">필요한 데이터센터 용량 <b class="mono">×1.0</b></p>
+    <div class="tp-ctl">
+      <p class="tp-lab">한 사람이 하루에 음성 검색을 쓰는 시간</p>
+      <div class="tp-track"><i class="tp-fill"></i><i class="tp-mark" aria-hidden="true"></i><button class="tp-knob" aria-label="하루 음성 검색 시간"></button></div>
+      <p class="tp-min mono"><b>0</b>분</p>
+    </div>
+    <p class="tp-msg"></p>
+  </div>
+  <img class="ill tp-ill" src="img/chip.webp" alt="손가락 사이에 든 작은 사각 칩, 멀리 지평선에 늘어선 데이터센터 건물들과 점선으로 그려진 한 줄의 건물">
+  <div class="tp-pick">
+    <p class="tp-q">당신이 구글이라면?</p>
+    <div class="tp-opts"><button class="tp-o" data-o="0"><b>엔비디아 GPU를</b><span>대량으로 구매한다</span></button><button class="tp-o" data-o="1"><b>AI 연산에만 특화된</b><span>칩을 직접 만든다</span></button></div>
+    <p class="tp-ans"></p>
+  </div>
+  <small class="tp-src">‘하루 3분이면 용량 두 배’는 책의 계산입니다. 다른 시간에 대한 값은 그 계산을 직선으로 늘린 단순 계산입니다.</small>
+</section>
+
+<!-- 15 범용과 특화 -->
+<section class="slide" id="tensor" data-title="텐서와 전용 칩">
+  <p class="kicker">1일 1AI · TPU = Tensor Processing Unit</p>
+  <h2 class="h-l tn-title"><em>텐서</em>만 잘하는 칩</h2>
+  <div class="tn" data-nodrag>
+    <p class="tn-def"><b>텐서</b>다차원 배열을 뜻하는 수학 용어. AI 신경망의 핵심 연산이 바로 <span class="hl">텐서 연산</span>입니다.</p>
+    <svg class="tn-svg" viewBox="0 0 760 520" aria-hidden="true"></svg>
+    <div class="tn-ctl"><button class="tn-b" data-d="-1" aria-label="차원 줄이기">−</button><p class="tn-read"><b class="mono">0</b>차원 <span></span></p><button class="tn-b" data-d="1" aria-label="차원 늘리기">+</button></div>
+    <p class="tn-cnt">칸 하나에 4개씩 늘어놓으면 숫자 <b class="mono">1</b>개</p>
+  </div>
+  <div class="tn-vs">
+    <div class="tn-c g"><small>범용성</small><b>엔비디아 GPU</b><p>다양한 AI 모델과 작업에 <span class="hl">유연하게</span> 대응하는 범용 칩</p></div>
+    <p class="tn-x mono">vs</p>
+    <div class="tn-c t"><small>특화성</small><b>구글 TPU</b><p>텐서플로우TensorFlow 프레임워크와 자사 AI 모델에 <span class="hl">최적화</span>된 전용 칩</p></div>
+  </div>
+  <div class="tn-so note"><i class="mt"></i><b>그 덕분에</b>같은 AI 작업을 할 때 TPU가 <span class="hl">더 적은 전력으로 더 빠르게</span>. 제미나이를 비롯한 구글의 모든 AI 서비스가 이 TPU 위에서 돌아갑니다.</div>
+  <small class="tn-src">‘+’를 누르면 숫자를 늘어놓는 방향이 하나씩 늘어납니다(예시: 한 방향에 4개씩).</small>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="31장을 덮으며">
+  <p class="kicker">31장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">검색의 제국은 AI의<br>왕좌를 <em>되찾을까?</em></h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>되찾는다</b><span>칩부터 서비스까지 다 가진 쪽이 이긴다</span></button>
+    <button class="vb" data-v="1"><b>아직 모른다</b><span>기술보다 먼저 내놓는 쪽이 앞선다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>코드 레드</b>트랜스포머를 만들고도 제품화에서 뒤처졌다. 매출 약 57%의 검색 광고가 흔들리자 정면 돌파에 나섰다.</div>
+    <div class="note"><b>태생부터 멀티모달</b>텍스트·이미지·오디오·영상을 처음부터 하나의 신경망에서. 말로 옮기다 잃는 것이 없다.</div>
+    <div class="note"><b>풀스택 AI 공장</b>TPU부터 지메일·유튜브·지도까지. 인프라에서 애플리케이션까지 이어지는 수직 계열화.</div>
+  </div>
+  <a class="next-note note" href="../ch32/"><small>다음 쪽지 · 32장</small><b>안전하게, 그리고 가장 멀리 : 앤트로픽 클로드의 길</b><span class="mono">32장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch31.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>32장. 안전하게, 그리고 가장 멀리 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 32장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 금지어 목록과 원칙의 이유를 겨뤄 보고, 코딩 에이전트에게 버그를 맡기고, 섀넌의 비트로 낱말의 놀라움을 재어 봅니다.">
+<meta property="og:title" content="32장. 안전하게, 그리고 가장 멀리 : 앤트로픽 클로드의 길">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 6 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch32.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 6</b> AI 산업 지형도</p>
+  <img class="ill cv-ill" src="img/cover.webp" alt="안전 줄을 고리에 걸며 먼 봉우리까지 이어진 긴 능선을 걷는 등반가의 뒷모습">
+  <svg class="cv-rope" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h1 class="cv-title typed caret" data-type="안전하게,\n그리고\n가장 {멀리}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>32</b>장</span></div>
+  <p class="cv-sub">앤트로픽 클로드의 길</p>
+  <p class="hand cv-hand">고리를 하나씩 걸며, 가장 먼 봉우리까지</p>
+  <p class="cv-count mono"><b>0</b> / 8 고리<span class="ok"> · 정상까지!</span></p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>밧줄 위의 고리를 마우스로 건드려 보세요 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 떠난 사람들 -->
+<section class="slide" id="leave" data-title="2021년 가을">
+  <p class="kicker">2021년 가을 · 오픈AI의 핵심 연구원들이 회사를 떠나다</p>
+  <h2 class="lv-title"><span class="q">‘</span>AI 안전에 대해<br>생각하는 방식이 <em>다르다</em><span class="q">’</span></h2>
+  <img class="ill lv-ill" src="img/leave.webp" alt="상자와 스탠드, 둘둘 만 설계도를 든 다섯 사람이 큰 유리 건물을 나와 언덕 위 작은 작업실로 걸어간다">
+  <div class="lv-who">
+    <p class="lv-from">오픈AI의 핵심 연구원이었던</p>
+    <div class="lv-pair"><span class="lv-br" aria-hidden="true"></span>
+      <p><b>다리오 아모데이</b><span class="mono">Dario Amodei</span></p>
+      <p><b>다니엘라 아모데이</b><span class="mono">Daniela Amodei</span></p>
+      <i class="lv-sib">남매</i>
+    </div>
+    <p class="hand lv-hand">그리고 몇몇 동료들</p>
+  </div>
+  <div class="lv-name note"><i class="mt sky"></i><small>회사를 떠나 세운 새로운 스타트업</small><p>그 이름이 바로 <b class="lv-an">앤트로픽<svg class="lv-ring" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M160 12C250 10 294 40 286 66S200 114 120 110 6 86 14 54 90 8 190 16"/></svg></b></p></div>
+  <p class="lv-why">떠난 이유는<br>단 하나의 <span class="hl">신념</span>이었습니다</p>
+</section>
+
+<!-- 03 두 갈래 길 -->
+<section class="slide" id="fork" data-title="두 갈래 길">
+  <p class="kicker">2023년 3월 · 앤트로픽의 첫 번째 제품, 클로드가 세상에 나오다</p>
+  <h2 class="h-l fk-title">처음부터<br><em>다른 길</em>로</h2>
+  <svg class="fk-svg" viewBox="0 0 1920 1080" data-nodrag></svg>
+  <div class="fk-start"><b class="mono">2023.3</b><span>클로드 출시</span></div>
+  <button class="fk-sign s0" data-p="0"><small>챗GPT가 열을 올린 길</small><b>가장 빠르게,<br>가장 많은 사용자</b></button>
+  <button class="fk-sign s1" data-p="1"><small>클로드가 선택한 길</small><b>가장 안전하고,<br>가장 정직한 AI</b></button>
+  <div class="fk-name note"><i class="mt"></i><b>이름은 클로드 섀넌에게서</b>현대 IT 기술의 기초를 다진 <span class="hl">클로드 섀넌</span>의 이름을 딴 AI 서비스. 섀넌은 뒤의 1일 1AI에서 다시 만납니다.</div>
+  <p class="hand fk-hand">표지판을 눌러 길을 따라가 보세요</p>
+</section>
+
+<!-- 04 금지어 목록 vs 원칙의 이유 -->
+<section class="slide" id="rules" data-title="규칙 대신 이유">
+  <p class="kicker">헌법적 AI · 규칙이 아닌 가치관으로 훈련받다</p>
+  <h2 class="ru-title">‘하면 안 돼’ <em>목록</em>으로<br>충분할까?</h2>
+  <div class="ru" data-nodrag>
+    <div class="ru-list note">
+      <i class="mt"></i>
+      <small class="mono">규칙 목록 AI</small>
+      <b>이 낱말이 들어가면 거절</b>
+      <div class="ru-chips"></div>
+      <p class="ru-err"><span>잘못 판단한 부탁</span><b class="mono">0</b><i>/ 8</i></p>
+      <p class="ru-tip">낱말을 켜고 꺼서 <b>0</b>으로 만들어 보세요.</p>
+      <div class="ru-mode"><button class="btn" data-act="why">이유를 묻는 AI로 보기</button></div>
+    </div>
+    <div class="ru-cards"></div>
+  </div>
+  <p class="ru-msg"></p>
+  <small class="ru-src">시연용 · 부탁과 금지어는 지어낸 예시이고, 낱말을 맞춰 보는 계산은 실제로 합니다</small>
+  <div class="ru-def note"><i class="mt sky"></i><b>헌법적 AI</b>기존의 AI 안전 훈련이 <span class="hl">‘이것은 하면 안 돼’라는 규칙의 목록</span>에 의존했다면, 앤트로픽은 AI에게 원칙의 목록이 아닌 <span class="hl">원칙의 이유</span>를 이해시키는 방식을 택했습니다.</div>
+</section>
+
+<!-- 05 헌법의 재료 -->
+<section class="slide" id="const" data-title="클로드의 헌법">
+  <p class="kicker">클로드의 헌법 · 무엇으로 만들어졌고, 누구에게 열려 있나</p>
+  <h2 class="h-l co-title">클로드의 <em>헌법</em></h2>
+  <svg class="co-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="co-src" data-nodrag>
+    <button class="co-s" data-i="0"><i class="mono">01</i><b>UN 세계 인권선언</b></button>
+    <button class="co-s" data-i="1"><i class="mono">02</i><b>신뢰와 안전 모범 사례</b></button>
+    <button class="co-s" data-i="2"><i class="mono">03</i><b>비서구권의 다양한<br>문화적 관점</b></button>
+  </div>
+  <div class="co-doc"><i class="mt"></i><small class="mono">CONSTITUTION</small><h3>클로드의 헌법</h3><div class="co-lines"></div><p class="co-lic">크리에이티브 커먼즈 라이선스 · <b class="hl">완전 공개</b></p></div>
+  <div class="co-copies" aria-hidden="true"></div>
+  <p class="co-who"><span class="hl">누구나</span> 안전한 AI를 만들었으면 한다</p>
+  <p class="co-sub">— 헌법을 완전히 공개한 데서 드러나는 앤트로픽의 기업 철학</p>
+  <p class="co-foot">앤트로픽의 AI는 <b>인권을 보호하고, 안전한 AI를 만든다</b>는 기본 원칙을 헌법처럼 준수합니다.</p>
+  <p class="hand co-hand">재료를 눌러 보세요</p>
+</section>
+
+<!-- 06 시에서 따온 이름 -->
+<section class="slide" id="poem" data-title="하이쿠·소네트·오퍼스">
+  <p class="kicker">하이쿠, 소네트, 오퍼스 · 세 가지 모델이 담은 철학</p>
+  <h2 class="h-l pm-title">이름은 <em>시</em>에서</h2>
+  <div class="pm-news">
+    <div class="note n1"><i class="mt sky"></i><b class="mono">2025 하반기</b>클로드 4 시리즈 — 코딩과 자율적 에이전트 작업에서 <span class="hl">세계 최정상급</span>의 성능을 증명</div>
+    <div class="note n2"><b>파격적인 가격 정책</b>최신 모델의 토큰당 비용을 대폭 낮춰, <span class="hl">가성비</span>까지 갖춘 도구로</div>
+  </div>
+  <div class="pm" data-nodrag>
+    <div class="pm-c" data-i="0"><span class="pm-en mono">Haiku</span><h3>하이쿠</h3><p>짧고 빠른 <b>3행</b>의 일본 전통 시</p><svg viewBox="0 0 440 300" aria-hidden="true"></svg><b class="pm-len mono">3행</b></div>
+    <div class="pm-c" data-i="1"><span class="pm-en mono">Sonnet</span><h3>소네트</h3><p><b>14행</b>의 정형시처럼, 속도와 지능의 황금비</p><svg viewBox="0 0 440 300" aria-hidden="true"></svg><b class="pm-len mono">14행</b></div>
+    <div class="pm-c" data-i="2"><span class="pm-en mono">Opus</span><h3>오퍼스</h3><p>라틴어로 <b>‘위대한 작품’</b> — 가장 강력한</p><svg viewBox="0 0 440 300" aria-hidden="true"></svg><b class="pm-len mono">대작</b></div>
+    <div class="pm-ax">
+      <span class="l">짧고 빠르게</span><span class="m">황금비</span><span class="r">가장 강력하게</span>
+      <div class="pm-track"><i class="pm-fill"></i><button class="pm-knob" aria-label="모델 고르기"></button></div>
+    </div>
+  </div>
+  <p class="hand pm-hand">손잡이를 끌어 시의 길이를 바꿔 보세요</p>
+  <small class="pm-src">개념도 · 손잡이의 위치는 책의 설명(짧고 빠른 · 황금비 · 가장 강력한)을 옮긴 것이며 측정값이 아닙니다</small>
+</section>
+
+<!-- 07 제안하는 AI, 고치는 AI -->
+<section class="slide" id="agent" data-title="제안 vs 실행">
+  <p class="kicker">2025년 2월 · 클로드 코드 — 개발자들의 손발이 된 AI</p>
+  <h2 class="ag-title"><em>제안</em>하는 AI와<br>직접 <em>고치는</em> AI</h2>
+  <div class="ag" data-nodrag>
+    <div class="ag-tabs"><button class="at on" data-m="0"><b>코드를 제안하는 AI</b><span>기존의 코딩 AI</span></button><button class="at" data-m="1"><b>코딩 에이전트</b><span>터미널에서 직접 실행</span></button></div>
+    <div class="ag-code"><i class="mt sky"></i><p class="ag-fn mono">점수.js</p><ol class="mono"></ol></div>
+    <div class="ag-act"></div>
+    <div class="ag-log"><p class="ag-lh mono">작업 기록</p><ol class="mono"></ol></div>
+    <div class="ag-tally"><p class="h"><span>사람이 한 일</span><b class="mono">0</b></p><p class="a"><span>AI가 직접 한 일</span><b class="mono">0</b></p></div>
+  </div>
+  <small class="ag-src">개념 시연 · 실제 제품 화면이 아닙니다 · 점수.js와 테스트는 지어낸 예시이고, 테스트는 이 화면에서 실제로 실행됩니다</small>
+</section>
+
+<!-- 08 경이적인 성장 -->
+<section class="slide" id="grow" data-title="클로드 코드와 코워크">
+  <p class="kicker">클로드 코드의 성장세는 경이적이었습니다</p>
+  <h2 class="h-l gr-title">6개월 만에 <em>10억</em> 달러</h2>
+  <div class="gr-steps">
+    <div class="gs0"><small>출시 몇 달 만에</small><b class="mono"><span>5.5</span><i>배</i></b><span>수익 증가</span></div>
+    <div class="gs1"><small>2025년 11월 · 6개월 만에</small><b class="mono"><span>10</span><i>억 달러</i></b><span>연간 수익 예상 돌파</span></div>
+    <div class="gs2"><small>2026년 현재</small><b class="mono"><span>25</span><i>억 달러</i></b><span>두 배 이상 뛰다</span></div>
+  </div>
+  <svg class="gr-bars" viewBox="0 0 700 330" aria-hidden="true"></svg>
+  <div class="gr-cw" data-nodrag>
+    <div class="gr-cwt"><small class="mono">2026 · 클로드 코워크</small><b>비개발자를 위한<br>그래픽 인터페이스 버전</b><p>4명의 팀이 클로드 코드를 사용해 <span class="hl">단 10일 만에</span> 만들어냈다고 합니다.</p></div>
+    <div class="gr-cal"><div class="gr-days mono"></div><div class="gr-rows"></div></div>
+    <p class="gr-read"><b class="mono">0</b><span>일째</span></p>
+  </div>
+  <p class="hand gr-hand">달력 위를 끌어 날짜를 넘겨 보세요</p>
+  <small class="gr-src">막대의 높이는 10억 달러와 25억 달러의 비율 그대로 · 달력의 칸은 그림을 위한 것입니다</small>
+</section>
+
+<!-- 09 아첨꾼과 솔직한 동료 -->
+<section class="slide" id="honest" data-title="아첨 대신 반론">
+  <p class="kicker">클로드를 다른 AI와 구별 짓는 가장 중요한 특징 · 솔직함</p>
+  <h2 class="ho-title">틀린 말에도 <em>맞장구</em>칠까?</h2>
+  <div class="ho" data-nodrag>
+    <p class="ho-lead">내가 AI에게 묻는다 — <b>“내 말 맞지?”</b></p>
+    <div class="ho-claims"></div>
+    <div class="ho-p ho-yes">
+      <img class="ill ho-ill" src="img/nod.webp" alt="스프링 달린 큰 머리를 끄덕이는 정장 차림의 인형">
+      <h3>아첨꾼 AI</h3>
+      <div class="ho-bub"><p>질문을 골라 보세요.</p></div>
+      <p class="ho-sc"><span>틀린 말에 맞장구</span><b class="mono">0</b><i>번</i></p>
+    </div>
+    <div class="ho-p ho-no">
+      <svg class="ho-face" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="74"/><path class="e" d="M72 88v10M128 88v10"/><path class="m" d="M70 130C88 140 112 140 130 130"/><path class="b" d="M60 66L86 74M140 66L114 74"/></svg>
+      <h3>솔직한 AI</h3>
+      <div class="ho-bub"><p>질문을 골라 보세요.</p></div>
+      <p class="ho-sc"><span>틀린 말에 맞장구</span><b class="mono">0</b><i>번</i><span class="obj">근거를 댄 반론 <b class="mono">0</b>번</span></p>
+    </div>
+  </div>
+  <div class="ho-note note"><i class="mt"></i>사용자의 비위를 맞추려 틀린 것도 맞다고 하거나 과도하게 칭찬하는 <b>아첨꾼 문제</b>는 클로드에서 <span class="hl">상대적으로 적게</span> 발생합니다. 근거 없이 동의하는 것보다 <span class="hl">건설적으로 반론</span>을 제기하도록 훈련되어 있기 때문입니다.</div>
+  <small class="ho-src">시연용 · 두 AI는 지어낸 인물이고, 대답의 참·거짓은 이 책의 본문으로 가립니다</small>
+</section>
+
+<!-- 10 한 칸이 열네 칸으로 -->
+<section class="slide" id="rev" data-title="매년 10배">
+  <p class="kicker">앤트로픽의 수익 성장은 전례 없는 수준</p>
+  <h2 class="h-l rv-title">한 칸이<br><em>열네 칸</em>으로</h2>
+  <div class="rv" data-nodrag>
+    <div class="rv-btns">
+      <button class="rb" data-k="0"><small>2025년 · 수익</small><b class="mono">10억 달러</b></button>
+      <button class="rb" data-k="1"><small>2026년 · 수익</small><b class="mono">140억 달러</b></button>
+      <button class="rb v" data-k="2"><small>2026년 2월 · 기업 가치</small><b class="mono">3,800억 달러</b></button>
+    </div>
+    <p class="rv-read"><b class="mono">0</b><span>칸</span></p>
+    <p class="rv-msg"></p>
+    <svg class="rv-grid" viewBox="0 0 700 666"></svg>
+    <p class="rv-key"><i></i>한 칸 = <b class="mono">10억 달러</b></p>
+  </div>
+  <div class="rv-note note"><i class="mt sky"></i><b>지난 3년간 매년 10배 이상</b>설립한 지 4년 만에, ‘안전하면서도 가장 멀리 가는 AI’라는 철학이 <span class="hl">비즈니스에서도 충분히 통한다</span>는 것을 증명하고 있습니다.</div>
+  <small class="rv-src">칸 수와 배수는 책의 숫자로 한 단순 계산 · 수익(한 해 동안 번 돈)과 기업 가치(회사에 매겨진 값)는 서로 다른 숫자입니다</small>
+</section>
+
+<!-- 11 다리오 아모데이 -->
+<section class="slide" id="dario" data-title="다리오 아모데이">
+  <p class="kicker">1일 1AI <b>다리오 아모데이</b> AI 안전의 길을 선택한 연구자</p>
+  <img class="ill da-por" src="img/por_dario.webp" alt="다리오 아모데이를 그린 손그림 초상">
+  <h2 class="da-name">다리오<br>아모데이</h2>
+  <p class="da-en mono">Dario Amodei</p>
+  <svg class="da-line" viewBox="0 0 1300 700" aria-hidden="true"></svg>
+  <div class="da-c c0"><b>물리학 박사</b><p>물리학 박사 출신의 AI 연구자</p></div>
+  <div class="da-c c1"><b>오픈AI 연구 부사장</b><p><span class="mono">GPT-2</span>와 <span class="mono">GPT-3</span>의 개발을 이끈 핵심 인물</p></div>
+  <div class="da-c c2"><b>떠난 이유</b><p>‘AI 안전에 대한 <span class="hl">철학적 차이</span>’. 오픈AI가 상업화에 속도를 내면서 안전 연구에 충분한 자원을 투입하지 않는다고 판단했습니다.</p></div>
+  <div class="da-c c3"><b>그 판단의 뒷받침</b><p>함께 떠난 동료들 대부분이 <span class="hl">오픈AI의 안전팀</span> 소속이었습니다.</p></div>
+  <div class="da-sis note"><i class="mt sky"></i><img src="img/por_daniela.webp" alt="다니엘라 아모데이를 그린 손그림 초상"><p><small>그의 누이</small><b>다니엘라 아모데이</b>앤트로픽의 <span class="hl">사장</span>을 맡아 경영 전반을 총괄합니다.</p></div>
+  <p class="hand da-hand">그의 AI 철학은 한 줄로 → 다음 쪽</p>
+</section>
+
+<!-- 12 책임 있는 스케일링 -->
+<section class="slide" id="rsp" data-title="책임 있는 스케일링">
+  <p class="kicker">1일 1AI · 아모데이의 AI 철학 — 책임 있는 스케일링 <span class="mono">Responsible Scaling Policy, RSP</span></p>
+  <h2 class="h-l rs-title">강해질수록,<br><em>더 단단하게</em></h2>
+  <p class="rs-def">AI 모델이 강력해질수록 그에 <span class="hl">비례하여</span> 안전 평가와 제어 장치도 강화해야 한다는 원칙.</p>
+  <div class="rs" data-nodrag>
+    <svg class="rs-svg" viewBox="0 0 760 700"></svg>
+    <div class="rs-ctl"><button class="rs-t on" data-r="1">RSP와 함께</button><button class="rs-t" data-r="0">RSP 없이</button></div>
+  </div>
+  <div class="rs-read">
+    <p class="rs-lv"><span>모델의 위험도</span><b class="mono">ASL 1</b></p>
+    <p class="rs-st"></p>
+  </div>
+  <div class="rs-doc note"><i class="mt"></i><b>공식 정책으로 문서화해 공개</b>AI 모델의 위험도를 <span class="mono">ASL 1</span>부터 <span class="mono">5</span>까지 단계별로 분류하고, <span class="hl">각 단계에 맞는 안전 조치를 의무화</span>하는 체계. 헌법적 AI와 함께, ‘안전하면서도 가장 멀리 가는 AI’를 실현하는 제도적 장치입니다.</div>
+  <p class="hand rs-hand">능력 손잡이를 위로 끌어 보세요</p>
+  <small class="rs-src">개념도 · 단계의 경계와 막대의 높이는 원리를 보여 주기 위한 것이며, 단계별 세부 조치는 그리지 않았습니다</small>
+</section>
+
+<!-- 13 클로드 섀넌 -->
+<section class="slide" id="shannon" data-title="클로드 섀넌">
+  <p class="kicker">1일 1AI <b>클로드 섀넌</b> 클로드 AI에 이름을 준 정보 이론의 아버지</p>
+  <img class="ill sh-por" src="img/por_shannon.webp" alt="클로드 섀넌을 그린 손그림 초상">
+  <h2 class="sh-name">클로드 섀넌</h2>
+  <p class="sh-en mono">Claude Shannon</p>
+  <p class="sh-who">미국의 수학자이자 전기공학자 · <span class="nb">3장, 1956년 다트머스 회의의 참석자</span></p>
+  <div class="sh-paper"><i class="mt sky"></i><b class="mono">1948</b><h3>〈통신의 수학적 이론〉</h3><p>‘정보’를 수학적으로 <span class="hl">정의하고 측정</span>하는 방법을 최초로 제시한 논문</p><div class="sh-bit"><span class="mono">0</span><span class="mono">1</span><p>정보의 기본 단위 <b>비트 <span class="mono">Bit</span></b> — 이 개념을 도입한 것도 섀넌</p></div></div>
+  <svg class="sh-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="sh-uses"><span>인터넷</span><span>이메일</span><span>스마트폰 통신</span><span>데이터 압축</span><span>암호화</span></div>
+  <p class="sh-cap">이 모든 디지털 기술의 수학적 토대가 <b>논문 한 편</b>에서 시작되었습니다.</p>
+  <p class="hand sh-hand">이름을 붙인 데에는<br>상징적인 의미가 크다</p>
+</section>
+
+<!-- 14 정보는 놀라움 -->
+<section class="slide" id="bits" data-title="정보의 단위, 비트">
+  <p class="kicker">섀넌은 정보를 ‘의미’가 아닌 ‘확률’로 다루는 수학적 틀을 만들었다</p>
+  <h2 class="bt-title">드문 낱말일수록<br><em>더 많은 비트</em></h2>
+  <div class="bt" data-nodrag>
+    <p class="bt-sent">생존을 위한 최소한의 <span class="bt-blank"><b>?</b></span></p>
+    <div class="bt-bars"></div>
+    <div class="bt-side">
+      <div class="bt-coin"><button class="bt-cb" aria-label="동전 던지기"><span class="mono">앞</span></button><p>반반의 확률인 동전 한 번 = <b class="mono">1</b> 비트</p></div>
+      <p class="bt-h"><span>이 분포의 평균 놀라움</span><b class="mono">0</b><i>비트</i></p>
+      <div class="bt-btns"><button class="btn" data-act="one">다음 낱말 뽑기</button><button class="btn" data-act="many">100번 뽑기</button></div>
+      <p class="bt-run"></p>
+    </div>
+  </div>
+  <p class="bt-llm">현대의 거대언어모델도 본질적으로 <span class="hl">단어의 확률 분포를 계산하는 시스템</span>입니다. 클로드 AI의 작동 원리 자체가 섀넌의 정보 이론에 뿌리를 두고 있는 셈이죠.</p>
+  <p class="hand bt-hand">막대를 끌어 확률을 바꿔 보세요</p>
+  <small class="bt-src">시연용 확률 · 비트는 섀넌의 정의(놀라움 = −log₂ 확률)로 이 화면에서 실제로 계산합니다</small>
+</section>
+
+<!-- 15 장난기 넘치는 천재 -->
+<section class="slide" id="maze" data-title="장난기 넘치는 천재">
+  <p class="kicker">1일 1AI · 클로드 섀넌은 놀라운 취미의 소유자였다</p>
+  <h2 class="h-l mz-title">장난기 넘치는<br><em>천재</em></h2>
+  <img class="ill mz-uni" src="img/unicycle.webp" alt="정장 차림의 남자가 외발자전거를 타며 공 세 개를 저글링한다">
+  <p class="mz-cap">외발자전거를 타면서 <span class="hl">저글링</span>을 하고,<br>미로를 풀어내는 <span class="hl">기계 쥐</span>를 만들기도 했습니다.</p>
+  <div class="mz" data-nodrag>
+    <svg class="mz-svg" viewBox="0 0 840 560"></svg>
+    <div class="mz-btns"><button class="btn" data-act="go">▶ 쥐 출발</button><button class="btn" data-act="new">미로 새로 만들기</button></div>
+    <p class="mz-read"><span>더듬어 본 칸 <b class="mono">0</b></span><span>찾아낸 길 <b class="mono">0</b>칸</span></p>
+    <p class="mz-msg">미로 안을 누르면 치즈를 옮길 수 있습니다.</p>
+  </div>
+  <img class="ill mz-mouse" src="img/mouse.webp" alt="바퀴와 구리 수염을 단 태엽 장난감 쥐가 작은 나무 미로 입구에 서 있다">
+  <small class="mz-src">시연용 · 쥐는 막다른 길에서 되돌아 나오는 단순한 탐색을 실제로 합니다(섀넌의 기계가 쓴 방식과는 다를 수 있습니다)</small>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="32장을 덮으며">
+  <p class="kicker">32장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">안전하게 가는 길이,<br>결국 <em>가장 멀리</em> 갈까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>그렇다</b><span>안전이 멀리 가는 힘이다</span></button>
+    <button class="vb" data-v="1"><b>아직 모른다</b><span>속도가 먼저일 수도 있다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>원칙의 이유</b>‘하면 안 돼’ 목록 대신, 인권선언 등에서 가져온 원칙의 이유를 이해시키는 헌법적 AI.</div>
+    <div class="note"><b>제안을 넘어 실행으로</b>하이쿠·소네트·오퍼스, 그리고 직접 명령을 실행하고 버그를 고치는 클로드 코드.</div>
+    <div class="note"><b>안전이 곧 경쟁력</b>RSP와 솔직함을 앞세우고도, 2025년 10억에서 2026년 140억 달러로.</div>
+  </div>
+  <a class="next-note note" href="../"><small>다음 쪽지 · 33장은 곧 이어집니다</small><b>적은 비용으로 더 똑똑하게 : 중국 AI의 역습, 딥씨크</b><span class="mono">목록으로 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch32.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
