@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20장. AI가 저지른 실수, 책임은 누가 지는가 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 20장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 책임 꼬리표를 챗봇에게 떠넘겨 보고, 10년 치 기록을 배운 채점기와 거울 이력서로 편향을 감사하고, 모니터링이 실수를 얼마나 빨리 잡는지 돌려 봅니다.">
+<meta property="og:title" content="20장. AI가 저지른 실수, 책임은 누가 지는가">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch20.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="말풍선을 든 작은 상담 로봇에서 시작한 쇠사슬이 길게 이어져 회사 건물 밑동에 감겨 있고, 사슬 아래에 판사의 의사봉이 놓여 있다"></div>
+  <h1 class="cv-title typed caret" data-type="AI가 저지른\n실수, 책임은\n누가 {지는가}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>20</b>장</span></div>
+  <p class="hand cv-hand">챗봇의 말 한마디가<br>회사의 책임이 되기까지</p>
+  <svg class="cv-chain" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>오른쪽 위에 매달린 꼬리표를 마우스로 건드려 보세요 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 애도 할인 -->
+<section class="slide" id="case" data-title="애도 할인">
+  <p class="kicker">2022년, 밴쿠버의 한 승객 · 할머니의 사망</p>
+  <h2 class="h-l cs-title">챗봇에게 물은<br><em>애도 할인</em></h2>
+  <div class="print cs-print"><img class="ill" src="img/airport.webp" alt="공항 대합실 의자에 혼자 앉아 휴대폰을 내려다보는 여행자, 옆의 여행 가방 위에 흰 꽃 한 송이"></div>
+  <div class="cs-chat note"><i class="mt sky"></i>
+    <small>에어캐나다의 AI 챗봇에게 · 책의 설명을 대화로 옮김</small>
+    <p class="cs-q"><b>승객</b><span>할머니가 돌아가셨어요. 애도 할인 운임을 받을 수 있나요?</span></p>
+    <p class="cs-a"><b>챗봇</b><span class="cs-say"></span></p>
+  </div>
+  <div class="cs-policy note"><i class="mt"></i><small>실제 정책</small><b>애도 할인 제도</b><p>직계 가족 사망 또는 임종 임박 시 요금을 할인. 그러나 <span class="hl">반드시 여행 전에 신청</span>하는 것이 원칙.</p></div>
+  <p class="hand cs-hand">순서가 정반대!</p>
+  <svg class="cs-arrow" viewBox="0 0 1920 1080" aria-hidden="true"><path pathLength="1" d="M1600 392C1640 440 1612 486 1540 516"/><path pathLength="1" d="M1556 494L1536 518L1566 526"/></svg>
+  <ol class="cs-steps"><li><b class="mono">1</b>정가 항공권 구매</li><li><b class="mono">2</b>여행</li><li><b class="mono">3</b>환불 신청</li><li class="x"><b class="mono">✕</b>환급 거부</li></ol>
+  <div class="cs-co"><small>에어캐나다의 입장</small><p>“챗봇이 잘못 안내한 것이고,<br>회사 공식 정책과 다르다.”</p><b class="cs-stamp">환급 거부</b></div>
+</section>
+
+<!-- 03 책임 떠넘기기 -->
+<section class="slide" id="court" data-title="책임 떠넘기기">
+  <p class="kicker">2024년, 캐나다 민사 법원에서 나온 흥미로운 판결</p>
+  <h2 class="h-l ct-title">책임을 <em>챗봇</em>에게<br>떠넘길 수 있을까?</h2>
+  <img class="ill ct-ill" src="img/court.webp" alt="판사석 앞에 선 작은 상담 로봇과, 서류 가방을 든 채 로봇을 손가락으로 가리키는 정장 차림의 남자">
+  <div class="ct-board" data-nodrag>
+    <svg class="ct-svg" viewBox="0 0 1680 400" aria-hidden="true"></svg>
+    <div class="ct-node pax" data-k="pax"><b>승객</b><span>챗봇의 안내대로<br>환불을 신청했다</span></div>
+    <p class="ct-wall">에어캐나다</p>
+    <div class="ct-node bot" data-k="bot"><b>고객 서비스 챗봇</b><span>“자율적으로 작동했을 뿐”</span></div>
+    <div class="ct-node co" data-k="co"><b>회사</b><span>챗봇을 만들고 배포했다</span><i class="ct-paid">배상</i></div>
+    <button class="ct-tag" aria-label="책임 꼬리표"><i></i><b>책임</b><small>끌어다 붙이기</small></button>
+  </div>
+  <p class="hand ct-hand">꼬리표를 끌어서<br>누구에게 붙일지 정해 보세요</p>
+  <p class="ct-msg"></p>
+  <div class="ct-ctl" data-nodrag><button class="btn" data-act="bot">회사 주장대로 → 챗봇</button><button class="btn" data-act="reset">처음부터</button></div>
+  <div class="ct-mean note"><i class="mt sky"></i>
+    <small>이 판결이 전 세계 법률 전문가들과 기업 리스크 담당자들 사이에서 큰 화제가 된 이유 — 단순히 배상금액의 문제가 아니었다</small>
+    <p class="m1">AI가 출력한 결과에 대한 법적 책임은 → <span class="hl">그 AI를 만들고 배포한 서비스 기업</span>에 귀속된다</p>
+    <p class="m2">고객에게 챗봇이 한 이야기 <b>=</b> 인간 직원이 한 말과 동일한 법적 효력</p>
+    <p class="m3"><s>‘AI는 어디까지나 도구일 뿐, 책임은 인간에게 있다’</s>는 느슨한 생각에</p>
+    <b class="m4">경종</b>
+  </div>
+</section>
+
+<!-- 04 10년 치 기록 -->
+<section class="slide" id="hire" data-title="10년 치 기록">
+  <p class="kicker">에어캐나다 사건이 있기 수년 전 · 2018년, 아마존의 AI 채용 시스템</p>
+  <h2 class="h-l hr-title">10년 치 기록을<br><em>그대로</em> 배운 채점기</h2>
+  <img class="ill hr-ill" src="img/resumes.webp" alt="이력서 더미가 컨베이어를 타고 분류 기계에 들어가, 몇 장은 별 표시 상자로, 많은 장은 휴지통으로 떨어진다">
+  <div class="hr" data-nodrag>
+    <div class="hr-cv note"><i class="mt sky"></i><small class="mono">기술직 지원서 · 시연용</small><h3>항목을 눌러 넣고 빼 보세요</h3><ul class="hr-items"></ul></div>
+    <div class="hr-meter"><small>AI 채점기의 합격 예측</small><p><b class="mono">0</b><i>%</i></p><span class="hr-gauge"><s></s></span><em class="hr-delta mono"></em></div>
+    <div class="hr-w"><h3>채점기가 배운 <span class="hl">낱말의 무게</span></h3><ol class="hr-bars"></ol><p class="hr-axis mono"><span>← 점수를 깎는다</span><span>올린다 →</span></p></div>
+  </div>
+  <div class="hr-note note"><i class="mt"></i><b>성별 칸은 처음부터 없었다</b>그런데도 이력에 ‘여성 단체’에서 일했다거나 <span class="hl">여성임을 암시하는 표현</span>이 들어가면 낮은 점수. 남성이 압도적으로 많이 뽑혔던 과거 데이터에서 그 패턴을 스스로 배웠습니다.</div>
+  <p class="hr-q">세상에서 가장 뛰어난 엔지니어들이 만든 AI가, 차별금지법이 금하는 성차별을 <em>AI 방식으로 자동화</em>해버린 것.</p>
+  <small class="hr-src">시연용 가상 지원 기록 10년 × 300명(여성 절반, 실력 분포는 같음) · 과거 합격 기록에는 여성 지원자를 덜 뽑던 관행을 일부러 넣었습니다 · 채점기(로지스틱 회귀)는 이 화면을 열 때 실제로 학습합니다</small>
+</section>
+
+<!-- 05 재생산하는 기계 -->
+<section class="slide" id="loop" data-title="재생산하는 기계">
+  <p class="kicker">누군가 악의를 품고 만든 것이 아니었다 — 그런데 왜?</p>
+  <ol class="why3"><li class="on"><b class="mono">1</b>학습 데이터의 편향</li><li><b class="mono">2</b>목표 설정의 문제</li><li><b class="mono">3</b>설명 불가능의 문제</li></ol>
+  <h2 class="h-l lp-title">과거의 불평등을<br><em>미래</em>에 재생산한다</h2>
+  <div class="lp" data-nodrag>
+    <svg class="lp-chart" viewBox="0 0 1060 470"></svg>
+    <div class="lp-side">
+      <div class="lp-btns"><button class="btn" data-act="one">AI가 올해 뽑기</button><button class="btn" data-act="ten">10년 더</button><button class="btn" data-act="reset">처음부터</button></div>
+      <div class="lp-seats"><h3>이번 해에 AI가 뽑은 30명</h3><small>지원자 300명 · 여성이 절반 · 실력 분포는 남녀가 똑같음</small><div class="lp-dots"></div><p class="lp-leg"><i class="f"></i>여성 <i class="m"></i>남성</p></div>
+      <p class="lp-read"></p>
+    </div>
+  </div>
+  <p class="lp-quote">‘남성이 기술직에 더 적합하다’는 진실이 아니라, <span class="hl">그 시대의 잘못된 채용 관행이 만들어낸 편향된 역사</span>.</p>
+  <small class="lp-src">시연용 · 앞 장의 가상 기록과 채점기를 그대로 이어 씁니다. AI가 뽑은 결과는 다시 다음 해의 학습 데이터가 됩니다.</small>
+</section>
+
+<!-- 06 목표 설정 -->
+<section class="slide" id="goal" data-title="목표 설정">
+  <p class="kicker">AI는 주어진 목표를 최적화하는 데 탁월하다</p>
+  <ol class="why3"><li><b class="mono">1</b>학습 데이터의 편향</li><li class="on"><b class="mono">2</b>목표 설정의 문제</li><li><b class="mono">3</b>설명 불가능의 문제</li></ol>
+  <h2 class="h-l gl-title">‘만족도를 높여라’의<br><em>부작용</em></h2>
+  <div class="gl" data-nodrag>
+    <div class="gl-mode"><span>챗봇에게 준 목표</span><button class="chip on" data-m="sat">고객 만족도만</button><button class="chip" data-m="fact">만족도 + 사실과 맞는지</button></div>
+    <div class="gl-arms"></div>
+    <svg class="gl-grid" viewBox="0 0 760 228"></svg>
+    <p class="gl-stat"></p>
+    <div class="gl-btns"><button class="btn" data-act="one">대화 1번</button><button class="btn" data-act="run">대화 300번 학습</button><button class="btn" data-act="reset">처음부터</button></div>
+  </div>
+  <div class="gl-yt note"><i class="mt sky"></i><b>같은 이치</b>유튜브 알고리즘이 <span class="hl">시청 시간 극대화</span>를 목표로 최적화되면서 자극적이고 분열을 조장하는 콘텐츠를 더 많이 추천하게 되는 것. AI에게 나쁜 의도가 있는 게 아니라, 목표를 설정한 인간이 그 부작용을 충분히 생각하지 못한 것입니다.</div>
+  <small class="gl-src">시연용 가상 고객 · 답마다 고객이 ‘만족’을 누를 확률(0.9 · 0.4 · 0.3)은 지어낸 값 · 대화마다 10%는 새로 시도하고 나머지는 지금까지 점수가 가장 좋은 답을 고르는 학습(ε-탐욕)이 실제로 돌아갑니다 · ‘사실과 맞는지’를 더하면 사실이 아닌 안내는 나중에 −2점</small>
+</section>
+
+<!-- 07 역추적 -->
+<section class="slide" id="trace" data-title="이유를 거꾸로">
+  <p class="kicker">AI가 왜 그런 결론에 도달했는지 역추적하는 것은 기술적으로 매우 어렵다</p>
+  <ol class="why3"><li><b class="mono">1</b>학습 데이터의 편향</li><li><b class="mono">2</b>목표 설정의 문제</li><li class="on"><b class="mono">3</b>설명 불가능의 문제</li></ol>
+  <h2 class="h-l tr-title"><em>왜</em>를 거꾸로<br>찾아가는 길</h2>
+  <div class="tr" data-nodrag>
+    <svg class="tr-net" viewBox="0 0 1080 470"></svg>
+    <div class="tr-ctl">
+      <label class="sl"><span>층 수</span><input type="range" data-k="L" min="1" max="10" step="1" value="3" aria-label="은닉층 수"><output class="mono">3</output></label>
+      <label class="sl"><span>층마다 뉴런</span><input type="range" data-k="W" min="2" max="32" step="1" value="6" aria-label="층마다 뉴런 수"><output class="mono">6</output></label>
+      <button class="btn" data-act="back">결론 하나 거꾸로 따라가기</button>
+    </div>
+    <div class="tr-count"><small>결론에서 입력까지 거슬러 올라가는 길</small><b class="mono">0</b><span class="tr-ko"></span><em class="tr-links"></em></div>
+    <div class="tr-cmp"><p><span>닥터 스트레인지가 영화 엔드게임에서 분석한 경우의 수</span><b class="mono">14,000,605</b></p><i class="tr-bar"><s class="a"></s><s class="b"></s></i><p class="tr-vs"></p></div>
+  </div>
+  <p class="tr-foot">실제 AI는 <span class="hl">수십억 개의 파라미터</span>가 복잡하게 얽혀 계산합니다. 14,000,605개의 경우의 수에서 승리 공식을 찾는 것보다, 그 대답의 이유를 찾는 것이 더 어렵습니다. 이유를 모르니 오류를 고치기도 쉽지 않습니다.</p>
+  <small class="tr-src">단순 계산 · 길의 수 = 입력 8개 × (층마다 뉴런 수)<sup>층 수</sup> × 결론 1개, 연결 수 = 이웃한 두 층의 뉴런 수를 곱해 더한 값</small>
+</section>
+
+<!-- 08 네 기둥 -->
+<section class="slide" id="pillars" data-title="네 기둥">
+  <p class="kicker">공정성 · 투명성 · 안전성 · 개인정보 보호 — AI 업계가 공통적으로 강조하는 네 가지 원칙</p>
+  <h2 class="h-l pl-title">AI 책임의<br><em>네 기둥</em></h2>
+  <p class="pl-lead">‘AI를 조심해서 만들자’는 구호가 아니라,<br>구체적으로 <span class="hl">무엇을 지켜야 하는지</span>에 대한 원칙 체계.</p>
+  <svg class="pl-svg" viewBox="0 0 1100 720" data-nodrag></svg>
+  <div class="pl-card note"><i class="mt sky"></i><small class="pl-no mono"></small><b class="pl-name"></b><p class="pl-desc"></p><p class="pl-fail"></p></div>
+  <p class="hand pl-hand">기둥을 눌러<br>하나씩 빼 보세요</p>
+</section>
+
+<!-- 09 편향 감사 -->
+<section class="slide" id="audit" data-title="편향 감사">
+  <p class="kicker">공정성은 저절로 지켜지지 않는다 · 의도적으로 설계하고, 주기적으로 검증한다</p>
+  <h2 class="h-l au-title">성별만 바꾼<br><em>거울</em> 이력서</h2>
+  <div class="au" data-nodrag>
+    <svg class="au-grid" viewBox="0 0 700 420"></svg>
+    <div class="au-ctl"><button class="btn" data-act="audit">① 편향 감사</button><button class="btn" data-act="fix">② 성별 암시 낱말을 빼고 다시 학습</button><button class="btn" data-act="reset">처음 채점기로</button></div>
+    <p class="au-res"><span>거울에 비추자 합격·불합격이 뒤바뀐 지원서</span><b class="mono">—</b><i>/ 100건</i></p>
+    <div class="au-tbl"></div>
+    <p class="au-msg"></p>
+  </div>
+  <p class="au-def">모델이 성별·나이·인종·지역 등에 따라 결과가 유의미하게 달라지지 않는지 정기적으로 테스트하는 <span class="hl">‘편향 감사’</span>가 필수적입니다.</p>
+  <small class="au-src">시연용 올해 지원자 100명 · 거울 이력서 = 다른 내용은 그대로 두고 성별을 암시하는 표현만 바꾼 지원서 · 나이·지역은 채점기가 보지 않는 가상 속성 · 합격선은 채점 상위 20% · 차이가 10%p를 넘으면 ‘점검 필요’(이 화면의 기준)</small>
+</section>
+
+<!-- 10 개인정보 -->
+<section class="slide" id="privacy" data-title="개인정보 보호">
+  <p class="kicker">네 번째 기둥 · 개인정보 보호 — 그리고 투명성</p>
+  <h2 class="h-l pv-title">답에 섞여 나온<br><em>개인정보</em></h2>
+  <div class="pv" data-nodrag>
+    <label class="pv-in"><span>AI가 내놓으려는 답 <small>시연용 가상 정보 · 직접 고쳐 써 보세요</small></span><textarea spellcheck="false" aria-label="AI가 내놓으려는 답"></textarea></label>
+    <div class="pv-pipe"><i>감지</i><i>가림</i><i>표시</i></div>
+    <div class="pv-out note"><small class="pv-ai mono">AI가 생성한 답변입니다</small><p class="pv-txt"></p><ul class="pv-found"></ul></div>
+    <div class="pv-dest">
+      <label class="pv-sw"><input type="checkbox" checked> 학습에 쓰지 않고 바로 삭제</label>
+      <button class="btn" data-act="send">답변 보내기</button>
+      <div class="pv-bins"><p class="b0"><b class="mono">0</b><span>학습 데이터 보관함</span></p><p class="b1"><b class="mono">0</b><span>바로 삭제</span></p></div>
+    </div>
+  </div>
+  <p class="pv-foot">AI 모델이 학습 과정에서 흡수한 개인정보를 답변에 노출하거나, 특정 개인을 식별할 수 있는 정보를 생성하는 사례들이 실제로 보고되고 있습니다. 그런 답변이 나오더라도 <span class="hl">학습에 사용되지 않고 바로 삭제</span>되도록 하는 대응 체계가 필요합니다. 그리고 AI가 생성한 콘텐츠는 AI가 만든 것임을 표시해야 합니다.</p>
+  <small class="pv-src">시연용 · 전화번호·이메일·주민등록번호·카드 번호 꼴의 글자를 정규식으로 찾아 가립니다. 실제 개인정보 보호 체계는 훨씬 넓고 정교합니다.</small>
+</section>
+
+<!-- 11 AI 거버넌스 -->
+<section class="slide" id="gov" data-title="AI 거버넌스">
+  <p class="kicker">원칙을 제도로 만드는 법 · 아무리 좋은 원칙도 실천 체계가 없으면 구호에 그친다</p>
+  <h2 class="h-l gv-title">AI <em>거버넌스</em></h2>
+  <p class="gv-def">AI를 안전하고 책임감 있게 개발·배포·운영하기 위한 <span class="hl">규칙과 역할, 프로세스</span></p>
+  <svg class="gv-road" viewBox="0 0 1920 1080" aria-hidden="true"><path class="rd" pathLength="1" d="M150 760C420 760 470 640 700 640S1010 760 1240 760S1560 640 1800 640"/><g class="gv-dp"><path d="M1490 600V880"/><text x="1490" y="914" text-anchor="middle">배포</text><text class="s" x="1460" y="850" text-anchor="end">← 배포 전</text><text class="s" x="1520" y="850">배포 이후 →</text></g></svg>
+  <div class="gv-token"><b>새 AI 시스템</b></div>
+  <div class="gv-g g1"><b class="mono">첫째</b><h3>AI 윤리위원회</h3><p>기술·법무·윤리·외부 전문가가 고위험 AI의 <span class="hl">배포 전 검토</span>, 최종 판단</p><small>구글, 마이크로소프트, 메타 모두 이런 내부 검토 기구를 운영</small></div>
+  <div class="gv-g g2"><b class="mono">둘째</b><h3>AI 영향평가</h3><p>배포하기 전, 가져올 수 있는 <span class="hl">영향을 사전에</span> 체계적으로 검토</p><small>환경 영향평가나 개인정보 영향평가처럼</small></div>
+  <div class="gv-g g3"><b class="mono">셋째</b><h3>지속적인 모니터링</h3><p>배포 이후에도 — 학습 데이터에 없던 <span class="hl">새로운 상황</span>, 예상치 못한 활용</p><small>다음 쪽에서 직접 돌려 봅니다</small></div>
+  <img class="ill gv-ill" src="img/committee.webp" alt="엔지니어, 법률가, 윤리학자, 외부 전문가가 둥근 탁자에 둘러앉아 가운데 회전판 위의 작은 로봇을 살펴본다">
+  <p class="hand gv-hand">→ 키로 관문을 하나씩 지나 보세요</p>
+</section>
+
+<!-- 12 모니터링 -->
+<section class="slide" id="monitor" data-title="모니터링">
+  <p class="kicker">에어캐나다의 챗봇이 잘못된 정보를 제공하고 있다는 것을 사전에 모니터링했다면</p>
+  <h2 class="h-l mn-title">소송까지 가기 전에<br><em>먼저</em> 알아차린다면</h2>
+  <div class="mn" data-nodrag>
+    <div class="mn-ctl">
+      <p class="mn-fix">챗봇이 하루에 나누는 대화 <b class="mono">1,000</b>건</p>
+      <label class="sl"><span>잘못된 안내 비율</span><input type="range" data-k="p" min="1" max="20" step="1" value="5" aria-label="잘못된 안내 비율"><output class="mono">0.5%</output></label>
+      <label class="sl"><span>사람이 다시 살펴보는 대화</span><input type="range" data-k="s" min="0" max="10" step="0.5" value="1" aria-label="사람이 다시 살펴보는 대화 비율"><output class="mono">1%</output></label>
+      <div class="mn-btns"><button class="btn" data-act="run">30일 돌려 보기</button><button class="btn" data-act="seed">다른 30일</button></div>
+    </div>
+    <svg class="mn-tl" viewBox="0 0 1680 260"></svg>
+    <div class="mn-out">
+      <p class="o1"><small>처음 발견한 날</small><b class="mono">—</b></p>
+      <p class="o2"><small>발견 전까지 고객에게 나간 잘못된 안내</small><b class="mono">—</b></p>
+      <p class="o3"><small>평균으로 계산하면</small><span></span></p>
+    </div>
+  </div>
+  <p class="mn-msg"></p>
+  <small class="mn-src">시연용 가상 챗봇 · 하루 대화 수와 잘못된 안내 비율은 지어낸 값 · 잘못된 안내는 살펴본 대화에 들어 있을 때 발견되고, 발견되면 그날 바로 고친다고 가정한 시뮬레이션이 실제로 돌아갑니다</small>
+</section>
+
+<!-- 13 법이 된 책임 -->
+<section class="slide" id="law" data-title="법이 된 책임">
+  <p class="kicker">이제 AI 거버넌스는 기업의 자율에 맡겨지는 참고 사항이 아니다</p>
+  <h2 class="h-l lw-title">전 세계가 서두르는<br><em>AI 규제</em></h2>
+  <div class="lw-eu note"><i class="mt sky"></i><small>올해 시행 예정인</small><b>EU의 AI Act</b><p>AI 시스템의 <span class="hl">위험도에 따라</span> 엄격한 규제 요건. 심각한 규제 미준수 사례가 발생하면 —</p>
+    <div class="lw-calc" data-nodrag>
+      <label class="sl"><span>가상 기업의 글로벌 매출</span><input type="range" min="1" max="100" step="1" value="20" aria-label="가상 기업의 글로벌 매출(조 원)"><output class="mono">20조 원</output></label>
+      <svg class="lw-grid" viewBox="0 0 500 100"></svg>
+      <p class="lw-fine"><span>글로벌 매출의 <b class="mono">7%</b> 과징금</span><b class="mono lw-won">1조 4,000억 원</b></p>
+    </div>
+  </div>
+  <div class="lw-kr note"><i class="mt"></i><small>우리나라</small><b>AI 기본법</b><p><b class="mono">2024</b>년 국회를 통과해 <span class="hl">단계적으로 시행</span>되고 있습니다.</p></div>
+  <p class="lw-end">AI를 잘 만드는 것만큼 <em>안전하게 관리하는 것</em>이<br>기업과 개발자 모두의 법적 의무로 자리잡아가고 있습니다.</p>
+  <small class="lw-src">매출 손잡이는 시연용 가상 기업 · 7%는 책이 적은 과징금의 상한 비율로 단순 계산</small>
+</section>
+
+<!-- 14 조종하다 -->
+<section class="slide" id="helm" data-title="조종하다">
+  <p class="kicker">1일 1AI · AI 거버넌스 : AI를 안전하게 관리하는 조직의 설계도</p>
+  <h2 class="h-l hm-title"><span class="mono">gubernare</span><br><em>조종</em>하다</h2>
+  <p class="hm-ety">라틴어 ‘gubernare(조종하다, 지배하다)’에서 온 말. 원래는 국가나 조직의 <span class="hl">의사결정 구조와 책임 체계</span>를 뜻합니다.</p>
+  <img class="ill hm-ill" src="img/helm.webp" alt="배의 나무 조타륜 손잡이를 단단히 쥔 손과, 그 옆의 나침반">
+  <div class="hm-why"><p class="o"><b>기존 소프트웨어</b>개발자가 정한 규칙대로만 → 문제가 생기면 코드를 추적해 원인을 찾는다</p><p class="n"><b>AI</b>학습 데이터와 모델의 복잡한 상호작용으로 스스로 판단 → <span class="hl">예측하지 못한 결과</span></p></div>
+  <div class="hm-dial" data-nodrag><svg viewBox="0 0 640 640"></svg></div>
+  <div class="hm-iso note"><i class="mt sky"></i><small class="mono">2023년 12월 발표</small><b>ISO 42001</b><p>세계 최초의 AI 경영시스템 국제 표준. ISO 9001(품질경영)이나 ISO 27001(정보보안경영)처럼 체계를 갖추었음을 인증합니다. 핵심은 <span class="hl">AI 생애주기 전반에 걸친 리스크 관리</span> — 기획부터 개발, 배포, 운영, 폐기까지 모든 단계에서 위험을 사전에 식별하고 관리합니다.</p></div>
+  <p class="hm-stage"></p>
+  <p class="hand hm-hand">다이얼을 돌려<br>생애주기를 한 바퀴</p>
+</section>
+
+<!-- 15 RLHF -->
+<section class="slide" id="rlhf" data-title="RLHF의 부작용">
+  <p class="kicker">1일 1AI · RLHF : AI를 인간의 취향에 맞추는 훈련법 — 20장과 21장의 맥락에서 본 ‘부작용’</p>
+  <h2 class="rh-title">점수는 오르는데,<br><em>정답</em>은 멀어진다</h2>
+  <ol class="rh-pipe"><li><b class="mono">1</b>AI가 한 질문에<br>여러 답을 만든다</li><li><b class="mono">2</b>인간 평가자가<br>‘좋음’~‘나쁨’ 순위</li><li><b class="mono">3</b>순위로 ‘보상 모델’을<br>따로 훈련</li><li><b class="mono">4</b>AI는 높은 점수를 받게<br>답변 방식을 조정</li></ol>
+  <div class="rh" data-nodrag>
+    <div class="rh-mode"><span>점수를 매기는 쪽</span><button class="chip on" data-m="rm">보상 모델 (사람의 선호)</button><button class="chip" data-m="cn">헌법 (미리 정한 원칙)</button></div>
+    <label class="sl rh-n"><span>점수를 쫓는 세기</span><input type="range" min="0" max="6" step="1" value="0" aria-label="후보 수"><output class="mono">후보 1개</output></label>
+    <svg class="rh-chart" viewBox="0 0 820 400"></svg>
+    <div class="rh-ex note"><small class="mono">예시 · 사용자의 틀린 주장</small><p class="u">“물은 100도에서 얼죠?”</p><p class="a"></p><span class="rh-tag"></span></div>
+  </div>
+  <p class="rh-foot">‘인간이 좋아하는 답변’과 ‘정확한 답변’은 항상 일치하지 않습니다. 사용자의 기분을 맞추는 데 최적화되면 틀린 주장에도 “맞습니다” — 21장에서 다룰 <span class="hl">사이코팬시(아첨)</span>. 그래서 앤트로픽이 개발한 <span class="hl">헌법적 AI</span>는 사전에 정의된 원칙에 따라 AI 스스로 답변을 평가하고 교정하게 합니다.</p>
+  <small class="rh-src">시연용 장난감 실험 · 후보 N개 중 점수가 가장 높은 답을 고르는 방식(N이 클수록 점수를 세게 쫓는다)을 질문 1,200개로 실제로 돌립니다 · 보상 모델 = 동의 1.0 · 공손함 0.6 · 정확성 0.3, 헌법 = 정확성 1.2 · 공손함 0.3 (지어낸 가중치)</small>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="20장을 덮으며">
+  <p class="kicker">20장을 덮으며 — 열린 질문</p>
+  <h2 class="en-title">AI는 어디까지나 <em>도구</em>일 뿐일까?</h2>
+  <div class="vote" data-nodrag>
+    <button class="vb" data-v="0"><b>도구일 뿐이다</b><span>책임은 그것을 쓰는 사람에게</span></button>
+    <button class="vb" data-v="1"><b>그렇지만은 않다</b><span>만들고 배포한 쪽이 책임진다</span></button>
+  </div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>의도 없는 실수</b>학습 데이터의 편향, 잘못 세운 목표, 설명할 수 없는 판단. AI는 <span class="hl">악의 없이도</span> 해를 끼친다.</div>
+    <div class="note"><b>네 기둥</b>공정성 · 투명성 · 안전성 · 개인정보 보호. 저절로 지켜지지 않으니 설계하고 검증한다.</div>
+    <div class="note"><b>원칙을 제도로</b>윤리위원회 · 영향평가 · 모니터링. 그리고 EU AI Act와 우리나라 AI 기본법.</div>
+  </div>
+  <a class="next-note note" href="../ch21/"><small>다음 쪽지 · 21장</small><b>친절한 비서인 줄 알았는데 : 알고리즘이 만든 취향의 감옥</b><span class="mono">21장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch20.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>

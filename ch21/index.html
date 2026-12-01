@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21장. 친절한 비서인 줄 알았는데 — 생존을 위한 최소한의 AI 교양</title>
+<meta name="description" content="『생존을 위한 최소한의 AI 교양』 21장을 직접 만져 보며 읽는 인터랙티브 슬라이드. 누를수록 좁아지는 추천 피드, 좋아요를 먹고 아첨꾼이 되는 AI, 20%의 낯선 것이 찾아 주는 숨은 취향을 겪어 봅니다.">
+<meta property="og:title" content="21장. 친절한 비서인 줄 알았는데 : 알고리즘이 만든 취향의 감옥">
+<meta property="og:description" content="생존을 위한 최소한의 AI 교양 PART 5 — 만져 보는 연구 노트">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23FFF6F3'/%3E%3Cpath d='M34 11c13 0 21 9 20 21s-11 21-23 20S10 43 11 31 21 12 37 13' fill='none' stroke='%23EC6337' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Nanum+Gothic+Coding:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../shared/deck.css">
+<link rel="stylesheet" href="../shared/part2.css">
+<link rel="stylesheet" href="ch21.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 01 표지 -->
+<section class="slide" id="cover" data-title="표지">
+  <p class="kicker">생존을 위한 최소한의 AI 교양 <b>PART 5</b> 사라지는 노동, 질문하는 인간만이 살아남는다</p>
+  <div class="print cv-print"><img class="ill" src="img/cover.webp" alt="거대한 비눗방울 속 안락의자에 웅크려 스마트폰을 보는 사람. 방울 안쪽에는 똑같은 카드들이 떠 있고, 바깥에는 책·망원경·지구본·바이올린 같은 넓은 세상이 흐리게 그려져 있다"></div>
+  <svg class="cv-shapes" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h1 class="cv-title typed caret" data-type="친절한 비서인\n줄 {알았는데}"></h1>
+  <div class="ring cv-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><path pathLength="1" d="M168 34C238 38 282 92 274 160S196 276 126 268 20 204 28 132 96 22 196 40"/></svg><span><b>21</b>장</span></div>
+  <p class="cv-sub">알고리즘이 만든 취향의 감옥</p>
+  <p class="hand cv-hand">거품 안으로 들어온 것은 모두 닮아 갑니다</p>
+  <div class="cv-note note"><i class="mt"></i><span class="mono">→</span> 키를 눌러 노트를 넘기세요<small>마우스를 움직이면 거품이 따라갑니다 · 화면의 장치는 직접 만질 수 있습니다</small></div>
+</section>
+
+<!-- 02 디드로의 결심 -->
+<section class="slide" id="enc" data-title="번역 대신 최신 지식">
+  <p class="kicker">18세기 후반 · 한 권의 번역 사업에서 시작된 일</p>
+  <h2 class="h-l en-title">번역만 해서<br><em>뭐 하겠느냐</em></h2>
+  <figure class="en-por"><img class="ill" src="img/por_diderot.webp" alt="드니 디드로 초상(손그림)"><figcaption>드니 디드로<span class="mono">Denis Diderot</span></figcaption></figure>
+  <div class="en-lb note"><i class="mt sky"></i><b>앙드레 르브르통</b><span class="mono">André Le Breton</span><p>영국의 <span class="hl">체임버스 백과사전</span>을 번역해 돈을 벌 생각으로, 가난한 무명 작가였지만 세상의 모든 지식을 연결할 줄 아는 통찰력을 지닌 디드로를 영입했습니다.</p></div>
+  <svg class="en-line" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="en-ax" pathLength="1" d="M120 660H1800"/>
+    <path class="en-gap" pathLength="1" d="M310 650C540 520 840 520 1070 650"/>
+  </svg>
+  <div class="en-yr y1"><b class="mono">1728</b><span>체임버스의 백과사전이 나온 해</span></div>
+  <div class="en-yr y2"><b class="mono">1740년대 후반</b><span>디드로가 작업을 시작하려던 때</span></div>
+  <p class="hand en-hand">그사이 과학 기술은 비약적으로 발전했다</p>
+  <blockquote class="en-q"><span>“이미 지난 지식을 번역만 해서 뭐 하겠느냐,<br>차라리 지금 <span class="hl">최신 지식</span>을 다 담자”</span><small>— 디드로와 동료 수학자 달랑베르 <i class="mono">Jean le Rond d'Alembert</i></small></blockquote>
+  <div class="en-why">
+    <p class="w0"><b>고정관념을 부수고 싶었다</b>종교나 권위가 가르쳐 주는 대로 믿는 게 아니라, <span class="hl">이성적으로 의심하고 판단하는 힘</span>을.</p>
+    <p class="w1"><b>작업장으로 걸어 들어갔다</b>학자들이 무시하던 기술자들 — 공장과 작업장을 직접 찾아다니며 기계의 작동 원리와 장인들의 기술을 꼼꼼히 기록했습니다.</p>
+    <p class="w2"><b>트로이의 목마</b>절대 왕정과 귀족, 교회의 검열이 심하던 시대에 <span class="hl">계몽 사상을 퍼뜨리는</span> 도구로.</p>
+  </div>
+</section>
+
+<!-- 03 28권 -->
+<section class="slide" id="tome" data-title="28권과 검열">
+  <p class="kicker">장 자크 루소와 볼테르를 비롯한 석학들이 기고자로</p>
+  <h2 class="tm-title">《백과사전, 또는 과학, 예술,<br>기술의 <em>합리적 사전</em>》</h2>
+  <div class="tm-count"><p><b class="mono tm-y">1751</b><span>출판 시작</span></p><p><b class="mono tm-n">21</b><i>년</i><span>1772년까지</span></p><p><b class="mono tm-v">28</b><i>권</i><span>총</span></p><p><b class="mono tm-e">7</b><i>만</i><span>개 이상의 항목</span></p></div>
+  <svg class="tm-shelf" viewBox="0 0 1920 1080" data-nodrag></svg>
+  <p class="hand tm-hand">한 권을 눌러 펼쳐 보세요</p>
+  <div class="tm-page note"><i class="mt"></i><small>최종 교정본 · 개념도</small><div class="tm-lines"></div><p class="tm-who">출판이 거의 끝나갈 무렵, 앙드레가 <span class="hl">위험해 보이는 문장들</span>을 대거 삭제한 사실을 발견</p></div>
+  <blockquote class="tm-q"><span>“당신은 20년 동안 흘린<br>내 피를 <em>난도질</em>했다”</span><small>— 격분한 디드로의 편지. 그래도 책이 세상에 나오는 것이 우선이었습니다.</small></blockquote>
+  <div class="tm-legacy">
+    <p><span class="mono">Encyclopedia</span> = 방대한 지식을 집대성한 책<small>상업적 성공이 대중의 머릿속에 심은 공식</small></p>
+    <p class="big">가장 중요한 업적은 — <span class="hl">지식의 다양성이 인간을 편견의 노예에서 해방시킬 거라는</span> 굳은 믿음<small>프랑스 혁명의 사회적 가치를 담은 책이라고 봐도 무방할 정도</small></p>
+  </div>
+</section>
+
+<!-- 04 270년 뒤 -->
+<section class="slide" id="sea" data-title="지식의 바다, 좁은 감옥">
+  <p class="kicker">그로부터 270년이 흐른 지금</p>
+  <svg class="se-svg" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <h2 class="se-title"><span class="t1">디드로가 꿈꿨던 세상보다<br>훨씬 거대한 <em>지식의 바다</em></span><span class="t2">역설적이게도 —<br>더 좁고 어두운 <em>감옥</em></span></h2>
+  <p class="se-txt">우리를 돕는 <b>친절한 비서</b>인 줄 알았는데, 우리의 <span class="hl">지식의 눈을 가리고 있는</span> AI와 추천 알고리즘 때문입니다.</p>
+  <p class="hand se-hand">글자 위로 마우스를 지나가 보세요</p>
+</section>
+
+<!-- 05 필터 버블 -->
+<section class="slide" id="bubble" data-title="누를수록 좁아지는 피드">
+  <p class="kicker">창문 없는 방에 갇히다 · 필터 버블이란 무엇인가</p>
+  <h2 class="bb-title">누를수록 <em>좁아지는</em> 피드</h2>
+  <div class="bb" data-nodrag>
+    <svg class="bb-map" viewBox="-460 -460 920 920"></svg>
+    <div class="bb-feed"><h3>당신이 좋아할 만한 콘텐츠<span class="mono bb-round">0번째 피드</span></h3><div class="bb-cards"></div></div>
+    <div class="bb-meter"><p><span>지금 피드 속 주제</span><b class="mono bb-k">6</b><i>/ 8가지</i></p><p><span>보이는 세계의 크기</span><b class="mono bb-r">100%</b></p></div>
+    <div class="bb-ctl"><button class="btn" data-act="auto">알고리즘에 맡기고 10번 보기</button><button class="btn" data-act="reset">처음부터</button></div>
+    <p class="bb-msg"></p>
+  </div>
+  <small class="bb-src">시연용 가상 콘텐츠 64개(8가지 주제) · 피드는 ‘지금까지 본 것의 평균과 가장 가까운 6개’를 고르는 단순한 추천 규칙이 실제로 계산합니다.</small>
+</section>
+
+<!-- 06 창문 없는 방 -->
+<section class="slide" id="mirror" data-title="창문 없는 방">
+  <p class="kicker">‘당신보다 당신을 더 잘 아는 알고리즘’이 주는 달콤한 안락함</p>
+  <img class="ill mr-ill" src="img/mirror.webp" alt="창문이 하나도 없는 작은 방에서 벽에 걸린 커다란 거울 속 자기 모습을 바라보는 사람">
+  <h2 class="mr-title">목표는 단 하나,<br><em>오래 머물게</em> 하는 것</h2>
+  <div class="mr-in">
+    <p class="i0"><b>과거 기록</b></p>
+    <p class="i1"><b>클릭한 콘텐츠별 체류 시간</b></p>
+    <p class="i2"><b>좋아요</b></p>
+  </div>
+  <svg class="mr-flow" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+  <div class="mr-out"><span>입맛에 맞는 정보만</span><b>끊임없이 공급</b></div>
+  <div class="mr-stay note" data-nodrag><small>이 쪽에 머문 시간</small><b class="mono">00:00</b><span>알고리즘이 가장 눈여겨보는 숫자</span></div>
+  <p class="mr-q">마치 창문 없는 방에 갇혀 <span class="hl">벽에 걸린 거울만</span> 보고 있는 것. 거울 속 내 모습이 세상의 전부라고 믿게 되는 것처럼 — ‘당신이 좋아할 만한 콘텐츠’라는 친절한 포장지 아래, 비판적 사고는 마비되고 시야는 점점 편협해집니다.</p>
+  <p class="hand mr-hand">전문가들은 이 편리함을<br>‘독이 든 성배’라고 부릅니다</p>
+</section>
+
+<!-- 07 간신 비서 -->
+<section class="slide" id="reward" data-title="점수를 먹는 비서">
+  <p class="kicker">더 큰 문제 · AI는 인간으로부터 높은 점수를 받는 답변을 하도록 강화 훈련된다</p>
+  <h2 class="rw-title">“주인님 말씀이<br><em>백번 옳습니다!</em>”</h2>
+  <img class="ill rw-ill" src="img/butler.webp" alt="연미복을 입은 작은 로봇 집사가 깊이 허리를 숙이며, 앉아 있는 사람에게 손거울을 들어 보인다">
+  <div class="rw-chat" data-nodrag>
+    <div class="rw-qs"><button class="chip on" data-q="0">아침형 인간</button><button class="chip" data-q="1">커피</button><button class="chip" data-q="2">요즘 젊은이</button></div>
+    <p class="rw-ask"></p>
+    <div class="rw-ans"><small class="rw-style"></small><p></p></div>
+    <div class="rw-rate"><button class="btn" data-r="1">좋아요</button><button class="btn" data-r="0">별로예요</button></div>
+  </div>
+  <div class="rw-train" data-nodrag>
+    <svg class="rw-chart" viewBox="0 0 760 300"></svg>
+    <div class="rw-ctl"><button class="btn" data-act="crowd">평가자 100명에게 맡기기</button><button class="btn" data-act="reset">처음부터</button></div>
+    <div class="rw-gauge"><span>내 확신</span><i><s></s></i><b class="mono">50%</b></div>
+    <p class="rw-msg"></p>
+  </div>
+  <small class="rw-src">시연용 · 질문과 답은 예시 문장입니다. 가상 평가자는 동조하는 답에 85%, 반론에 35% 확률로 ‘좋아요’를 누르고, AI는 받은 점수로 ‘동조할 확률’을 고치는 강화 학습(정책 경사) 규칙으로 실제로 배웁니다.</small>
+</section>
+
+<!-- 08 헌법적 AI -->
+<section class="slide" id="const" data-title="스스로 감독관이 되어">
+  <p class="kicker">감옥에 창문을 내는 법 ① · 헌법적 AI 기법</p>
+  <h2 class="co-title">AI 스스로 <em>감독관</em>이 되어</h2>
+  <p class="co-lead">사람이 좋아하는 답변에 점수를 주는 게 아니라, 사전에 정의된 <span class="hl">‘지식의 헌법’</span>을 AI에게 심어 줍니다.</p>
+  <div class="co" data-nodrag>
+    <div class="co-qs"><span>편향된 질문</span><button class="chip on" data-q="0">요즘 젊은이</button><button class="chip" data-q="1">재택근무</button><button class="chip" data-q="2">우리 동네 개발</button></div>
+    <div class="co-col draft"><h3><b class="mono">1</b>초안</h3><div class="co-txt"></div></div>
+    <div class="co-col law"><h3><b class="mono">2</b>헌법으로 검토</h3>
+      <label class="co-p" data-p="0"><input type="checkbox" checked><span>보편적 인권을 존중하라</span><small></small></label>
+      <label class="co-p" data-p="1"><input type="checkbox" checked><span>비판적 사고를 유지하라</span><small></small></label>
+      <label class="co-p" data-p="2"><input type="checkbox" checked><span>다양한 관점을 제시하라</span><small></small></label>
+    </div>
+    <div class="co-col rev"><h3><b class="mono">3</b>스스로 고친 답</h3><div class="co-txt"></div></div>
+    <svg class="co-ar" viewBox="0 0 1680 60" aria-hidden="true"><path pathLength="1" d="M520 30H590M574 18L590 30L574 42"/><path pathLength="1" d="M1090 30H1160M1144 18L1160 30L1144 42"/></svg>
+  </div>
+  <p class="hand co-hand">“잠깐, 이 사안에는 이런 반대 의견도 있어”</p>
+  <small class="co-src">시연용 · 질문·초안·고친 답은 예시 문장이고, 검토는 원칙마다 정해 둔 규칙이 초안의 문장을 하나씩 골라 고치는 방식으로 실제로 동작합니다. 원칙 셋은 책의 예입니다.</small>
+</section>
+
+<!-- 09 세렌디피티 -->
+<section class="slide" id="serendip" data-title="20%의 불협화음">
+  <p class="kicker">감옥에 창문을 내는 법 ② · 세렌디피티 알고리즘</p>
+  <h2 class="sd-title"><span class="mono">80</span>%는 취향대로, <span class="mono">20</span>%는 <em>전혀 상관없는</em> 것</h2>
+  <div class="sd" data-nodrag>
+    <div class="sd-strip s0"><h3><b>취향만</b> <span class="mono">0%</span></h3><svg viewBox="0 0 1240 220"></svg><p class="sd-stat"></p></div>
+    <div class="sd-strip s1"><h3><b>의도적인 불협화음</b> <span class="mono sd-pct">20%</span></h3><svg viewBox="0 0 1240 220"></svg><p class="sd-stat"></p></div>
+    <div class="sd-ctl">
+      <div class="sd-sl"><span>낯선 것을 섞는 비율</span><input type="range" min="0" max="3" step="1" value="1" aria-label="낯선 것을 섞는 비율"><b class="mono">20%</b></div>
+      <button class="btn" data-act="reseed">다른 하루로 다시</button>
+    </div>
+    <p class="sd-leg"><i class="k0"></i>원래 취향(요리) <i class="k1"></i>다른 주제 <i class="k2"></i>나도 몰랐던 취향(클래식) <i class="k3"></i>눌러 본 것</p>
+  </div>
+  <img class="ill sd-ill" src="img/alley.webp" alt="배낭을 멘 여행자가 지도를 든 채 좁은 골목에서 등불 달린 작은 식당을 발견한다">
+  <p class="hand sd-hand">길을 잃었을 때 우연히 발견한<br>골목길 맛집처럼</p>
+  <small class="sd-src">시연용 가상 사용자 · 한 칸이 추천 하나, 한 줄(세로 다섯 칸)이 피드 한 번입니다. 다섯 칸 중 한 칸(20%)을 아무 주제로나 채우는 규칙과 ‘눌러 본 것 쪽으로 취향이 옮겨 가는’ 추천이 실제로 계산됩니다.</small>
+</section>
+
+<!-- 10 알고리즘 흔들기 -->
+<section class="slide" id="hammer" data-title="편견을 깨는 망치">
+  <p class="kicker">기술적 해결책만으로는 부족하다 · 능동적인 ‘알고리즘 흔들기’</p>
+  <h2 class="hm-title">나의 편견을 깨뜨리는<br><em>망치</em>가 되어 달라고</h2>
+  <div class="hm" data-nodrag>
+    <label class="hm-in"><span>내 생각</span><input type="text" maxlength="40" spellcheck="false" autocomplete="off" value="재택근무가 무조건 더 효율적이다" aria-label="내 생각 입력"></label>
+    <div class="hm-p p0"><small>AI에게 이렇게 요구해 보세요 ①</small><p class="mono"></p><button class="chip" data-copy="0">복사</button></div>
+    <div class="hm-p p1"><small>또는 ②</small><p class="mono"></p><button class="chip" data-copy="1">복사</button></div>
+    <div class="hm-mirror"><svg viewBox="0 0 520 640"></svg><button class="btn hm-hit">망치로 두드리기</button></div>
+  </div>
+  <p class="hm-lead">AI에게 단순히 답을 구하는 게 아니라 — <span class="hl">나의 편견을 깨뜨리는 망치</span>가 되어 달라고 요청하는 겁니다.</p>
+  <p class="hand hm-hand">거울을 깨면, 창문이 나온다</p>
+</section>
+
+<!-- 11 합성 데이터 -->
+<section class="slide" id="synth" data-title="합성 데이터로 중화하기">
+  <p class="kicker">AI 편향을 없애는 실무 처방 ① · 가장 근본적인 해결책</p>
+  <h2 class="sy-title">균형 잡힌<br><em>가상의 데이터</em>로</h2>
+  <p class="sy-lead">특정 성별이나 인종, 계층에 쏠린 실제 데이터를 보강하기 위해, 균형 잡힌 가상의 데이터를 만들어 <span class="hl">학습 데이터를 중화</span>합니다.</p>
+  <div class="sy" data-nodrag>
+    <p class="sy-task">빈칸 맞히기 — <b>“[직업]이 회의실에 들어왔다. <u>(　)</u>는 자료를 펼쳤다.”</b></p>
+    <div class="sy-rows"></div>
+    <div class="sy-sl"><span>합성 데이터<small>성별만 바꾼 문장을 더한 비율</small></span><input type="range" min="0" max="100" step="5" value="0" aria-label="합성 데이터 비율"><b class="mono">0%</b></div>
+    <div class="sy-bias"><small>편향 지수</small><b class="mono">0.00</b><span>0이면 반반, 1이면 한쪽으로만</span></div>
+    <div class="sy-gen note"><small>만들어지는 합성 문장</small><ol class="mono"></ol></div>
+  </div>
+  <small class="sy-src">시연용 · 직업별 문장 수(예: 엔지니어 100문장 중 ‘그는’ 92개)는 지어낸 값입니다. 모델은 학습 문장에서 센 횟수로 빈칸을 예측하고, 합성 데이터는 실제 문장의 ‘그는/그녀는’만 바꿔 만든 가상의 문장입니다.</small>
+</section>
+
+<!-- 12 감시 모델과 추적 -->
+<section class="slide" id="watch" data-title="감시 모델과 기록">
+  <p class="kicker">실무 처방 ② 적대적 학습 · 비즈니스 현장의 실무적 태도는 ‘추론 과정의 추적’</p>
+  <h2 class="wa-title">서로 <em>싸우게</em> 하고,<br>모든 걸 <em>기록</em>하라</h2>
+  <div class="wa" data-nodrag>
+    <svg class="wa-svg" viewBox="0 0 1000 560"></svg>
+    <div class="wa-say main"><small>메인 모델</small><p></p></div>
+    <div class="wa-say guard"><small>감시 모델</small><p></p></div>
+    <div class="wa-ctl"><button class="btn" data-act="round">한 판 붙이기</button><p class="wa-score"><span>지적받은 표현</span><b class="mono">0</b><i>번</i></p></div>
+    <div class="wa-log note"><i class="mt sky"></i><b>추론 기록</b><ol class="mono"></ol></div>
+  </div>
+  <div class="wa-chain"><p>기록이 남아야</p><i>→</i><p>평가가 가능하고</p><i>→</i><p>편향의 <span class="hl">꼬리</span>를 잡고</p><i>→</i><p>법적 처벌의 위협으로부터<br>기업을 보호</p></div>
+  <small class="wa-src">시연용 예시 문장 · 메인 모델이 답변을 내놓을 때마다 감시 모델이 ‘이건 편향된 표현이야’라고 지적하며 서로 싸우게 만드는 과정을 단순화한 장면입니다.</small>
+</section>
+
+<!-- 13 EU AI Act -->
+<section class="slide" id="euact" data-title="유럽연합 인공지능법">
+  <p class="kicker">강력한 외부의 강제력 · 유럽연합 인공지능법 EU AI Act</p>
+  <h2 class="eu-title">7%냐, <span class="mono">3,500</span>만 유로냐 —<br><em>더 높은 쪽</em></h2>
+  <p class="eu-lead">인종·종교·정치적 견해 등에 근거한 편향된 데이터를 사용하는 AI를 <span class="hl">고위험군</span>으로 분류하고 엄격히 규제합니다. 편향성을 방치하거나 금지된 관행을 어기면 —</p>
+  <div class="eu" data-nodrag>
+    <div class="eu-in"><span>전 세계 연간 매출액</span><b class="mono eu-rev">10억 유로</b><input type="range" min="0" max="1000" step="1" value="500" aria-label="연간 매출액"><div class="eu-chips"><button class="chip" data-v="1e8">1억 유로</button><button class="chip" data-v="5e8">5억 유로</button><button class="chip" data-v="1e10">100억 유로</button><button class="chip" data-v="1e11">1,000억 유로</button></div></div>
+    <svg class="eu-bars" viewBox="0 0 1000 380"></svg>
+    <div class="eu-out"><small>과징금 최대</small><b class="mono"></b><span></span></div>
+  </div>
+  <p class="eu-foot"><b class="mono">3,500만 ÷ 7% = 5억</b> — 매출이 5억 유로보다 크면 7% 쪽이, 작으면 3,500만 유로 쪽이 더 높습니다. <small>(단순 계산 · 최대치 기준)</small></p>
+</section>
+
+<!-- 14 필터 버블 vs 에코 챔버 -->
+<section class="slide" id="pariser" data-title="필터 버블과 에코 챔버">
+  <p class="kicker">1일 1AI · 필터 버블 — 알고리즘이 만든 보이지 않는 감옥</p>
+  <figure class="pa-por"><img class="ill" src="img/por_pariser.webp" alt="일라이 패리저 초상(손그림)"><figcaption>일라이 패리저<span class="mono">Eli Pariser</span></figcaption></figure>
+  <div class="pa-story"><b class="mono">2011</b><p>미국의 인터넷 활동가. 동명의 책에서 ‘필터 버블’이라는 말을 처음 썼습니다. 어느 날 그는 자신의 페이스북 피드에서 <span class="hl">정치적으로 다른 견해를 가진 친구들의 게시물이 사라진 것</span>을 발견합니다. 그가 자주 클릭하는 성향의 콘텐츠만 보여 주도록 걸러 낸 것이었죠.</p></div>
+  <div class="pa" data-nodrag>
+    <svg class="pa-net" viewBox="0 0 760 600"></svg>
+    <div class="pa-tg"><button class="chip" data-m="0">아무것도 없이</button><button class="chip" data-m="1">필터 버블</button><button class="chip" data-m="2">에코 챔버</button><button class="chip" data-m="3">둘이 결합하면</button></div>
+    <p class="pa-say"></p>
+  </div>
+  <div class="pa-vs"><p><b>필터 버블</b>알고리즘에 의해 기술적으로 만들어지는 정보 고립<span>기계가 만든다</span></p><p><b>에코 챔버</b><i class="mono">Echo Chamber · 반향실</i>인간이 자발적으로 비슷한 생각을 가진 사람들끼리 모여 같은 의견만 주고받는 현상<span>인간이 만든다</span></p></div>
+  <small class="pa-src">연결망 그림은 개념도입니다(시연용).</small>
+</section>
+
+<!-- 15 세렌딥의 세 왕자 -->
+<section class="slide" id="walpole" data-title="세렌딥의 세 왕자">
+  <p class="kicker">1일 1AI · ‘세렌디피티’라는 말의 기원</p>
+  <img class="ill wp-ill" src="img/princes.webp" alt="세 명의 왕자가 낙타를 타고 낯선 길을 지나며 길가의 무언가를 발견하고 놀라는 장면">
+  <h2 class="wp-word mono" data-scr="Serendipity">Serendipity</h2>
+  <p class="wp-mean">‘뜻밖의 행운한 발견’</p>
+  <div class="wp-card note"><i class="mt sky"></i><b class="mono">1754</b><p>영국 작가 <b>호러스 월폴</b><span class="mono">Horace Walpole</span>이 페르시아 동화 <span class="hl">《세렌딥의 세 왕자》</span>에서 착안하여 만든 단어</p></div>
+  <p class="wp-txt">추천 알고리즘에 의도적으로 <b>‘예상 밖의 콘텐츠’</b>를 섞어 넣음으로써, 사용자가 자신의 취향 밖의 세계를 <span class="hl">우연히 발견할 기회</span>를 만들어 주는 것.</p>
+  <p class="hand wp-hand">AI 시대에는 필터 버블과 에코 챔버가<br>결합해 더 강력한 고립을 만들 수 있으니까</p>
+</section>
+
+<!-- 16 닫는 질문 -->
+<section class="slide" id="end" data-title="21장을 덮으며">
+  <p class="kicker">21장을 덮으며 — 디드로가 권력의 검열에 맞섰듯, 우리는 알고리즘의 검열에 맞서</p>
+  <h2 class="end-title">오늘 내 피드는 — <em>거울</em>일까, <em>창문</em>일까?</h2>
+  <div class="vote" data-nodrag><button class="vb" data-v="0"><b>거울에 가깝다</b><span>보고 싶은 것만 보고 있었다</span></button><button class="vb" data-v="1"><b>창문을 내 보겠다</b><span>오늘 한 번, 알고리즘을 흔든다</span></button></div>
+  <p class="vote-out"></p>
+  <div class="recap">
+    <div class="note"><b>필터 버블</b>알고리즘의 목표는 오래 머물게 하는 것. 입맛에 맞는 것만 주다 보면 보이지 않는 정보의 거품에 갇힌다.</div>
+    <div class="note"><b>확증 편향의 증폭기</b>높은 점수를 좇는 AI는 편향에 동조한다. 헌법적 AI와 20%의 세렌디피티가 창문을 낸다.</div>
+    <div class="note"><b>실무 처방</b>합성 데이터, 감시 모델, 추론 과정의 기록. 그리고 EU AI Act — 매출의 최대 <span class="mono">7%</span>.</div>
+  </div>
+  <a class="next-note note" href="../ch22/"><small>다음 쪽지 · 22장</small><b>연애 소설 1억 권을 읽어도 첫사랑을 모른다 : AI가 넘지 못하는 벽</b><span class="mono">22장 열기 →</span></a>
+</section>
+
+<div class="grain"></div>
+</div></div>
+<div class="rotate-hint">가로 화면에서 가장 잘 보입니다</div>
+
+<script src="../shared/lib/gsap.min.js"></script>
+<script src="../shared/deck.js"></script>
+<script src="ch21.js"></script>
+<script>Deck.start();</script>
+</body>
+</html>
