@@ -1,11 +1,17 @@
-/* 3장 — 슬라이드별 움직임과 조작 */
+/* 3장 「연구 노트」 — 슬라이드별 움직임과 조작
+   색은 모두 토큰(Deck.color / CSS var)으로만 쓴다. 봄 = 주황, 겨울 = 연파랑. */
 (() => {
   const D = Deck, { $, $$ } = D;
-  const kick = (tl, el) => tl.from($('.kicker', el), { x: -50, opacity: 0, duration: 0.6 }, 0);
+  const kick = (tl, el) => tl.from($('.kicker', el), { x: -50, opacity: 0, duration: 0.5 }, 0);
+  /** pathLength="1" 인 선을 펜으로 긋듯 */
+  const pen = (tl, els, at, o = {}) => tl.from(els, { strokeDashoffset: 1.02, duration: 0.8, ease: 'power2.inOut', ...o }, at);
+  /** 형광펜을 왼쪽에서 오른쪽으로 */
+  const hl = (tl, els, at, o = {}) => tl.fromTo(els, { '--hl': '0%' }, { '--hl': '100%', duration: 0.6, ease: 'power2.inOut', ...o }, at);
+  /** 카드를 톡 붙이듯 */
+  const tap = (tl, els, at, o = {}) => tl.from(els, { scale: 0.86, y: 18, opacity: 0, duration: 0.42, ease: 'back.out(2.2)', ...o }, at);
   const esc = (s) => s.replace(/[&<>{}]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '{': '', '}': '' }[ch]));
   const ko = (n) => Math.round(n).toLocaleString('ko-KR');
   const NOW = new Date().getFullYear();
-  const RED = '#E23D1F', INK = '#17130F';
 
   /* 책이 나눈 다섯 계절 */
   const SEASONS = [
@@ -17,19 +23,20 @@
   ];
   const GAP = { k: 'gap', name: '겨울과 봄 사이' };
 
-  /* 오른쪽 위 계절 표시 */
+  /* 오른쪽 위 계절 표시 — 지금의 계절에 형광펜 */
   $$('.slide[data-season]').forEach((el) => {
     const d = document.createElement('div'); d.className = 'sz';
     d.innerHTML = SEASONS.map((s, i) => `<i class="${s.k}${i + 1 === +el.dataset.season ? ' on' : ''}">${s.k === 'sp' ? '봄' : '겨울'}</i>`).join('');
     el.appendChild(d);
   });
+  const szIn = (tl, el, at = 0.3) => { const on = $('.sz i.on', el); if (on) tl.fromTo(on, { backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%', duration: 0.5, ease: 'power2.inOut' }, at); };
 
   /* 눈과 꽃잎: 겨울은 느리게 곧장 내리고, 봄은 빠르게 비껴 날린다 */
   function drift(el, kind, n, o = {}) {
     const x0 = o.x0 || 0, x1 = o.x1 || 1920, y0 = o.y0 || 0, y1 = o.y1 || 1000, snow = kind === 'snow';
     const lay = document.createElement('div'); lay.className = 'atmo ' + kind;
     const ps = Array.from({ length: n }, () => {
-      const i = document.createElement('i'), s = snow ? 5 + Math.random() * 9 : 10 + Math.random() * 10;
+      const i = document.createElement('i'), s = snow ? 10 + Math.random() * 10 : 10 + Math.random() * 9;
       i.style.width = s + 'px'; i.style.height = (snow ? s : s * 0.6) + 'px'; lay.appendChild(i);
       return { i, x: x0 + Math.random() * (x1 - x0), y: y0 + Math.random() * (y1 - y0), ph: Math.random() * 6.28, v: snow ? 14 + Math.random() * 24 : 36 + Math.random() * 50 };
     });
@@ -40,7 +47,7 @@
         p.y += p.v * d; p.x += (snow ? Math.sin(time * 0.6 + p.ph) * 9 : 26 + Math.sin(time * 1.3 + p.ph) * 34) * d;
         if (p.y > y1) { p.y = y0 - 14; p.x = x0 + Math.random() * (x1 - x0); }
         if (p.x > x1) p.x = x0;
-        p.i.style.transform = `translate(${p.x}px,${p.y}px) rotate(${snow ? 0 : (time * 50 + p.ph * 57) % 360}deg)`;
+        p.i.style.transform = `translate(${p.x}px,${p.y}px) rotate(${snow ? (time * 20 + p.ph * 57) % 360 : (time * 50 + p.ph * 57) % 360}deg)`;
       });
     };
     tick(0, 0);
@@ -51,25 +58,30 @@
   /* ───────── 01 표지 ───────── */
   D.define('cover', {
     build(el, c) {
-      c.snow = drift(el, 'snow', 16, { x0: 1030, x1: 1490, y0: 190, y1: 800 });
-      c.pet = drift(el, 'petal', 12, { x0: 1540, x1: 1930, y0: 190, y1: 820 });
+      c.snow = drift(el, 'snow', 12, { x0: 980, x1: 1380, y0: 240, y1: 820 });
+      c.pet = drift(el, 'petal', 10, { x0: 1460, x1: 1930, y0: 240, y1: 840 });
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.cover-print', el), { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.3, ease: 'power3.inOut' }, 0)
-        .from($('.cover-print img', el), { scale: 1.22, duration: 2.4, ease: 'power2.out' }, 0)
-        .from([c.snow.lay, c.pet.lay], { opacity: 0, duration: 1.2 }, 1.1)
-        .add(D.typed($('.cover-title', el), { dur: 2.2 }), 0.6)
-        .from($('.cover-seal', el), { scale: 0, rotation: -140, duration: 0.8, ease: 'back.out(2)' }, 1.0)
-        .from($('.cover-sub', el), { y: 30, opacity: 0 }, 2.7)
-        .from($('.cover-note', el), { y: 330, rotation: -16, duration: 0.9, ease: 'back.out(1.3)' }, 3.0);
+      tl.from($('.cv-print', el), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.2, ease: 'power3.inOut' }, 0.1)
+        .from($('.cv-print img', el), { scale: 1.15, duration: 2.2, ease: 'power2.out' }, 0.1)
+        .from([c.snow.lay, c.pet.lay], { opacity: 0, duration: 1.0 }, 1.1)
+        .add(D.typed($('.cv-title', el), { dur: 2.0 }), 0.5);
+      pen(tl, $('.cv-ring path', el), 2.3, { duration: 0.9, ease: 'power2.out' });
+      tl.from($('.cv-ring span', el), { scale: 0.4, opacity: 0, duration: 0.4, ease: 'back.out(2.5)' }, 2.7)
+        .from($('.cv-sub', el), { x: -40, opacity: 0, duration: 0.6 }, 2.6);
+      pen(tl, $('.cv-pulse .ax', el), 2.9, { duration: 0.5, ease: 'none' });
+      pen(tl, $('.cv-pulse .ln', el), 3.0, { duration: 1.3, ease: 'power1.inOut' });
+      tl.from($$('.cv-pulse circle', el), { attr: { r: 0 }, duration: 0.3, stagger: 0.22, ease: 'back.out(3)' }, 3.2)
+        .from($('.cv-hand', el), { opacity: 0, y: 14, duration: 0.5 }, 3.5);
+      tap(tl, $('.cv-note', el), 3.9);
       return [tl];
     },
     live(el, c) {
-      const img = $('.cover-print img', el), seal = $('.cover-seal', el), title = $('.cover-title', el);
+      const img = $('.cv-print img', el), ring = $('.cv-ring', el), title = $('.cv-title', el);
       const qx = gsap.quickTo(img, 'x', { duration: 1, ease: 'power3' }), qy = gsap.quickTo(img, 'y', { duration: 1, ease: 'power3' });
-      const sx = gsap.quickTo(seal, 'x', { duration: 1.4, ease: 'power3' });
+      const rx = gsap.quickTo(ring, 'x', { duration: 1.4, ease: 'power3' });
       const tick = () => {
-        qx((D.pointer.x - 960) * -0.024); qy((D.pointer.y - 540) * -0.024); sx((D.pointer.x - 960) * 0.012);
-        // 타자가 끝나면 '죽었다가'는 가늘어졌다 돌아오고, '살아났을까'는 주홍으로 물든다
+        qx((D.pointer.x - 960) * -0.02); qy((D.pointer.y - 540) * -0.02); rx((D.pointer.x - 960) * 0.01);
+        // 타자가 끝나면 '죽었다가'는 가늘어졌다 돌아오고, '살아났을까'는 주황으로 물든다
         if (!$('.die', title) && title.textContent.endsWith('살아났을까'))
           title.innerHTML = 'AI는 왜 <em>두 번</em>이나<br><span class="die">죽었다가</span><br><span class="live">살아났을까</span>';
       };
@@ -83,26 +95,30 @@
     build(el) {
       const band = $('.band', el), X = (y) => ((y - 1950) / (NOW - 1950)) * 1580, HH = [250, 86, 250, 86, 330];
       let n = 0;
-      band.innerHTML = '<i class="base"></i>' + SEASONS.map((s, i) => {
+      band.innerHTML = '<i class="base"></i><i class="yax"></i><span class="ylb">기대 ↑</span>' + SEASONS.map((s, i) => {
         const sp = s.k === 'sp'; if (sp) n++;
-        return `<div class="blk ${s.k}${sp ? ' s' + n : ''}" style="left:${X(s.a)}px;width:${X(s.b) - X(s.a)}px;height:${HH[i]}px">${sp ? '<i class="fill"></i>' : ''}<span>${s.name}</span><b>${sp ? '봄' : '겨울'}</b></div>`;
-      }).join('') + '<div class="blk q" style="left:1596px"><b>?</b></div>'
+        return `<div class="blk ${s.k}${sp ? ' s' + n : ''}" style="left:${X(s.a)}px;width:${X(s.b) - X(s.a)}px;height:${HH[i]}px"><span>${s.name}</span><b>${sp ? '봄' : '겨울'}</b></div>`;
+      }).join('') + '<div class="blk q" style="left:1600px"><b>?</b></div>'
         + [1950, 1974, 1980, 1987, 1993, 2012].map((y) => `<u style="left:${X(y)}px">${y}</u>`).join('') + '<u style="left:1580px">지금</u>';
       const blks = $$('.blk:not(.q)', band);
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.ss-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from($('.ss-lead', el), { x: 50, opacity: 0 }, 0.5)
-        .from($('.base', band), { scaleX: 0, transformOrigin: '0 50%', duration: 1.3, ease: 'power2.inOut' }, 0.7)
-        .from($$('u', band), { opacity: 0, y: 14, stagger: 0.16, duration: 0.4 }, 0.9);
+      tl.from($('.ss-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.1)
+        .from($('.ss-lead', el), { x: 40, opacity: 0, duration: 0.6 }, 0.4);
+      hl(tl, $('.ss-lead .hl', el), 0.9);
+      tl.from($('.base', band), { scaleX: 0, transformOrigin: '0 50%', duration: 0.9, ease: 'power2.inOut' }, 0.6)
+        .from($('.yax', band), { scaleY: 0, duration: 0.6, ease: 'power2.out' }, 0.6)
+        .from($('.ylb', band), { opacity: 0, duration: 0.4 }, 1.0)
+        .from($$('u', band), { opacity: 0, y: 10, stagger: 0.08, duration: 0.3 }, 0.9);
       blks.forEach((b, i) => {
-        const sp = b.classList.contains('sp'), t = 1.1 + i * 0.42;
-        tl.from(b, { scaleY: 0, duration: sp ? 0.8 : 1.3, ease: sp ? 'back.out(1.5)' : 'power1.out' }, t)
-          .from($$('b,span', b), { opacity: 0, duration: sp ? 0.4 : 1 }, t + (sp ? 0.35 : 0.5));
+        const sp = b.classList.contains('sp'), t = 1.1 + i * 0.3;
+        tl.from(b, sp ? { scaleY: 0, duration: 0.45, ease: 'back.out(1.8)' } : { clipPath: 'inset(0% 100% 0% 0%)', duration: 0.6, ease: 'power2.inOut' }, t)
+          .from($$('b,span', b), { opacity: 0, y: 8, duration: 0.3 }, t + 0.3);
       });
-      tl.from($('.ss-cap', el), { opacity: 0 }, 3.2);
+      tl.from($('.ss-hand', el), { opacity: 0, y: 12, duration: 0.5 }, 2.8)
+        .from($('.ss-cap', el), { opacity: 0 }, 2.8);
       const s1 = D.tl()
-        .from($('.blk.q', band), { scaleY: 0, autoAlpha: 0, duration: 0.6, ease: 'back.out(1.6)' }, 0)
-        .add(D.typed($('.ss-q', el), { dur: 1.8 }), 0.3);
+        .from($('.blk.q', band), { scaleY: 0, autoAlpha: 0, duration: 0.45, ease: 'back.out(1.8)' }, 0)
+        .add(D.typed($('.ss-q', el), { dur: 1.6 }), 0.25);
       return [tl, s1];
     },
   });
@@ -110,23 +126,26 @@
   /* ───────── 03 1956년 다트머스 ───────── */
   D.define('dartmouth', {
     build(el, c) {
-      c.atmo = drift(el, 'petal', 10);
+      c.atmo = drift(el, 'petal', 8);
       c.cards = $$('.lg', el);
       c.cards.forEach((b) => b.addEventListener('click', () => { b.classList.toggle('on'); D.sfx('flip'); }));
-      const tl = D.tl(); kick(tl, el);
-      tl.from($('.dm-ill', el), { y: 120, rotation: 3, opacity: 0, duration: 1.1, ease: 'power4.out' }, 0.1)
-        .from($('.dm-title', el), { y: 60, opacity: 0 }, 0.2)
-        .from($('.dm-sub', el), { x: -30, opacity: 0 }, 0.7)
-        .from($$('.dm-stat > *', el), { y: 40, opacity: 0, stagger: 0.35, ease: 'back.out(1.6)' }, 1.0);
-      const s1 = D.tl()
-        .from($('.dm-hypo', el), { y: 300, rotation: -9, autoAlpha: 0, ease: 'back.out(1.2)' }, 0)
-        .add(D.typed($('.dm-hypo p', el), { dur: 1.5 }), 0.4);
-      const s2 = D.tl()
-        .from($('.dm-stamp', el), { scale: 3, autoAlpha: 0, rotation: 16, duration: 0.32, ease: 'power3.in' }, 0)
-        .to($('.dm-ill', el), { x: 8, duration: 0.05, yoyo: true, repeat: 3 }, 0.32);
-      const s3 = D.tl()
-        .from(c.cards, { y: 320, autoAlpha: 0, rotation: () => gsap.utils.random(-12, 12), stagger: 0.09, duration: 0.8, ease: 'back.out(1.2)' }, 0)
-        .from($('.dm-foot', el), { autoAlpha: 0 }, 0.8);
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from($('.dm-print', el), { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.0, ease: 'power3.inOut' }, 0.1)
+        .from($('.dm-print img', el), { scale: 1.12, duration: 2.0, ease: 'power2.out' }, 0.1)
+        .from($('.dm-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.2)
+        .from($('.dm-sub', el), { x: -30, opacity: 0 }, 0.6)
+        .from($$('.dm-stat > span', el), { y: 24, opacity: 0, stagger: 0.5, duration: 0.45, ease: 'back.out(2)' }, 0.9);
+      pen(tl, $('.dm-arr path', el), 1.15, { duration: 0.5 });
+      const s1 = D.tl();
+      tap(s1, $('.dm-hypo', el), 0);
+      s1.add(D.typed($('.dm-hypo p', el), { dur: 1.4 }), 0.3);
+      const s2 = D.tl();
+      tap(s2, $('.dm-stamp', el), 0);
+      pen(s2, $('.dm-stamp .nm path', el), 0.3, { duration: 0.8, ease: 'power2.out' });
+      s2.from($$('.dm-stamp .en, .dm-stamp .who', el), { opacity: 0, y: 8, stagger: 0.15, duration: 0.3 }, 0.8);
+      const s3 = D.tl();
+      tap(s3, c.cards, 0, { stagger: 0.1, clearProps: 'transform,opacity' });
+      s3.from($('.dm-foot', el), { autoAlpha: 0 }, 0.6);
       return [tl, s1, s2, s3];
     },
     enter(el, c) { c.cards.forEach((b) => b.classList.remove('on')); },
@@ -146,9 +165,10 @@
     { re: /[\s\S]/, key: '아무것도 안 걸리면', show: '계속 말씀해 보세요.', say: (m, k) => EL_FALL[k % 3] },
   ];
   const EL_EX = ['요즘 너무 지쳤어요', '엄마가 저를 이해 못 해요', '회사를 그만두고 싶어요', '어젯밤 이상한 꿈을 꿨어요', '저는 항상 혼자인 것 같아요'];
+  D.ch03 = { EL_RULES, EL_FALL };
   D.define('eliza', {
     build(el, c) {
-      c.atmo = drift(el, 'petal', 8);
+      c.atmo = drift(el, 'petal', 6);
       const log = $('.el-log', el), chips = $('.el-chips', el), form = $('.el-form', el), input = $('input', el), rules = $('.el-rules ol', el);
       chips.innerHTML = EL_EX.map((t) => `<button type="button">${t}</button>`).join('');
       rules.innerHTML = EL_RULES.map((r, i) => `<li>${i + 1}. ${r.key}<u>→ ${r.show}</u></li>`).join('');
@@ -156,7 +176,7 @@
       const add = (cls, html) => {
         const li = document.createElement('li'); li.className = cls; li.innerHTML = html; log.appendChild(li);
         while (log.children.length > 7) log.firstChild.remove();
-        gsap.from(li, { y: 30, opacity: 0, duration: 0.3 });
+        gsap.from(li, { y: 16, scale: 0.94, opacity: 0, duration: 0.3, ease: 'back.out(2)' });
         return li;
       };
       c.say = (raw) => {
@@ -179,18 +199,20 @@
       form.addEventListener('submit', (e) => { e.preventDefault(); c.say(input.value); input.value = ''; });
       $('[data-act=open]', el).addEventListener('click', () => { if (D.step === 0) D.next(); });
 
-      const tl = D.tl(); kick(tl, el);
-      tl.add(D.scramble($('.el-title', el), '엘리자', 1.2), 0.2)
-        .from($('.el-en', el), { opacity: 0, x: -30 }, 1.2)
-        .from($('.el-lead', el), { opacity: 0, y: 30 }, 1.4)
-        .from($('.el-chat', el), { y: 900, rotation: 6, duration: 1.0, ease: 'power4.out' }, 0.4)
-        .from($('.el-ill', el), { x: 160, opacity: 0, duration: 1.0 }, 0.7)
-        .from($('.el-how', el), { y: 240, rotation: -12, opacity: 0, ease: 'back.out(1.2)' }, 1.8)
-        .from($('.el-foot', el), { opacity: 0 }, 2.2);
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.add(D.scramble($('.el-title', el), '엘리자', 1.0), 0.2)
+        .from($('.el-en', el), { opacity: 0, x: -30 }, 1.0)
+        .from($('.el-lead', el), { opacity: 0, y: 20 }, 1.2);
+      hl(tl, $('.el-lead .hl', el), 1.6);
+      tap(tl, $('.el-chat', el), 0.4, { duration: 0.5 });
+      tl.from($('.el-ill', el), { x: 60, opacity: 0, duration: 0.7 }, 0.7)
+        .from($('.el-hand', el), { opacity: 0, y: 12, duration: 0.4 }, 1.5);
+      tap(tl, $('.el-how', el), 1.7);
+      tl.from($('.el-foot', el), { opacity: 0 }, 2.1);
       const s1 = D.tl()
-        .to($('.el-ill', el), { opacity: 0, duration: 0.4 }, 0)
-        .from($('.el-rules', el), { x: 560, rotation: 9, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.1)' }, 0.1)
-        .from($$('.el-rules li', el), { x: 40, opacity: 0, stagger: 0.06, duration: 0.3 }, 0.5);
+        .to([$('.el-ill', el), $('.el-hand', el)], { opacity: 0, duration: 0.3 }, 0);
+      tap(s1, $('.el-rules', el), 0.1, { duration: 0.45 });
+      s1.from($$('.el-rules li', el), { x: 24, opacity: 0, stagger: 0.05, duration: 0.25 }, 0.35);
       return [tl, s1];
     },
     enter(el, c, o) { c.reset(); el.classList.toggle('open', !!(o && o.atEnd)); },
@@ -208,13 +230,13 @@
       const bars = $$('.pr-fund .bars i', el);
       const BOT = 890, LEN = 680, TH = [0.3, 0.62, 0.92], REAL = 0.09;
       const MSG = [
-        '다트머스 이후, AI 연구에는 골드러시처럼 자본과 열정이 몰려들었습니다.<br><b>주홍 손잡이</b>를 위로 끌어, 약속을 키워 보세요.',
+        '다트머스 이후, AI 연구에는 골드러시처럼 자본과 열정이 몰려들었습니다.<br><b>주황 손잡이</b>를 위로 끌어, 약속을 키워 보세요.',
         '약속이 커지는 만큼 연구 자금이 따라 올라옵니다.<br>실제 성과도… 조금은 움직입니다.',
         '‘10년 안에 인간 수준의 AI.’ 자금이 쏟아집니다.<br>약속과 실제 사이의 끈이 늘어나기 시작합니다.',
         '약속은 더 대담해지고, 끈은 점점 가늘어집니다.<br>조금만 더 올려 볼까요?',
         '끈이 떨립니다. 이제 거의 한계입니다.',
       ];
-      c.snow = drift(el, 'snow', 30); c.pet = drift(el, 'petal', 10);
+      c.snow = drift(el, 'snow', 26); c.pet = drift(el, 'petal', 8);
       c.o = { h: 0 }; c.tws = [];
       const place = (h) => {
         const ky = BOT - h * LEN, ry = BOT - Math.min(h, 1) * REAL * LEN;
@@ -240,10 +262,10 @@
         c.tws.push(
           gsap.to(f, { h: REAL, duration: 1.1, ease: 'bounce.out', onUpdate() { knob.style.top = BOT - f.h * LEN + 'px'; } }),
           gsap.to(f, { n: 0, duration: 1.5, delay: 0.5, ease: 'power1.in', onUpdate() { bars.forEach((b, i) => b.classList.toggle('on', i < Math.round(f.n))); } }),
-          gsap.to(chill, { opacity: 1, duration: 1.8, delay: 0.3 }),
-          gsap.to(c.snow.lay, { autoAlpha: 1, duration: 1.5, delay: 0.3 }),
-          gsap.to(c.pet.lay, { autoAlpha: 0, duration: 0.6 }),
-          gsap.fromTo(rep, { autoAlpha: 0, y: -620, rotation: -15 }, { autoAlpha: 1, y: 0, rotation: -2, duration: 0.9, delay: 0.55, ease: 'bounce.out' }),
+          gsap.to(chill, { opacity: 1, duration: 1.4, delay: 0.3 }),
+          gsap.to(c.snow.lay, { autoAlpha: 1, duration: 1.2, delay: 0.3 }),
+          gsap.to(c.pet.lay, { autoAlpha: 0, duration: 0.5 }),
+          gsap.fromTo(rep, { autoAlpha: 0, scale: 0.86, y: 18 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, delay: 0.6, ease: 'back.out(2.2)' }),
         );
       };
       c.reset = () => {
@@ -262,16 +284,16 @@
       $('[data-act=again]', el).addEventListener('click', () => c.reset());
       c.reset();
 
-      const tl = D.tl(); kick(tl, el);
-      tl.from($('.pr-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from(msg, { y: 40, opacity: 0 }, 0.5)
-        .from($('.pr-track', el), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.9, ease: 'power3.inOut' }, 0.5)
-        .from(bars, { scaleX: 0, opacity: 0, stagger: { each: 0.03, from: 'end' }, duration: 0.4 }, 0.6)
-        .from($$('.pr-fund b, .pr-fund small', el), { opacity: 0 }, 1.2)
-        .from(real, { scale: 0, duration: 0.4, ease: 'back.out(3)' }, 1.2)
-        .from(knob, { scale: 0, duration: 0.5, ease: 'back.out(3)' }, 1.4)
-        .from(hint, { autoAlpha: 0, x: -20 }, 1.8)
-        .from($('.pr-cap', el), { opacity: 0 }, 1.8);
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from($('.pr-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.1)
+        .from(msg, { y: 24, opacity: 0 }, 0.4)
+        .from($('.pr-track', el), { scaleY: 0, transformOrigin: '50% 100%', duration: 0.7, ease: 'power3.inOut' }, 0.4)
+        .from(bars, { scaleX: 0, opacity: 0, stagger: { each: 0.025, from: 'end' }, duration: 0.3 }, 0.5)
+        .from($$('.pr-fund b, .pr-fund small', el), { opacity: 0 }, 1.0)
+        .from(real, { scale: 0, duration: 0.35, ease: 'back.out(3)' }, 1.0)
+        .from(knob, { scale: 0, duration: 0.4, ease: 'back.out(3)' }, 1.15)
+        .from(hint, { autoAlpha: 0, y: 12 }, 1.5)
+        .from($('.pr-cap', el), { opacity: 0 }, 1.5);
       return [tl, D.tl()];
     },
     enter(el, c, o) { c.reset(); if (o && o.atEnd) c.set(1); },
@@ -288,22 +310,23 @@
   /* ───────── 06 첫 번째 겨울 ───────── */
   D.define('winter1', {
     build(el, c) {
-      c.atmo = drift(el, 'snow', 34);
+      c.atmo = drift(el, 'snow', 26);
       const chs = D.split($('.w1-title', el));
-      const tl = D.tl(); kick(tl, el);
-      tl.from(chs, { opacity: 0, y: 30, stagger: 0.08, duration: 0.5 }, 0.2)
-        .from(chs, { fontWeight: 900, color: INK, stagger: 0.16, duration: 2.4, ease: 'power1.inOut' }, 0.9)   // 먹이 빠진다
-        .from($('.w1-lead', el), { opacity: 0, duration: 1.6, ease: 'power1.out' }, 1.2)
-        .from($('.w1-print', el), { clipPath: 'inset(0% 0% 100% 0%)', duration: 2.2, ease: 'power2.inOut' }, 0.6)
-        .from($('.w1-print img', el), { scale: 1.16, duration: 4, ease: 'power1.out' }, 0.6);
-      tl.from($('.w1-ask', el), { opacity: 0, y: 20, duration: 1.4, ease: 'power1.out' }, 3.2);
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from(chs, { opacity: 0, y: 24, stagger: 0.06, duration: 0.4 }, 0.2)
+        .fromTo(chs, { '--m': '100%', fontWeight: 900 }, { '--m': '30%', fontWeight: 200, stagger: 0.12, duration: 1.8, ease: 'power1.inOut' }, 0.8)   // 잉크가 빠진다
+        .from($('.w1-lead', el), { opacity: 0, duration: 1.0, ease: 'power1.out' }, 1.0)
+        .from($('.w1-print', el), { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.4, ease: 'power2.inOut' }, 0.5)
+        .from($('.w1-print img', el), { scale: 1.12, duration: 3, ease: 'power1.out' }, 0.5)
+        .from($('.w1-hand', el), { opacity: 0, y: 10, duration: 0.5 }, 2.0)
+        .from($('.w1-ask', el), { opacity: 0, y: 16, duration: 0.8, ease: 'power1.out' }, 2.4);
       const s1 = D.tl()
-        .from($('.w1-why', el), { opacity: 0, duration: 0.8 }, 0)
-        .from($$('.why', el), { opacity: 0, y: 26, stagger: 0.9, duration: 1.3, ease: 'power1.out' }, 0.3);
-      const s2 = D.tl()
-        .from($('.w1-end', el), { opacity: 0, duration: 1.0 }, 0)
-        .from($('.w1-end .st i', el), { scaleX: 0, duration: 0.9, ease: 'power2.inOut' }, 0.9)
-        .from($('.w1-end small', el), { opacity: 0, duration: 1.0 }, 1.7);
+        .from($('.w1-why', el), { opacity: 0, duration: 0.4 }, 0)
+        .from($$('.why', el), { opacity: 0, y: 18, stagger: 0.5, duration: 0.6, ease: 'power2.out' }, 0.15);
+      pen(s1, $$('.why > i path', el), 0.25, { stagger: 0.5, duration: 0.6, ease: 'power2.out' });
+      const s2 = D.tl().from($('.w1-end', el), { opacity: 0, duration: 0.6 }, 0);
+      pen(s2, $('.w1-end .st path', el), 0.6, { duration: 0.6, ease: 'power2.in' });
+      s2.from($('.w1-end small', el), { opacity: 0, duration: 0.6 }, 1.2);
       return [tl, s1, s2];
     },
     live(el, c) { return withAtmo(c, c.atmo); },
@@ -312,22 +335,25 @@
   /* ───────── 07 두 번째 봄 ───────── */
   D.define('expert', {
     build(el, c) {
-      c.atmo = drift(el, 'petal', 10);
+      c.atmo = drift(el, 'petal', 8);
       const dots = $('.ex-f500 .dots', el);
       dots.innerHTML = Array.from({ length: 500 }, (_, i) => `<i${i % 25 < 12 ? ' class="h"' : ''}></i>`).join('');
-      const on = $$('i.h', dots).sort((a, b) => 0).map((d, k) => ({ d, col: k % 12, row: (k / 12) | 0 })).sort((a, b) => a.col - b.col || a.row - b.row).map((x) => x.d);
-      const tl = D.tl(); kick(tl, el);
-      tl.from($('.ex-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from($('.ex-lead', el), { x: 50, opacity: 0 }, 0.5)
-        .from($('.ex-ill', el), { x: -220, rotation: -5, opacity: 0, duration: 1.0, ease: 'back.out(1.1)' }, 0.4)
-        .from($('.ex-my', el), { y: 420, rotation: 8, opacity: 0, duration: 0.9, ease: 'back.out(1.2)' }, 0.8)
-        .from($('.ex-acc', el), { scale: 0.4, opacity: 0, transformOrigin: '0 80%', duration: 0.5, ease: 'back.out(2)' }, 1.5)
-        .from($('.ex-scale i', el), { scaleX: 0, duration: 0.6, ease: 'power3.out' }, 1.8)
-        .from($('.ex-vs', el), { opacity: 0, y: 20 }, 2.1);
-      const s1 = D.tl()
-        .from($('.ex-f500', el), { autoAlpha: 0, y: 40, duration: 0.5 }, 0)
-        .from(on, { backgroundColor: 'rgba(23,19,15,0.2)', scale: 0.4, duration: 0.3, stagger: { amount: 1.5 } }, 0.3);
-      const s2 = D.tl().add(D.typed($('.ex-q', el), { dur: 1.3 }), 0);
+      const on = $$('i.h', dots).map((d, k) => ({ d, col: k % 12, row: (k / 12) | 0 })).sort((a, b) => a.col - b.col || a.row - b.row).map((x) => x.d);
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from($('.ex-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.1)
+        .from($('.ex-lead', el), { x: 40, opacity: 0 }, 0.4);
+      hl(tl, $('.ex-lead .hl', el), 0.9);
+      tl.from($('.ex-ill', el), { y: 40, opacity: 0, duration: 0.7 }, 0.4)
+        .from($('.ex-hand', el), { opacity: 0, y: 10, duration: 0.4 }, 1.4);
+      tap(tl, $('.ex-my', el), 0.8, { duration: 0.5 });
+      tl.from($('.ex-acc', el), { scale: 0.5, opacity: 0, transformOrigin: '0 80%', duration: 0.4, ease: 'back.out(2.4)' }, 1.3)
+        .from($('.ex-scale i', el), { scaleX: 0, duration: 0.5, ease: 'power3.out' }, 1.6)
+        .from($('.ex-vs', el), { opacity: 0, y: 12 }, 1.8);
+      hl(tl, $('.ex-vs .hl', el), 2.1);
+      const s1 = D.tl().from($('.ex-f500', el), { autoAlpha: 0, y: 20, duration: 0.4 }, 0)
+        .fromTo(on, { '--on': '0%', scale: 0.4 }, { '--on': '100%', scale: 1, duration: 0.25, stagger: { amount: 1.3 } }, 0.25);
+      hl(s1, $('.ex-f500 .hl', el), 1.4);
+      const s2 = D.tl().add(D.typed($('.ex-q', el), { dur: 1.2 }), 0);
       return [tl, s1, s2];
     },
     live(el, c) { return withAtmo(c, c.atmo); },
@@ -337,7 +363,7 @@
   D.define('rules', {
     build(el, c) {
       const grid = $('.ru-grid', el), msg = $('.ru-msg', el), nEl = $('.ru-head .n', el), rEl = $('.ru-head .r', el), tbar = $('.timer u', el);
-      const mt = $('.ru-cost .mt', el), mtl = $('.ru-cost b', el), mrow = mt.parentNode, bRev = $('[data-act=revise]', el), bGrow = $('[data-act=grow]', el);
+      const mt = $('.ru-cost .mt2', el), mtl = $('.ru-cost b', el), mrow = mt.parentNode, bRev = $('[data-act=revise]', el), bGrow = $('[data-act=grow]', el);
       const ST = [[6, 4], [12, 8], [24, 16], [48, 32]], OP = 40, SEC = 9;
       const S = { st: 0, stale: new Set(), cum: 0, auto: 0 };
       const count = () => ST[S.st][0] * ST[S.st][1];
@@ -353,7 +379,7 @@
         grid.style.gridTemplateColumns = `repeat(${ST[S.st][0]},1fr)`; grid.dataset.st = S.st;
         grid.innerHTML = Array.from({ length: n }, (_, i) => `<i data-k="${i}">${S.st < 2 ? `<b>${S.st ? '' : '규칙 '}${String(i + 1).padStart(2, '0')}</b>` : ''}</i>`).join('');
         nEl.textContent = ko(n); S.stale.clear();
-        if (S.st < 2) gsap.from(grid.children, { opacity: 0, scale: 0.7, duration: 0.3, stagger: { amount: 0.4, from: 'random' } });
+        if (S.st < 2) gsap.from(grid.children, { opacity: 0, scale: 0.7, duration: 0.25, stagger: { amount: 0.35, from: 'random' } });
       };
       const stopTimer = () => { if (c.tm) { c.tm.kill(); c.tm = null; } gsap.set(tbar, { scaleX: 0 }); };
       const revise = (auto) => {
@@ -368,7 +394,7 @@
         c.tm = gsap.fromTo(tbar, { scaleX: 1 }, { scaleX: 0, duration: SEC, ease: 'none', onComplete: expire });
         msg.innerHTML = auto
           ? `다 고치기도 전에 <b>법이 또 바뀌었습니다.</b> 손봐야 할 규칙이 ${ko(S.stale.size)}개로 불어났습니다.`
-          : `법이 바뀌었습니다. 빨갛게 변한 규칙 <b>${ko(S.stale.size)}개</b>를 하나하나 눌러(문질러) 고치세요. 다음 개정까지 ${SEC}초.`;
+          : `법이 바뀌었습니다. 주황으로 변한 규칙 <b>${ko(S.stale.size)}개</b>를 하나하나 눌러(문질러) 고치세요. 다음 개정까지 ${SEC}초.`;
         if (S.cum / OP >= 1) msg.innerHTML += ' <b>유지보수 비용이 운영 비용을 넘어섰습니다.</b>';
         upd();
       };
@@ -410,13 +436,14 @@
       c.stop = stopTimer; c.S = S;
       c.reset();
 
-      const tl = D.tl(); kick(tl, el);
-      tl.from($('.ru-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from(msg, { y: 30, opacity: 0 }, 0.5)
-        .from($('.ru-book', el), { x: 1100, rotation: 4, duration: 1.0, ease: 'power4.out' }, 0.3)
-        .from($$('.ru-btns .btn', el), { y: 40, opacity: 0, stagger: 0.1, clearProps: 'transform,opacity' }, 0.9)
-        .from($('.ru-cost', el), { opacity: 0, y: 30 }, 1.2);
-      const s1 = D.tl().from($('.ru-note', el), { y: 320, rotation: 6, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.1)' });
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from($('.ru-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.1)
+        .from(msg, { y: 20, opacity: 0 }, 0.4);
+      tap(tl, $('.ru-book', el), 0.3, { duration: 0.5, scale: 0.94 });
+      tl.from($$('.ru-btns .btn', el), { y: 20, opacity: 0, stagger: 0.08, duration: 0.4, clearProps: 'transform,opacity' }, 0.8)
+        .from($('.ru-cost', el), { opacity: 0, y: 16 }, 1.0)
+        .from($('.ru-hand', el), { opacity: 0, y: 10, duration: 0.4 }, 1.3);
+      const s1 = D.tl(); tap(s1, $('.ru-note', el), 0, { duration: 0.45 });
       return [tl, s1];
     },
     enter(el, c) { c.reset(); },
@@ -431,7 +458,7 @@
   ];
   D.define('winter2', {
     build(el, c) {
-      c.atmo = drift(el, 'snow', 34);
+      c.atmo = drift(el, 'snow', 26);
       const doms = $$('.dom', el), word = $('.w2-word span', el), say = $('.w2-paper .say', el), hint = $('.w2-paper .hint', el);
       c.setWord = (i, anim) => {
         c.wi = i; if (c.wt) c.wt.kill();
@@ -440,23 +467,25 @@
       };
       $('.w2-word', el).addEventListener('click', () => { c.setWord((c.wi + 1) % 3, true); hint.style.visibility = 'hidden'; D.sfx('flip'); });
       c.hint = hint;
-      const tl = D.tl(); kick(tl, el);
-      tl.from($('.w2-year', el), { opacity: 0, y: -50, duration: 1.4, ease: 'power1.out' }, 0.1)
-        .from($('.w2-title', el), { opacity: 0, duration: 1.4 }, 0.8)
-        .from(doms, { y: -360, autoAlpha: 0, stagger: 0.22, duration: 0.9, ease: 'bounce.out' }, 0.6)
-        .to(doms, { rotation: (i) => [13, 10, 7][i], transformOrigin: '100% 100%', duration: 0.75, stagger: 0.3, ease: 'power2.in' }, 2.3);
-      tl.from($('.w2-paper', el), { x: 900, rotation: 10, autoAlpha: 0, duration: 1.1, ease: 'power3.out' }, 3.3);
-      const s1 = D.tl().from($('.w2-term', el), { y: 360, rotation: -8, autoAlpha: 0, duration: 1.0, ease: 'power3.out' });
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from($('.w2-year', el), { opacity: 0, y: -30, duration: 0.9, ease: 'power2.out' }, 0.1)
+        .from($('.w2-title', el), { opacity: 0, duration: 0.9 }, 0.6)
+        .from($('.w2-dom .floor', el), { scaleX: 0, transformOrigin: '0 50%', duration: 0.6, ease: 'power2.inOut' }, 0.5);
+      tap(tl, doms, 0.8, { stagger: 0.16 });
+      tl.to(doms, { rotation: (i) => [13, 10, 7][i], transformOrigin: '100% 100%', duration: 0.6, stagger: 0.25, ease: 'power2.in' }, 1.9);
+      tap(tl, $('.w2-paper', el), 2.8, { duration: 0.5 });
+      tl.from(hint, { opacity: 0, y: 10, duration: 0.4 }, 3.3);
+      const s1 = D.tl(); tap(s1, $('.w2-term', el), 0, { duration: 0.45 });
       return [tl, s1];
     },
     enter(el, c) { c.setWord(0, false); c.hint.style.visibility = ''; },
     live(el, c) { return withAtmo(c, c.atmo); },
   });
 
-  /* ───────── 10 꺼지지 않은 불(밤) ───────── */
+  /* ───────── 10 꺼지지 않은 불 — 겨울 내내 켜져 있던 창 하나(개념도) ───────── */
   D.define('hinton', {
     build(el, c) {
-      c.atmo = drift(el, 'snow', 40);
+      c.atmo = drift(el, 'snow', 22);
       const wall = $('.hi-wall', el), cap = $('.hi-cap', el), KEEP = 16;
       wall.innerHTML = Array.from({ length: 40 }, (_, i) => `<button${i === KEEP ? ' class="lit"' : ''} aria-label="창문">${i === KEEP ? '<span>인공 신경망</span>' : ''}</button>`).join('');
       const wins = $$('button', wall), lit = wins[KEEP], others = wins.filter((w) => w !== lit);
@@ -467,24 +496,26 @@
           gsap.fromTo(w, { opacity: 0.15 }, { keyframes: [{ opacity: 1, duration: 0.07 }, { opacity: 0.2, duration: 0.06 }, { opacity: 1, duration: 0.07 }, { opacity: 0.4, duration: 0.05 }, { opacity: 1, duration: 0.4 }] });
           cap.textContent = '이 불은, 두 번의 겨울 내내 꺼지지 않았습니다';
         } else {
-          gsap.fromTo(w, { backgroundColor: '#FFC65A' }, { backgroundColor: '#1B1814', duration: 1.1, ease: 'power2.in' });
+          gsap.fromTo(w, { '--on': '100%' }, { '--on': '0%', duration: 1.1, ease: 'power2.in' });
           cap.textContent = '잠깐 켜졌다가, 다시 꺼집니다';
         }
         D.sfx('lamp');
       });
       c.cap = cap; c.CAP0 = CAP0;
-      const tl = D.tl(); kick(tl, el);
-      tl.from($('.hi-name', el), { opacity: 0, y: 60, duration: 1.0 }, 0.6)
-        .from($('.hi-en', el), { opacity: 0, x: -30 }, 1.2)
-        .from(wall, { opacity: 0, duration: 0.8 }, 0.5)
-        .from(others, { backgroundColor: '#FFC65A', borderColor: '#FFC65A', duration: 0.7, stagger: { each: 0.055, from: 'random' }, ease: 'power2.in' }, 1.3)
-        .from($('span', lit), { opacity: 0, duration: 0.8 }, 3.6)
-        .from($('.hi-lead', el), { opacity: 0, y: 30, duration: 0.9 }, 2.2)
-        .from($('.hi-q', el), { opacity: 0, x: -40, duration: 1.0 }, 3.2)
-        .from(cap, { opacity: 0 }, 4.0);
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from($('.hi-name', el), { opacity: 0, y: 40, duration: 0.7 }, 0.3)
+        .from($('.hi-en', el), { opacity: 0, x: -30 }, 0.8)
+        .from(wall, { opacity: 0, duration: 0.5 }, 0.4)
+        .fromTo(others, { '--on': '100%' }, { '--on': '0%', duration: 0.5, stagger: { each: 0.045, from: 'random' }, ease: 'power2.in' }, 1.0)
+        .from($('span', lit), { opacity: 0, y: -6, duration: 0.5 }, 3.0)
+        .from($('.hi-lead', el), { opacity: 0, y: 20, duration: 0.6 }, 1.4);
+      hl(tl, $('.hi-lead .hl', el), 2.0);
+      tl.from($('.hi-q', el), { opacity: 0, x: -30, duration: 0.6 }, 2.3);
+      tap(tl, $('.hi-por', el), 2.6);
+      tl.from(cap, { opacity: 0 }, 3.3);
       const s1 = D.tl()
-        .from($('.hi-tl', el), { scaleX: 0, transformOrigin: '0 0', duration: 0.9, ease: 'power3.inOut' }, 0)
-        .from($$('.hi-tl li', el), { autoAlpha: 0, y: 30, stagger: 0.28, duration: 0.6 }, 0.4);
+        .from($('.hi-tl', el), { scaleX: 0, transformOrigin: '0 0', duration: 0.7, ease: 'power3.inOut' }, 0)
+        .from($$('.hi-tl li', el), { autoAlpha: 0, y: 16, stagger: 0.18, duration: 0.4 }, 0.3);
       return [tl, s1];
     },
     enter(el, c) { c.cap.textContent = c.CAP0; },
@@ -539,27 +570,29 @@
 
   D.define('deep', {
     build(el, c) {
-      c.atmo = drift(el, 'petal', 8, { x1: 980 });
+      c.atmo = drift(el, 'petal', 6, { x1: 980 });
       const cv = $('canvas', el), g = cv.getContext('2d'), itEl = $('.it', el), erEl = $('.er', el), bTrain = $('[data-act=train]', el), N = 36;
-      const net = makeNet(), S = (c.S = { pts: [], color: 1, train: false, it: 0, dirty: true });
+      const net = makeNet(), S = (c.S = { pts: [], color: 1, train: false, it: 0, dirty: true, col: {} });
       const preset = () => {
         const a = [];
         for (let k = 0; k < 10; k++) { const an = k * 0.628 + 0.3, r = 0.08 + 0.2 * (((k * 7) % 10) / 10); a.push([Math.cos(an) * r, Math.sin(an) * r, 1]); }
         for (let k = 0; k < 18; k++) { const an = k * 0.349, r = 0.7 + 0.07 * Math.sin(k * 2.1); a.push([Math.cos(an) * r, Math.sin(an) * r, 0]); }
         return a;
       };
+      const readColors = () => { S.col = { red: D.color('red'), ink: D.color('ink'), card: D.color('card'), dim: D.rgba('ink', 0.32), sky: D.rgba('sky', 0.9) }; };
       const draw = () => {
+        const C = S.col;
         g.clearRect(0, 0, 720, 720);
         for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
           const p = net.fwd(((i + 0.5) / N) * 2 - 1, ((j + 0.5) / N) * 2 - 1), s = Math.abs(p - 0.5) * 2;
-          g.fillStyle = p > 0.5 ? RED : 'rgba(23,19,15,.5)';
-          g.beginPath(); g.arc((i + 0.5) * 20, (j + 0.5) * 20, p > 0.5 ? 1.5 + 6.6 * s : 1.5 + 4.2 * s, 0, 6.2832); g.fill();
+          g.fillStyle = p > 0.5 ? C.red : C.sky;
+          g.beginPath(); g.arc((i + 0.5) * 20, (j + 0.5) * 20, p > 0.5 ? 1.5 + 6.4 * s : 1.5 + 5 * s, 0, 6.2832); g.fill();
         }
         let wrong = 0;
         S.pts.forEach(([x, y, l]) => {
           if ((net.fwd(x, y) > 0.5) !== !!l) wrong++;
           g.beginPath(); g.arc((x + 1) * 360, (y + 1) * 360, 15, 0, 6.2832);
-          g.fillStyle = l ? RED : INK; g.fill(); g.lineWidth = 5; g.strokeStyle = '#F6F1E4'; g.stroke();
+          g.fillStyle = l ? C.red : C.ink; g.fill(); g.lineWidth = 5; g.strokeStyle = C.card; g.stroke();
         });
         itEl.textContent = ko(S.it); erEl.textContent = S.pts.length ? `${wrong}개` : '–';
         S.dirty = false;
@@ -569,7 +602,7 @@
         if (S.dirty) draw();
       };
       c.setTrain = (on) => { S.train = on; bTrain.textContent = on ? '■ 멈추기' : '▶ 학습시키기'; bTrain.classList.toggle('on', on); };
-      c.reset = () => { net.init(); S.pts = preset(); S.it = 0; S.dirty = true; c.setTrain(false); draw(); };
+      c.reset = () => { readColors(); net.init(); S.pts = preset(); S.it = 0; S.dirty = true; c.setTrain(false); draw(); };
       cv.addEventListener('pointerdown', (e) => {
         const r = cv.getBoundingClientRect();
         if (S.pts.length >= 140) S.pts.shift();
@@ -586,15 +619,18 @@
         }
       });
       c.reset();
-      const tl = D.tl(); kick(tl, el);
-      tl.from($('.dp-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from($('.dp-lead', el), { y: 40, opacity: 0 }, 0.5)
-        .from($('.dp-field', el), { scale: 0.7, rotation: 8, opacity: 0, duration: 0.9, ease: 'back.out(1.3)' }, 0.4)
-        .from($$('.dp-ctl > *', el), { x: -50, opacity: 0, stagger: 0.12 }, 1.0)
-        .from($('.dp-cap', el), { opacity: 0 }, 1.5);
-      const s1 = D.tl()
-        .from($('.dp-alex', el), { y: 360, rotation: 5, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.1)' }, 0)
-        .from($$('.dp-alex .bar i', el), { scaleX: 0, duration: 0.8, stagger: 0.35, ease: 'power3.out' }, 0.6);
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from($('.dp-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.1)
+        .from($('.dp-lead', el), { y: 24, opacity: 0 }, 0.4);
+      hl(tl, $('.dp-lead .hl', el), 0.9);
+      tap(tl, $('.dp-field', el), 0.3, { duration: 0.5, scale: 0.94 });
+      tl.from($$('.dp-ctl > *', el), { x: -30, opacity: 0, stagger: 0.1, duration: 0.45 }, 0.8)
+        .from($('.dp-hand', el), { opacity: 0, y: 10, duration: 0.4 }, 1.3)
+        .from($('.dp-cap', el), { opacity: 0 }, 1.3);
+      const s1 = D.tl();
+      tap(s1, $('.dp-alex', el), 0, { duration: 0.45 });
+      hl(s1, $('.dp-alex .hl', el), 0.4);
+      s1.from($$('.dp-alex .bar i', el), { scaleX: 0, duration: 0.6, stagger: 0.3, ease: 'power3.out' }, 0.5);
       return [tl, s1];
     },
     enter(el, c) { c.reset(); },
@@ -605,19 +641,21 @@
   /* ───────── 12 세 번째 봄 ───────── */
   D.define('boom', {
     build(el, c) {
-      c.atmo = drift(el, 'petal', 14);
-      const tl = D.tl(); kick(tl, el);
-      tl.from($('.bm-ill', el), { y: 100, opacity: 0, duration: 1.2, ease: 'power3.out' }, 0.1)
-        .from($('.bm-row', el), { x: -40, opacity: 0 }, 0.4)
-        .from($('.b1', el), { y: 80, opacity: 0, duration: 0.6 }, 0.8)
-        .add(D.count($('.n1', el), 0, 10000, 1.8, (v) => (v >= 9999.5 ? '1억 명' : `${ko(v)}만 명`), 'power2.in'), 0.8)
-        .from($('.n1', el), { scale: 1.12, transformOrigin: '0 60%', duration: 0.5, ease: 'back.out(3)' }, 2.6)
-        .from($('.b2', el), { y: 80, opacity: 0, duration: 0.6 }, 2.4)
-        .add(D.count($('.n2', el), 0, 2500, 1.4, (v) => `${ko(v)}억 달러`), 2.4);
-      const s1 = D.tl()
-        .from($('.bm-q h3', el), { autoAlpha: 0, y: 30 }, 0)
-        .from($('.bm-q .a1', el), { x: 900, rotation: 8, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.1)' }, 0.4);
-      const s2 = D.tl().from($('.bm-q .a2', el), { x: 900, rotation: -8, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.1)' }, 0);
+      c.atmo = drift(el, 'petal', 12);
+      const tl = D.tl(); kick(tl, el); szIn(tl, el);
+      tl.from($('.bm-ill', el), { y: 50, opacity: 0, duration: 0.9, ease: 'power3.out' }, 0.1)
+        .from($('.bm-hand', el), { opacity: 0, y: 10, duration: 0.4 }, 1.0)
+        .from($('.bm-row', el), { x: -30, opacity: 0 }, 0.3)
+        .from($('.b1', el), { y: 40, opacity: 0, duration: 0.5 }, 0.6)
+        .add(D.count($('.n1', el), 0, 10000, 1.6, (v) => (v >= 9999.5 ? '1억 명' : `${ko(v)}만 명`), 'power2.in'), 0.6)
+        .from($('.n1', el), { scale: 1.1, transformOrigin: '0 60%', duration: 0.45, ease: 'back.out(3)' }, 2.2);
+      hl(tl, $('.b1 .hl', el), 2.3);
+      tl.from($('.b2', el), { y: 40, opacity: 0, duration: 0.5 }, 2.0)
+        .add(D.count($('.n2', el), 0, 2500, 1.2, (v) => `${ko(v)}억 달러`), 2.0);
+      hl(tl, $('.b2 .hl', el), 3.2);
+      const s1 = D.tl().from($('.bm-q h3', el), { autoAlpha: 0, y: 20, duration: 0.5 }, 0);
+      tap(s1, $('.bm-q .a1', el), 0.3, { duration: 0.45 });
+      const s2 = D.tl(); tap(s2, $('.bm-q .a2', el), 0, { duration: 0.45 });
       return [tl, s1, s2];
     },
     live(el, c) { return withAtmo(c, c.atmo); },
@@ -657,12 +695,13 @@
       const yrEl = $('.yr', el), snEl = $('.sn', el), evEl = $('.ev', el);
       const X = (y) => ((y - 1950) / (NOW - 1950)) * 1600, Y = (e) => 400 - e * 350;
       const pts = (a, b) => { let s = ''; for (let y = a; y < b + 0.001; y += 0.25) s += `${X(y).toFixed(1)},${Y(E(y)).toFixed(1)} `; return s; };
-      const area = (a, b, fill) => `<polygon points="${X(a)},400 ${pts(a, b)}${X(b)},400" fill="url(#${fill})"/>`;
+      const area = (a, b, k) => `<polygon class="a-${k}" points="${X(a)},400 ${pts(a, b)}${X(b)},400"/>`;
+      // 봄은 주황 평면, 겨울은 연파랑 빗금, 사이는 옅은 빗금(색은 CSS 클래스가 토큰으로 칠한다)
       svg.innerHTML = `<defs>
-          <pattern id="hp-sp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="${RED}"/></pattern>
-          <pattern id="hp-wi" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="2" fill="rgba(23,19,15,.5)"/></pattern>
-          <pattern id="hp-gap" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.4" fill="rgba(23,19,15,.3)"/></pattern></defs>`
-        + SEASONS.map((s) => area(s.a, s.b, s.k === 'sp' ? 'hp-sp' : 'hp-wi')).join('') + area(1993, 2012, 'hp-gap')
+          <pattern id="hp-wi" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="h-wi" x1="2" y1="0" x2="2" y2="12"/></pattern>
+          <pattern id="hp-gap" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="h-gap" x1="2" y1="0" x2="2" y2="16"/></pattern></defs>`
+        + [100, 200, 300].map((y) => `<line class="grid" x1="0" y1="${y}" x2="1600" y2="${y}"/>`).join('')
+        + SEASONS.map((s) => area(s.a, s.b, s.k)).join('') + area(1993, 2012, 'gap')
         + `<line class="base" x1="0" y1="400" x2="1600" y2="400"/><polyline class="curve" points="${pts(1950, NOW)}"/>`
         + EVENTS.map(([y]) => `<circle class="evd" cx="${X(y)}" cy="${Y(E(y))}" r="7"/>`).join('')
         + SEASONS.map((s) => `<text class="s-${s.k}" x="${(X(s.a) + X(s.b)) / 2}" y="434" text-anchor="middle">${s.name}</text>`).join('')
@@ -672,7 +711,7 @@
         + `<g class="pin p2"><line x1="${X(1978.6)}" y1="54" x2="${X(1978.6)}" y2="${Y(0.13) - 40}"/><text x="${X(1978.6) + 40}" y="40" text-anchor="middle">환멸의 골짜기</text></g>`
         + `<g class="fork"><path d="M1604 46 Q1640 30 1672 2"/><path d="M1604 54 Q1650 80 1672 170"/><text x="1642" y="146">?</text></g>`;
       const guide = $('.guide', svg);
-      c.snow = drift(el, 'snow', 30); c.pet = drift(el, 'petal', 12);
+      c.snow = drift(el, 'snow', 24); c.pet = drift(el, 'petal', 10);
       c.o = { y: 1950 };
       const seasonOf = (yr) => SEASONS.find((s, i) => yr >= s.a && (yr < s.b || i === 4)) || GAP;
       c.set = (yr, quick) => {
@@ -684,8 +723,8 @@
         const s = seasonOf(yr);
         if (s !== c.s) {
           c.s = s; snEl.textContent = s.name; el.dataset.k = s.k;
-          const d = quick ? 0 : 0.7, wi = s.k === 'wi', gap = s.k === 'gap';
-          gsap.to(chill, { opacity: wi ? 0.42 : gap ? 0.2 : 0, duration: d, overwrite: true });
+          const d = quick ? 0 : 0.6, wi = s.k === 'wi', gap = s.k === 'gap';
+          gsap.to(chill, { opacity: wi ? 1 : gap ? 0.45 : 0, duration: d, overwrite: true });
           gsap.to(c.snow.lay, { autoAlpha: wi ? 1 : gap ? 0.35 : 0, duration: d, overwrite: true });
           gsap.to(c.pet.lay, { autoAlpha: s.k === 'sp' ? 1 : 0, duration: d, overwrite: true });
         }
@@ -704,25 +743,26 @@
       const curve = $('.curve', svg), len = curve.getTotalLength();
       gsap.set(curve, { strokeDasharray: len });
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.hy-read', el), { opacity: 0, y: 40 }, 0.2)
-        .from($('.base', svg), { scaleX: 0, transformOrigin: '0 50%', duration: 0.9, ease: 'power3.inOut' }, 0.4)
-        .from(curve, { strokeDashoffset: len, duration: 2.4, ease: 'power1.inOut' }, 0.7)
-        .from($$('polygon', svg), { opacity: 0, stagger: 0.3, duration: 0.6 }, 0.9)
-        .from($$('.evd', svg), { scale: 0, transformOrigin: '50% 50%', stagger: 0.07, duration: 0.3, ease: 'back.out(3)' }, 1.4)
-        .from($$('svg > text', el), { opacity: 0, stagger: 0.05, duration: 0.4 }, 1.2)
-        .from([knob, guide], { opacity: 0, duration: 0.4 }, 2.6)
-        .from(knob, { scale: 0, duration: 0.5, ease: 'back.out(3)' }, 2.6)
-        .from(hint, { autoAlpha: 0 }, 3.0)
-        .from($('.hy-cap', el), { opacity: 0 }, 3.0);
+      tl.from($('.hy-read', el), { opacity: 0, y: 24 }, 0.2)
+        .from($('.base', svg), { scaleX: 0, transformOrigin: '0 50%', duration: 0.7, ease: 'power3.inOut' }, 0.3)
+        .from($$('.grid', svg), { opacity: 0, duration: 0.4, stagger: 0.1 }, 0.4)
+        .from(curve, { strokeDashoffset: len, duration: 2.0, ease: 'power1.inOut' }, 0.6)
+        .from($$('polygon', svg), { opacity: 0, stagger: 0.25, duration: 0.5 }, 0.8)
+        .from($$('.evd', svg), { attr: { r: 0 }, stagger: 0.06, duration: 0.25, ease: 'back.out(3)' }, 1.2)
+        .from($$('svg > text', el), { opacity: 0, stagger: 0.04, duration: 0.3 }, 1.0)
+        .from([knob, guide], { opacity: 0, duration: 0.3 }, 2.3)
+        .from(knob, { scale: 0, duration: 0.4, ease: 'back.out(3)' }, 2.3)
+        .from(hint, { autoAlpha: 0, y: 10 }, 2.6)
+        .from($('.hy-cap', el), { opacity: 0 }, 2.6);
       const s1 = D.tl()
-        .to(hint, { autoAlpha: 0, duration: 0.3 }, 0)
-        .from($$('.hy-stage li', el), { autoAlpha: 0, y: 40, stagger: 0.25, ease: 'back.out(1.6)' }, 0.2)
-        .from($('.p1', svg), { autoAlpha: 0, y: 30, duration: 0.5 }, 0.9)
-        .from($('.p2', svg), { autoAlpha: 0, y: -30, duration: 0.5 }, 2.2);
+        .to(hint, { autoAlpha: 0, duration: 0.3 }, 0);
+      tap(s1, $$('.hy-stage li', el), 0.2, { stagger: 0.2 });
+      s1.from($('.p1', svg), { autoAlpha: 0, y: 20, duration: 0.4 }, 0.9)
+        .from($('.p2', svg), { autoAlpha: 0, y: -20, duration: 0.4 }, 2.2);
       const s2 = D.tl()
-        .from($$('.fork path', svg), { autoAlpha: 0, duration: 0.6, stagger: 0.2 }, 1.6)
-        .from($('.fork text', svg), { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(3)' }, 2.0)
-        .from($('.hy-q', el), { autoAlpha: 0, x: 60, duration: 0.7 }, 2.0);
+        .from($$('.fork path', svg), { autoAlpha: 0, duration: 0.5, stagger: 0.2 }, 1.6)
+        .from($('.fork text', svg), { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%', duration: 0.4, ease: 'back.out(3)' }, 2.0)
+        .from($('.hy-q', el), { autoAlpha: 0, x: 40, duration: 0.5 }, 2.0);
       return [tl, s1, s2];
     },
     enter(el, c, o) { if (c.tw) { c.tw.kill(); c.tw = null; } c.s = null; c.set(o && o.atEnd ? NOW : 1950, true); },
@@ -758,16 +798,17 @@
         book.classList.toggle('real', i === 5);
         c.t1 = D.scramble(slot, n, 0.55); tags.forEach((t) => { t.textContent = n; });
         c.t2 = D.typed(say, { text, dur: 1.4 });
-        if (i === 5) { gsap.fromTo(book, { scale: 1.05 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' }); D.sfx('thud'); } else D.sfx('flip');
+        if (i === 5) { gsap.fromTo(book, { scale: 1.04 }, { scale: 1, duration: 0.45, ease: 'back.out(3)' }); D.sfx('thud'); } else D.sfx('flip');
       };
       chips.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) c.pick(+b.dataset.i); });
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.nm-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from($('.nm-ill', el), { y: -120, rotation: 6, opacity: 0, duration: 1.1, ease: 'back.out(1.1)' }, 0.2)
-        .from(book, { y: 700, rotation: -14, duration: 1.0, ease: 'back.out(1.1)' }, 0.5)
-        .from($('.nm-pick h3', el), { scaleX: 0, transformOrigin: '0 50%', duration: 0.6 }, 1.0)
-        .from(btns, { y: 80, opacity: 0, rotation: () => gsap.utils.random(-8, 8), stagger: 0.08, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, 1.1)
-        .from(say, { opacity: 0 }, 1.8);
+      tl.from($('.nm-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.1)
+        .from($('.nm-ill', el), { y: 30, opacity: 0, duration: 0.8 }, 0.2);
+      tap(tl, book, 0.5, { duration: 0.5 });
+      tl.from($('.nm-hand', el), { opacity: 0, y: 10, duration: 0.4 }, 1.0)
+        .from($('.nm-pick h3', el), { opacity: 0, x: -20, duration: 0.4 }, 0.9);
+      tap(tl, btns, 1.0, { stagger: 0.07, clearProps: 'transform,opacity' });
+      tl.from(say, { opacity: 0 }, 1.6);
       return [tl, D.tl()];
     },
     enter(el, c, o) { c.pick(o && o.atEnd ? 5 : -1); },
@@ -778,18 +819,22 @@
   /* ───────── 15 1.7 아인슈타인 ───────── */
   D.define('life', {
     build(el) {
-      const li = $$('.lf-steps .note', el), tl = D.tl(); kick(tl, el);
-      tl.from($('.lf-title', el), { opacity: 0, y: 50, duration: 0.8 }, 0.1)
-        .from($('.lf-lead', el), { opacity: 0, y: 30 }, 0.5)
-        .from($('.lf-print', el), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4, ease: 'power3.inOut' }, 0.4)
-        .from($('.lf-print img', el), { scale: 1.2, duration: 2.8, ease: 'power2.out' }, 0.4)
-        .from(li.slice(0, 2), { autoAlpha: 0, y: 260, stagger: 0.45, duration: 0.8, ease: 'back.out(1.2)' }, 1.0);
-      const s1 = D.tl().from(li.slice(2), { autoAlpha: 0, y: 260, stagger: 0.4, duration: 0.8, ease: 'back.out(1.2)' });
+      const li = $$('.lf-steps .note', el), stair = $('.lf-stair path', el), tl = D.tl(); kick(tl, el);
+      tl.from($('.lf-title', el), { opacity: 0, y: 40, duration: 0.6 }, 0.1)
+        .from($('.lf-lead', el), { opacity: 0, y: 20 }, 0.4)
+        .from($('.lf-print', el), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut' }, 0.3)
+        .from($('.lf-print img', el), { scale: 1.12, duration: 2.2, ease: 'power2.out' }, 0.3)
+        .from($('.lf-hand', el), { opacity: 0, y: 10, duration: 0.4 }, 1.3)
+        .fromTo(stair, { strokeDashoffset: 1.02 }, { strokeDashoffset: 0.6, duration: 0.8, ease: 'power2.inOut' }, 0.8);
+      tap(tl, li.slice(0, 2), 1.0, { stagger: 0.35 });
+      const s1 = D.tl().to(stair, { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0);
+      tap(s1, li.slice(2), 0.15, { stagger: 0.3 });
       const s2 = D.tl()
-        .from($('.lf-quote', el), { yPercent: 100, duration: 0.9, ease: 'power4.inOut' }, 0)
-        .from($('.lf-quote .num', el), { x: -500, opacity: 0, duration: 0.9, ease: 'power4.out' }, 0.5)
-        .from($('.lf-quote blockquote', el), { x: 90, opacity: 0, duration: 0.8 }, 0.9)
-        .from($('.lf-quote p', el), { opacity: 0 }, 1.6);
+        .from($('.lf-quote', el), { clipPath: 'inset(0% 100% 0% 0%)', duration: 0.7, ease: 'power3.inOut' }, 0)
+        .from($('.lf-quote .num', el), { x: -80, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.45);
+      pen(s2, $('.lf-quote .num path', el), 0.9, { duration: 0.8, ease: 'power2.out' });
+      s2.from($('.lf-quote blockquote', el), { x: 40, opacity: 0, duration: 0.6 }, 0.8)
+        .from($('.lf-quote p', el), { opacity: 0 }, 1.4);
       return [tl, s1, s2];
     },
   });
@@ -798,15 +843,15 @@
   D.define('end', {
     build(el, c) {
       const out = $('.vote-out', el), vbs = $$('.vb', el);
-      c.snow = drift(el, 'snow', 30); c.pet = drift(el, 'petal', 16);
+      c.snow = drift(el, 'snow', 24); c.pet = drift(el, 'petal', 14);
       const SAY = {
         y: '힌튼과 같은 쪽에 서셨습니다. 과거의 봄은 지킬 수 없는 약속이었지만, 지금의 AI는 이미 현장에서 눈에 보이는 성과를 내고 있다는 것이 그의 이유였습니다.',
         n: '역사는 당신 편입니다. 과도한 기대는 언제나 실망의 씨앗이었으니까요. 다만 기억할 것 — 겨울에도 연구는 멈추지 않았고, 그 시간이 다음 봄의 토대가 됐습니다.',
       };
       c.mood = (v) => {
         el.classList.toggle('spring', v === 'y'); el.classList.toggle('winter', v === 'n');
-        gsap.to(c.pet.lay, { autoAlpha: v === 'y' ? 1 : 0, duration: 0.6, overwrite: true });
-        gsap.to(c.snow.lay, { autoAlpha: v === 'n' ? 1 : 0, duration: 0.6, overwrite: true });
+        gsap.to(c.pet.lay, { autoAlpha: v === 'y' ? 1 : 0, duration: 0.5, overwrite: true });
+        gsap.to(c.snow.lay, { autoAlpha: v === 'n' ? 1 : 0, duration: 0.5, overwrite: true });
       };
       vbs.forEach((b) => b.addEventListener('click', () => {
         vbs.forEach((x) => { x.classList.toggle('on', x === b); x.classList.toggle('off', x !== b); });
@@ -815,11 +860,12 @@
       }));
       c.clear = () => { if (c.tw) c.tw.kill(); out.innerHTML = ''; vbs.forEach((x) => x.classList.remove('on', 'off')); c.mood(''); };
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.en-title', el), { y: 70, opacity: 0, duration: 0.9 }, 0.2)
-        .from(vbs, { y: 220, rotation: (i) => (i ? 8 : -8), opacity: 0, stagger: 0.15, duration: 0.8, ease: 'back.out(1.4)', clearProps: 'transform,opacity' }, 0.8);
-      const s1 = D.tl()
-        .from($$('.recap .note', el), { y: 560, rotation: () => gsap.utils.random(-12, 12), stagger: 0.14, duration: 0.8, ease: 'back.out(1.1)' }, 0)
-        .from($('.next-note', el), { x: 1900, duration: 0.9, ease: 'power4.out' }, 0.6);
+      tl.from($('.en-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.2);
+      tap(tl, vbs, 0.6, { stagger: 0.12, clearProps: 'transform,opacity' });
+      tl.from($('.en-hand', el), { opacity: 0, y: 10, duration: 0.4 }, 1.1);
+      const s1 = D.tl();
+      tap(s1, $$('.recap .note', el), 0, { stagger: 0.14 });
+      tap(s1, $('.next-note', el), 0.5, { duration: 0.45 });
       return [tl, s1];
     },
     enter(el, c) { c.clear(); },

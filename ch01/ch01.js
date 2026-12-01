@@ -1,29 +1,44 @@
-/* 1장 — 슬라이드별 움직임과 조작 */
+/* 1장 「연구 노트」 — 슬라이드별 움직임과 조작
+   색은 모두 토큰(Deck.color / CSS var)으로만 쓴다. 알고리즘(에니그마·튜링 머신·3목 강화학습)은 PART 1 판과 같다. */
 (() => {
   const D = Deck, { $, $$ } = D;
   const rand = (a) => a[(Math.random() * a.length) | 0];
   const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const kick = (tl, el) => tl.from($('.kicker', el), { x: -50, opacity: 0, duration: 0.6 }, 0);
+  const kick = (tl, el) => tl.from($('.kicker', el), { x: -50, opacity: 0, duration: 0.5 }, 0);
+  /** pathLength="1" 인 선을 펜으로 긋듯 */
+  const pen = (tl, els, at, o = {}) => tl.from(els, { strokeDashoffset: 1.02, duration: 0.8, ease: 'power2.inOut', ...o }, at);
+  /** 형광펜을 왼쪽에서 오른쪽으로 */
+  const hl = (tl, els, at, o = {}) => tl.fromTo(els, { '--hl': '0%' }, { '--hl': '100%', duration: 0.6, ease: 'power2.inOut', ...o }, at);
+  /** 카드를 톡 붙이듯 */
+  const tap = (tl, els, at, o = {}) => tl.from(els, { scale: 0.86, y: 18, opacity: 0, duration: 0.42, ease: 'back.out(2.2)', ...o }, at);
+  /** 점을 톡 찍듯 */
+  const dot = (tl, els, at, o = {}) => tl.from(els, { scale: 0, transformOrigin: '50% 50%', duration: 0.3, ease: 'back.out(3)', ...o }, at);
+  /** 손글씨 메모가 쓱 */
+  const memo = (tl, els, at, o = {}) => tl.from(els, { opacity: 0, y: 14, duration: 0.45, ...o }, at);
+  /** 그림을 틀 안에서 펼치듯 */
+  const wipe = (tl, els, at, o = {}) => tl.fromTo(els, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.inOut', ...o }, at);
 
   /* ───────── 01 표지 ───────── */
   D.define('cover', {
     build(el) {
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.cover-print', el), { clipPath: 'inset(0% 0% 100% 0%)', duration: 1.3, ease: 'power3.inOut' }, 0)
-        .from($('.cover-print img', el), { scale: 1.22, duration: 2.4, ease: 'power2.out' }, 0)
-        .add(D.typed($('.cover-title', el), { dur: 2.7 }), 0.6)
-        .from($('.cover-seal', el), { scale: 0, rotation: -140, duration: 0.8, ease: 'back.out(2)' }, 1.0)
-        .from($('.cover-note', el), { y: 330, rotation: -16, duration: 0.9, ease: 'back.out(1.3)' }, 3.1);
+      wipe(tl, $('.cv-print', el), 0.1, { duration: 1.1 });
+      tl.from($('.cv-print img', el), { scale: 1.12, duration: 2.0, ease: 'power2.out' }, 0.1)
+        .add(D.typed($('.cv-title', el), { dur: 2.4 }), 0.5)
+        .from($('.cv-mirror path', el), { scaleY: 0, transformOrigin: '50% 0%', duration: 0.9, ease: 'power2.inOut' }, 1.3);
+      pen(tl, $('.cv-ring path', el), 2.7, { duration: 0.9, ease: 'power2.out' });
+      tl.from($('.cv-ring span', el), { scale: 0.4, opacity: 0, duration: 0.4, ease: 'back.out(2.5)' }, 3.1);
+      memo(tl, $('.cv-hand', el), 2.2);
+      tap(tl, $('.cv-note', el), 3.4);
       return [tl];
     },
     live(el) {
-      const img = $('.cover-print img', el), seal = $('.cover-seal', el);
+      const img = $('.cv-print img', el);
       const qx = gsap.quickTo(img, 'x', { duration: 1, ease: 'power3' }), qy = gsap.quickTo(img, 'y', { duration: 1, ease: 'power3' });
-      const sx = gsap.quickTo(seal, 'x', { duration: 1.4, ease: 'power3' });
-      const tick = () => { qx((D.pointer.x - 960) * -0.024); qy((D.pointer.y - 540) * -0.024); sx((D.pointer.x - 960) * 0.012); };
+      const tick = () => { qx((D.pointer.x - 960) * -0.02); qy((D.pointer.y - 540) * -0.02); };
       gsap.ticker.add(tick);
       let f = 0;
-      const id = setInterval(() => { const em = $('.cover-title em', el); if (em) { f = (f + 1) % 4; em.dataset.f = f; } }, 900);
+      const id = setInterval(() => { const em = $('.cover-title em, .cv-title em', el); if (em) { f = (f + 1) % 4; em.dataset.f = f; } }, 900);
       return () => { gsap.ticker.remove(tick); clearInterval(id); };
     },
   });
@@ -32,13 +47,17 @@
   D.define('hook', {
     build(el) {
       const tl = D.tl(); kick(tl, el);
-      tl.from($$('.bub', el), { y: 50, opacity: 0, scale: 0.8, transformOrigin: (i) => (i === 1 ? '0% 100%' : '100% 100%'), stagger: 0.7, duration: 0.5, ease: 'back.out(1.7)' }, 0.3)
-        .add(D.typed($('.thought', el), { dur: 1.7 }), 2.4);
-      const s1 = D.tl().from($('.hook-2', el), { y: 40, opacity: 0 });
-      const s2 = D.tl();
-      s2.from($('.yearbox', el), { yPercent: 100, duration: 0.9, ease: 'power4.inOut' }, 0)
-        .add(D.count($('.yr', el), new Date().getFullYear(), 1950, 1.9, (v) => String(Math.round(v)), 'power3.inOut'), 0.45)
-        .from($$('.yr-txt > *', el), { x: 90, opacity: 0, stagger: 0.2 }, 1.7);
+      tl.from($$('.bub', el), { y: 24, opacity: 0, scale: 0.86, transformOrigin: (i) => (i === 1 ? '0% 100%' : '100% 100%'), stagger: 0.6, duration: 0.42, ease: 'back.out(2.2)' }, 0.3);
+      memo(tl, $('.hk-hand', el), 1.3);
+      tl.add(D.typed($('.thought', el), { dur: 1.7 }), 2.2);
+      const s1 = D.tl().from($('.hook-2', el), { y: 24, opacity: 0, duration: 0.5 });
+      const yb = $('.yearbox', el), s2 = D.tl();
+      s2.fromTo(yb, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, ease: 'power3.inOut' }, 0)
+        .add(D.count($('.yr', el), new Date().getFullYear(), 1950, 1.7, (v) => String(Math.round(v)), 'power3.inOut'), 0.35);
+      pen(s2, $('.yr-ul path', el), 1.7, { duration: 0.6 });
+      wipe(s2, $('.yr-por', el), 0.6, { duration: 1.0 });
+      s2.from($$('.yr-txt > *', el), { y: 22, opacity: 0, stagger: 0.16, duration: 0.45 }, 1.5);
+      memo(s2, $('.yr-hand', el), 2.2);
       return [tl, s1, s2];
     },
   });
@@ -46,18 +65,19 @@
   /* ───────── 03 에니그마 ───────── */
   D.define('enigma', {
     build(el) {
-      const tl = D.tl(), path = $('.leader path', el), len = path.getTotalLength();
-      gsap.set(path, { strokeDasharray: len });
-      kick(tl, el);
-      tl.from($('.enigma-ill', el), { y: 140, rotation: 5, opacity: 0, duration: 1.1, ease: 'power4.out' }, 0.1)
-        .add(D.scramble($('.enigma-title', el), '에니그마', 1.3), 0.3)
-        .from($('.enigma-sub', el), { opacity: 0, x: -30 }, 1.4)
-        .from($('.c2', el), { y: 220, rotation: -12, opacity: 0, ease: 'back.out(1.2)' }, 1.6);
-      const s1 = D.tl()
-        .from($('.c1', el), { x: 240, rotation: 14, opacity: 0, ease: 'back.out(1.2)' }, 0)
-        .from(path, { strokeDashoffset: len, duration: 0.45, ease: 'power2.inOut' }, 0.4)
-        .from($('.leader circle', el), { scale: 0, transformOrigin: '50% 50%', duration: 0.3, ease: 'back.out(3)' }, 0.8);
-      const s2 = D.tl().from($('.c3', el), { y: 220, rotation: 10, opacity: 0, ease: 'back.out(1.2)' }, 0);
+      const tl = D.tl(); kick(tl, el);
+      tl.from($('.enigma-ill', el), { y: 40, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.1)
+        .add(D.scramble($('.enigma-title', el), '에니그마', 1.2), 0.3)
+        .from($('.enigma-sub', el), { opacity: 0, x: -30, duration: 0.5 }, 1.2);
+      pen(tl, $('.ld.l2', el), 1.4, { duration: 0.5 }); dot(tl, $('.ldt.t2', el), 1.85);
+      tap(tl, $('.c2', el), 1.5);
+      const s1 = D.tl();
+      tap(s1, $('.c1', el), 0);
+      pen(s1, $('.ld.l1', el), 0.3, { duration: 0.5 }); dot(s1, $('.ldt.t1', el), 0.75);
+      memo(s1, $('.en-hand', el), 0.8);
+      const s2 = D.tl();
+      tap(s2, $('.c3', el), 0);
+      pen(s2, $('.ld.l3', el), 0.3, { duration: 0.5 }); dot(s2, $('.ldt.t3', el), 0.75);
       return [tl, s1, s2];
     },
   });
@@ -138,11 +158,12 @@
         else if (b) c.reset(b.dataset.act === 'midnight');
       });
       const tl = D.tl(); kick(tl, el);
-      tl.from($$('.en-left > *', el), { y: 50, opacity: 0, stagger: 0.12 }, 0.5)
-        .from($$('.rotor', el), { y: -80, opacity: 0, stagger: 0.1, ease: 'back.out(1.6)' }, 0.6)
-        .from($$('.lamp', el), { scale: 0, opacity: 0, stagger: { each: 0.018, from: 'center' }, duration: 0.4, ease: 'back.out(2)' }, 0.8)
-        .from($$('.keys .row', el), { y: 50, opacity: 0, stagger: 0.1, duration: 0.5 }, 1.0)
-        .from($('.en-tape', el), { x: 320, rotation: 10, duration: 0.8 }, 1.1);
+      tl.from($$('.en-left > *', el), { y: 24, opacity: 0, stagger: 0.1, duration: 0.5 }, 0.2);
+      tap(tl, $$('.rotor', el), 0.4, { stagger: 0.08 });
+      dot(tl, $$('.lamp', el), 0.6, { stagger: { each: 0.014, from: 'center' } });
+      tl.from($$('.keys .row', el), { y: 20, opacity: 0, stagger: 0.08, duration: 0.4 }, 0.9);
+      tap(tl, $('.en-tape', el), 1.0, { rotation: 5 });
+      memo(tl, $('.pl-hand', el), 1.4);
       return [tl, D.tl()];
     },
     enter(el, c) { c.reset(false); },
@@ -166,10 +187,13 @@
         : `<span class="d"><span class="strip">${Array.from({ length: 9 }, (_, k) => `<i>${(i * 7 + k * 3) % 10}</i>`).join('')}<i>${ch}</i></span></span>`)).join('');
       const strips = $$('.strip', el).reverse();
       const tl = D.tl(); kick(tl, el);
-      tl.fromTo(strips, { yPercent: 0 }, { yPercent: -90, duration: 1.7, ease: 'power4.out', stagger: 0.055 }, 0.3)
-        .from($$('.big-num .c', el), { opacity: 0, y: -30, stagger: 0.05, duration: 0.3 }, 1.6)
-        .from($$('.kor-num .u', el), { y: 50, opacity: 0, stagger: 0.13, ease: 'back.out(2)' }, 2.2);
-      const s1 = D.tl().from($('.num-sim', el), { y: 640, rotation: 4, duration: 0.9, ease: 'power4.out' });
+      tl.fromTo(strips, { yPercent: 0 }, { yPercent: -90, duration: 1.5, ease: 'power4.out', stagger: 0.05 }, 0.3);
+      dot(tl, $$('.big-num .c', el), 1.4, { stagger: 0.05 });
+      pen(tl, $('.nb-brace path', el), 1.7, { duration: 0.7 });
+      tl.from($$('.kor-num .u', el), { y: 20, opacity: 0, stagger: 0.11, duration: 0.42, ease: 'back.out(2)' }, 2.1);
+      const s1 = D.tl();
+      tap(s1, $('.num-sim', el), 0, { y: 30 });
+      memo(s1, $('.sim-hand', el), 0.5);
 
       const N = 158962555217826360000, YEAR = 31557600, UNIV = 1.38e10, HUMAN = 3e5;
       const range = $('input', el), ppl = $('.ppl', el), yrs = $('.yrs', el), cmp = $('.cmp', el), mark = $('.sim-bar .u', el);
@@ -192,15 +216,15 @@
   D.define('bombe', {
     build(el, c) {
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.bombe-ill', el), { x: -260, opacity: 0, duration: 1.1, ease: 'power4.out' }, 0.1)
-        .add(D.typed($('.bombe-title', el), { dur: 1.5 }), 0.4)
-        .from($$('.wheel', el), { y: -120, opacity: 0, stagger: 0.1, ease: 'bounce.out', duration: 0.8 }, 1.3)
-        .from($('.hunt-side', el), { x: 60, opacity: 0 }, 1.7);
+      wipe(tl, $('.bombe-print', el), 0.1);
+      tl.add(D.typed($('.bombe-title', el), { dur: 1.4 }), 0.3);
+      tap(tl, $$('.wheel', el), 1.1, { stagger: 0.09 });
+      tl.from($('.hunt-side', el), { x: 30, opacity: 0, duration: 0.5 }, 1.4);
       const s1 = D.tl()
-        .from($$('.stat', el), { x: 160, opacity: 0, stagger: 0.4, duration: 0.6 }, 0)
-        .from($('.n1', el), { scale: 2.4, transformOrigin: '30% 80%', duration: 0.5, ease: 'back.out(2)' }, 0.05)
-        .add(D.count($('.n2', el), 0, 1400, 1.5), 0.45)
-        .from($('.stats small', el), { opacity: 0 }, 1.5);
+        .from($$('.stat', el), { x: 40, opacity: 0, stagger: 0.35, duration: 0.5 }, 0)
+        .from($('.n1', el), { scale: 1.8, transformOrigin: '30% 80%', duration: 0.45, ease: 'back.out(2)' }, 0.05)
+        .add(D.count($('.n2', el), 0, 1400, 1.4), 0.4);
+      memo(s1, $('.stats .hand', el), 1.3);
 
       const wheels = $$('.wheel', el), wb = $$('.wheel b', el), nEl = $('.hunt-n b', el), msg = $('.hunt-msg', el), btn = $('.hunt .btn', el);
       c.hunt = () => {
@@ -217,7 +241,7 @@
           },
           onComplete() {
             wb.forEach((b, i) => { b.textContent = target[i]; wheels[i].classList.add('found'); });
-            gsap.from(wheels, { scale: 1.3, stagger: 0.09, duration: 0.5, ease: 'back.out(3)' });
+            gsap.from(wheels, { scale: 1.2, stagger: 0.08, duration: 0.4, ease: 'back.out(3)' });
             msg.innerHTML = `설정 발견 — <b>${target.join(' · ')}</b>. 오늘의 암호가 열렸습니다. 하지만 자정이 지나면 다시 처음부터.`;
             btn.textContent = '다음 날 — 다시 찾기'; btn.disabled = false; c.tw = null; D.sfx('bell');
           },
@@ -236,6 +260,7 @@
     erase: { name: '지우기', desc: '테이프를 깨끗이 비운다', rules: { A0: ['_', 'R', 'A'], A1: ['_', 'R', 'A'], A_: ['_', 'S', 'H'] } },
   };
   const INPUT = '1011', CW = 130;
+  D.TM_PROGS = PROGS;
   D.define('tm', {
     build(el, c) {
       const cellsEl = $('.tm-cells', el), rulesEl = $('.tm-rules ol', el), stateEl = $('.state', el), outEl = $('.tm-out', el), cardsEl = $('.cards', el);
@@ -249,7 +274,7 @@
         const el2 = cell(k); if (!el2) return;
         const v = S.tape[k] || '_';
         el2.textContent = v === '_' ? '·' : v; el2.classList.toggle('blank', v === '_');
-        if (anim) { gsap.fromTo(el2, { rotationX: -90, color: '#E23D1F' }, { rotationX: 0, color: '', duration: 0.3, ease: 'back.out(2)', clearProps: 'color' }); D.sfx('key'); }
+        if (anim) { gsap.fromTo(el2, { rotationX: -90, color: D.color('red') }, { rotationX: 0, color: D.color('ink'), duration: 0.3, ease: 'back.out(2)', clearProps: 'color' }); D.sfx('key'); }
       };
       const word = () => { let s = ''; for (let k = -9; k <= 14; k++) s += S.tape[k] && S.tape[k] !== '_' ? S.tape[k] : ''; return s; };
       const ruleText = (key, [w, mv, nq]) => {
@@ -264,7 +289,7 @@
         gsap.to(cellsEl, { x: 0, duration: 0.5, ease: 'power3.out' });
         const p = PROGS[key];
         rulesEl.innerHTML = Object.entries(p.rules).map(([k, r]) => `<li data-r="${k}">${ruleText(k, r)}</li>`).join('');
-        gsap.from($$('li', rulesEl), { x: 40, opacity: 0, stagger: 0.05, duration: 0.3 });
+        gsap.from($$('li', rulesEl), { x: 24, opacity: 0, stagger: 0.05, duration: 0.3 });
         $$('.pc', el).forEach((b) => b.classList.toggle('on', b.dataset.p === key));
         stateEl.textContent = '상태 A';
         outEl.innerHTML = `입력 테이프 <em>${INPUT}</em>${key === 'inc' ? ' (십진수 11)' : ''}<br>▶ 실행을 눌러 보세요`;
@@ -296,14 +321,15 @@
       c.load('flip');
 
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.tm-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from($('.tm-lead', el), { x: 50, opacity: 0 }, 0.5)
-        .from($('.tm-band', el), { scaleX: 0, transformOrigin: '0 50%', duration: 0.9, ease: 'power4.inOut' }, 0.4)
-        .from($$('.tm-cell', el), { yPercent: -110, stagger: { each: 0.02, from: 'center' }, duration: 0.45, ease: 'back.out(1.5)' }, 0.9)
-        .from($('.tm-head', el), { y: -420, duration: 0.8, ease: 'bounce.out' }, 1.2)
-        .from($$('.pc', el), { y: 240, rotation: () => gsap.utils.random(-14, 14), stagger: 0.1, ease: 'back.out(1.3)', clearProps: 'transform' }, 1.3)
-        .from([$('.tm-progs h3', el), $('.tm-rules', el), $('.tm-ctl', el)], { y: 40, opacity: 0, stagger: 0.12 }, 1.5);
-      const s1 = D.tl().from($('.tm-uni', el), { x: 760, rotation: 14, duration: 0.9, ease: 'back.out(1.2)' });
+      tl.from($('.tm-title', el), { y: 30, opacity: 0, duration: 0.6 }, 0.1)
+        .from($('.tm-lead', el), { x: 30, opacity: 0, duration: 0.5 }, 0.4)
+        .from($('.tm-band', el), { scaleX: 0, transformOrigin: '0 50%', duration: 0.7, ease: 'power3.inOut' }, 0.3)
+        .from($$('.tm-cell', el), { opacity: 0, y: -16, stagger: { each: 0.015, from: 'center' }, duration: 0.3 }, 0.8)
+        .from($('.tm-head', el), { scale: 1.4, opacity: 0, duration: 0.45, ease: 'back.out(2.4)' }, 1.0);
+      tap(tl, $$('.pc', el), 1.1, { stagger: 0.08, clearProps: 'transform,opacity' });
+      tl.from([$('.tm-progs h3', el), $('.tm-rules', el), $('.tm-ctl', el)], { y: 20, opacity: 0, stagger: 0.1, duration: 0.45 }, 1.3);
+      memo(tl, $('.tm-hand', el), 1.7);
+      const s1 = D.tl(); tap(s1, $('.tm-uni', el), 0, { rotation: 6 }); hl(s1, $('.tm-uni .hl', el), 0.45);
       return [tl, s1];
     },
     enter(el, c) { c.load('flip'); },
@@ -315,13 +341,16 @@
     build(el, c) {
       c.chs = D.split($('.q-line', el));
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.q-mark', el), { scale: 0.5, rotation: -30, opacity: 0, duration: 1.5, ease: 'power3.out' }, 0)
-        .from(c.chs, { yPercent: 130, rotation: () => gsap.utils.random(-28, 28), opacity: 0, stagger: 0.06, duration: 0.7, ease: 'back.out(1.8)' }, 0.3)
-        .from($('.q-en', el), { opacity: 0, letterSpacing: '0.7em', duration: 1.1 }, 1.3);
+      pen(tl, $('.qm', el), 0.1, { duration: 1.3, ease: 'power2.inOut' });
+      dot(tl, $('.qd', el), 1.35);
+      tl.from(c.chs, { y: 26, opacity: 0, stagger: 0.05, duration: 0.42, ease: 'back.out(2)' }, 0.3)
+        .from($('.q-en', el), { opacity: 0, letterSpacing: '0.5em', duration: 0.9 }, 1.2);
       const s1 = D.tl()
-        .from($('.q-old', el), { opacity: 0, y: 30 }, 0)
-        .from($('.q-old i', el), { scaleX: 0, duration: 0.45, ease: 'power2.inOut' }, 0.8)
-        .from($('.q-new', el), { opacity: 0, y: 40 }, 1.2);
+        .from($('.q-old', el), { opacity: 0, y: 18, duration: 0.45 }, 0)
+        .from($('.q-old i', el), { scaleX: 0, duration: 0.4, ease: 'power2.inOut' }, 0.6);
+      memo(s1, $('.q-hand', el), 0.5);
+      s1.from($('.q-new', el), { opacity: 0, y: 20, duration: 0.5 }, 1.0);
+      hl(s1, $('.q-new .hl', el), 1.4, { duration: 1.0 });
       return [tl, s1];
     },
     live(el, c) {
@@ -332,43 +361,48 @@
         const t = (performance.now() - t0) / 1000, idle = performance.now() - D.pointer.moved > 2500;
         const px = idle ? 960 + Math.sin(t * 0.9) * 800 : D.pointer.x;
         c.chs.forEach((ch, i) => { const d = (cx[i] - px) / 280; ch.style.fontWeight = Math.round(170 + 730 * Math.exp(-d * d)); });
-        mark.style.translate = `0 ${Math.sin(t * 0.6) * 14}px`;
+        mark.style.translate = `0 ${Math.sin(t * 0.6) * 12}px`;
       };
       gsap.ticker.add(tick);
       return () => gsap.ticker.remove(tick);
     },
   });
 
-  /* ───────── 09 이미테이션 게임 ───────── */
+  /* ───────── 09 이미테이션 게임 — 평면도 위의 쪽지 ───────── */
   D.define('parlor', {
     build(el) {
-      const q1 = $('.q1', el), q2 = $('.q2', el), a1 = $('.a1', el), a2 = $('.a2', el);
+      const q1 = $('.q1', el), q2 = $('.q2', el), a1 = $('.a1', el), a2 = $('.a2', el), ra = $('.ra', el);
       gsap.set($$('.f2, .t2', el), { autoAlpha: 0 });
+      gsap.set([q1, q2, a1, a2], { transformOrigin: '50% 0%' });
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.par-title', el), { y: 50, opacity: 0 }, 0.1)
-        .from($('.par-print', el), { clipPath: 'inset(0% 100% 0% 0%)', duration: 1, ease: 'power3.inOut' }, 0.3)
-        .from($$('.room', el), { y: 200, opacity: 0, stagger: 0.2, duration: 0.9, ease: 'power4.out' }, 0.4)
-        .from($('.asker', el), { y: 140, opacity: 0, ease: 'back.out(1.4)' }, 1.0);
+      tl.from($('.par-title', el), { y: 30, opacity: 0, duration: 0.6 }, 0.1);
+      wipe(tl, $('.par-print', el), 0.3);
+      tl.from($$('.plan .wall', el), { opacity: 0, scale: 0.96, transformOrigin: '50% 50%', stagger: 0.15, duration: 0.45 }, 0.4)
+        .from($$('.plan .slot, .plan .hall', el), { opacity: 0, duration: 0.4 }, 0.8)
+        .from($$('.who', el), { y: 16, opacity: 0, stagger: 0.15, duration: 0.45 }, 0.8);
+      memo(tl, $$('.pl-lb', el), 1.0, { stagger: 0.12 });
+      tap(tl, $('.asker', el), 1.1);
       const s1 = D.tl();
-      s1.fromTo([q1, q2], { autoAlpha: 0, x: 400, y: 300, rotation: 0, scaleY: 1 }, { autoAlpha: 1, y: 270, duration: 0.25 }, 0)
-        .to(q1, { x: 20, y: 400, rotation: -5, duration: 0.7, ease: 'power2.inOut' }, 0.35)
-        .to(q2, { x: 760, y: 400, rotation: 5, duration: 0.7, ease: 'power2.inOut' }, 0.45)
-        .to([q1, q2], { y: 428, scaleY: 0.1, autoAlpha: 0, duration: 0.22, ease: 'power1.in' }, 1.15)
-        .fromTo(a1, { autoAlpha: 0, x: 60, y: 428, scaleY: 0.1, rotation: 0 }, { autoAlpha: 1, scaleY: 1, y: 410, duration: 0.25 }, 1.9)
-        .to(a1, { x: 165, y: 250, rotation: -5, duration: 0.7, ease: 'power2.out' }, 2.1)
-        .fromTo(a2, { autoAlpha: 0, x: 810, y: 428, scaleY: 0.1, rotation: 0 }, { autoAlpha: 1, scaleY: 1, y: 410, duration: 0.25 }, 2.3)
-        .to(a2, { x: 700, y: 262, rotation: 4, duration: 0.7, ease: 'power2.out' }, 2.5)
-        .from($('.huh', el), { scale: 0, rotation: -50, duration: 0.5, ease: 'back.out(3)' }, 3.2)
-        .from($('.par-foot', el), { opacity: 0, y: 30 }, 3.3);
+      pen(s1, $$('.route', el), 0.1, { duration: 0.6, stagger: 0.1 });
+      s1.fromTo([q1, q2], { autoAlpha: 0, x: 400, y: 480, rotation: 0, scaleY: 1 }, { autoAlpha: 1, y: 460, duration: 0.25 }, 0)
+        .to(q1, { x: 50, y: 350, rotation: -4, duration: 0.7, ease: 'power2.inOut' }, 0.35)
+        .to(q2, { x: 740, y: 350, rotation: 4, duration: 0.7, ease: 'power2.inOut' }, 0.45)
+        .to([q1, q2], { y: 332, scaleY: 0.1, autoAlpha: 0, duration: 0.22, ease: 'power1.in' }, 1.15)
+        .fromTo(a1, { autoAlpha: 0, x: 84, y: 330, scaleY: 0.1, rotation: 0 }, { autoAlpha: 1, scaleY: 1, y: 346, duration: 0.25 }, 1.9)
+        .to(a1, { x: 60, y: 412, rotation: -4, duration: 0.6, ease: 'power2.out' }, 2.1)
+        .fromTo(a2, { autoAlpha: 0, x: 764, y: 330, scaleY: 0.1, rotation: 0 }, { autoAlpha: 1, scaleY: 1, y: 346, duration: 0.25 }, 2.3)
+        .to(a2, { x: 800, y: 424, rotation: 4, duration: 0.6, ease: 'power2.out' }, 2.5)
+        .from($('.huh', el), { scale: 0, rotation: -40, duration: 0.45, ease: 'back.out(3)' }, 3.1)
+        .from($('.par-foot', el), { opacity: 0, y: 20, duration: 0.5 }, 3.2);
       const s2 = D.tl();
-      s2.to($$('.t1', el), { autoAlpha: 0, y: -20, duration: 0.3 }, 0)
-        .to($$('.t2', el), { autoAlpha: 1, duration: 0.5 }, 0.3)
+      s2.to($$('.t1', el), { autoAlpha: 0, y: -14, duration: 0.3 }, 0)
+        .to($$('.t2', el), { autoAlpha: 1, duration: 0.45 }, 0.3)
         .to($('.par-kick', el), { opacity: 0.35, duration: 0.3 }, 0)
-        .to($('.ra .door', el), { rotationY: 360, duration: 0.9, ease: 'power3.inOut' }, 0.1)
-        .to($('.ra .door', el), { backgroundColor: '#E23D1F', duration: 0.3 }, 0.45)
+        .fromTo(ra, { rotationY: 0 }, { rotationY: 360, transformPerspective: 900, duration: 0.8, ease: 'power3.inOut' }, 0.1)
+        .to($('.ra .hot', el), { opacity: 1, duration: 0.3 }, 0.45)
         .to($$('.who .f1, .pnote .f1', el), { autoAlpha: 0, duration: 0.2 }, 0.4)
         .to($$('.who .f2, .pnote .f2', el), { autoAlpha: 1, duration: 0.35 }, 0.6)
-        .fromTo($('.huh', el), { scale: 1 }, { scale: 1.5, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, 1.2);
+        .fromTo($('.huh', el), { scale: 1 }, { scale: 1.4, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out' }, 1.1);
       return [tl, s1, s2];
     },
   });
@@ -383,9 +417,9 @@
   ];
   D.define('game', {
     build(el, c) {
-      const qs = $('.g-qs', el), verdict = $('.g-verdict', el), res = $('.g-result', el), lead = $('.g-lead', el);
+      const qs = $('.g-qs', el), verdict = $('.g-verdict', el), res = $('.g-result', el), lead = $('.g-lead', el), gh = $('.g-hand', el);
       qs.innerHTML = QA.map((q, i) => `<button class="gq" data-q="${i}">${q[0]}</button>`).join('');
-      const ans = { A: $('.ga .g-ans', el), B: $('.gb .g-ans', el) }, vb = $$('.g-verdict .btn', el), doors = $$('.g-room .door', el), ins = $$('.inside', el);
+      const ans = { A: $('.ga .g-ans', el), B: $('.gb .g-ans', el) }, vb = $$('.g-verdict .btn', el), flaps = $$('.g-room .flap', el), ins = $$('.inside', el);
       const G = {}; c.timers = [];
       c.reset = () => {
         c.timers.forEach(clearTimeout); c.timers = [];
@@ -393,9 +427,9 @@
         ans.A.innerHTML = ans.B.innerHTML = '';
         $$('.gq', el).forEach((b) => { b.disabled = false; });
         vb.forEach((b) => { b.disabled = true; });
-        gsap.killTweensOf([res, ...doors]);
-        gsap.set(res, { autoAlpha: 0 }); gsap.set(doors, { rotationY: 0 });
-        gsap.set([qs, verdict, lead], { autoAlpha: 1 });
+        gsap.killTweensOf([res, ...flaps]);
+        gsap.set(res, { autoAlpha: 0 }); gsap.set(flaps, { rotationX: 0, y: 0 });
+        gsap.set([qs, verdict, lead, gh], { autoAlpha: 1 });
       };
       const ask = (i, btn) => {
         if (G.done || G.asked >= 3) return;
@@ -404,7 +438,7 @@
           const li = document.createElement('li');
           li.innerHTML = `<b>쪽지 ${G.asked} · ${QA[i][0]}</b><span class="a">…</span>`;
           ans[side].appendChild(li);
-          gsap.from(li, { x: side === 'A' ? 300 : -300, opacity: 0, duration: 0.5, ease: 'power3.out' });
+          gsap.from(li, { scale: 0.86, y: 18, opacity: 0, duration: 0.42, ease: 'back.out(2.2)' });
           const text = QA[i][side === G.machine ? 2 : 1], span = li.querySelector('.a');
           c.timers.push(setTimeout(() => D.typed(span, { text, dur: text.length * 0.05 }), 800 + Math.random() * 900));
         });
@@ -415,13 +449,13 @@
         if (G.done) return; G.done = true;
         const ok = v === G.machine;
         ins.forEach((d, i) => { const m = 'AB'[i] === G.machine; d.textContent = m ? '기계' : '사람'; d.classList.toggle('m', m); });
-        gsap.to(doors, { rotationY: -80, duration: 0.9, ease: 'power3.inOut', stagger: 0.15 }); D.sfx('thud');
+        gsap.to(flaps, { rotationX: 78, y: -30, duration: 0.7, ease: 'power3.inOut', stagger: 0.15 }); D.sfx('thud');
         $('h3', res).textContent = ok ? '맞혔습니다' : '속았습니다';
         $('p', res).innerHTML = ok
           ? `기계는 <b>${G.machine}</b>방에 있었습니다.<br>그런데 — 확신이 있었나요, 아니면 찍으셨나요?`
           : `기계는 <b>${G.machine}</b>방에 있었습니다.<br>방금, 기계 하나가 당신의 시험을 통과했습니다.`;
-        gsap.to([qs, verdict, lead], { autoAlpha: 0, duration: 0.3 });
-        gsap.fromTo(res, { autoAlpha: 0, y: 80, rotation: -5 }, { autoAlpha: 1, y: 0, rotation: -1.2, duration: 0.7, delay: 0.9, ease: 'back.out(1.4)' });
+        gsap.to([qs, verdict, lead, gh], { autoAlpha: 0, duration: 0.3 });
+        gsap.fromTo(res, { autoAlpha: 0, y: 24, scale: 0.9, rotation: -3 }, { autoAlpha: 1, y: 0, scale: 1, rotation: -1.2, duration: 0.45, delay: 0.8, ease: 'back.out(2)' });
       };
       el.addEventListener('click', (e) => {
         const q = e.target.closest('.gq'), v = e.target.closest('[data-v]'), a = e.target.closest('[data-act=again]');
@@ -429,11 +463,11 @@
       });
       c.reset();
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.ga', el), { x: -500, duration: 0.9, ease: 'power4.out' }, 0.2)
-        .from($('.gb', el), { x: 500, duration: 0.9, ease: 'power4.out' }, 0.3)
-        .from([$('.g-mid .h-m', el), lead], { y: 50, opacity: 0, stagger: 0.15 }, 0.5)
-        .from($$('.gq', el), { y: 60, opacity: 0, rotation: () => gsap.utils.random(-6, 6), stagger: 0.09, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, 0.9)
-        .from(verdict, { opacity: 0 }, 1.6);
+      tap(tl, [$('.ga .g-room', el), $('.gb .g-room', el)], 0.2, { stagger: 0.12 });
+      tl.from([$('.g-mid .h-m', el), lead], { y: 20, opacity: 0, stagger: 0.12, duration: 0.45 }, 0.4)
+        .from($$('.gq', el), { x: -24, opacity: 0, stagger: 0.07, duration: 0.4, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.7)
+        .from(verdict, { opacity: 0, duration: 0.4 }, 1.2);
+      memo(tl, gh, 1.4);
       return [tl];
     },
     enter(el, c) { c.reset(); },
@@ -446,7 +480,7 @@
       const N = 14, NS = 'http://www.w3.org/2000/svg';
       const mk = (svg, tag, cls, attrs = {}) => { const e = document.createElementNS(NS, tag); e.setAttribute('class', cls); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
       const draws = $$('.tvc', el).map((card, ci) => {
-        const svg = $('svg', card), kind = card.dataset.kind;
+        const svg = $(':scope > svg', card), kind = card.dataset.kind;
         const h = Array.from({ length: N }, (_, i) => D.clamp(0.5 + 0.34 * Math.sin(i * 0.9 + ci * 2.1) + 0.13 * Math.sin(i * 2.3 + ci), 0.05, 0.95));
         const a0 = Array.from({ length: N }, (_, i) => D.clamp(0.5 + 0.36 * Math.sin(i * 1.6 + ci * 1.3 + 2.4) + 0.1 * Math.cos(i * 0.7), 0.05, 0.95));
         const X = (i) => 22 + i * 30.5, OFF = 5;
@@ -457,22 +491,25 @@
           return (p) => A.forEach((e, i) => { e.setAttribute('cx', X(i) + OFF); e.setAttribute('cy', 210 - (a0[i] + (h[i] - a0[i]) * p) * 180 + OFF); });
         }
         if (kind === 'chart') {
+          for (let k = 0; k < 4; k++) mk(svg, 'line', 'st', { x1: 8, x2: 432, y1: 40 + k * 55, y2: 40 + k * 55 });
           const A = mk(svg, 'polyline', 'ap'); mk(svg, 'polyline', 'hp', { points: h.map((v, i) => `${X(i)},${215 - v * 185}`).join(' ') });
           return (p) => A.setAttribute('points', h.map((v, i) => `${X(i) + OFF},${215 - (a0[i] + (v - a0[i]) * p) * 185 + OFF}`).join(' '));
         }
+        mk(svg, 'line', 'st', { x1: 8, x2: 432, y1: 120, y2: 120 });
         const A = h.map(() => mk(svg, 'rect', 'af', { width: 14, rx: 7 }));
         h.forEach((v, i) => mk(svg, 'rect', 'hf', { width: 14, rx: 7, x: X(i) - 7, y: 120 - v * 100, height: v * 200 }));
         return (p) => A.forEach((e, i) => { const v = a0[i] + (h[i] - a0[i]) * p; e.setAttribute('x', X(i) - 7 + OFF); e.setAttribute('y', 120 - v * 100 + OFF); e.setAttribute('height', v * 200); });
       });
       const o = { p: 0 }, paint = () => draws.forEach((d) => d(o.p)); paint();
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.tv-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from($$('.tvc', el), { y: 320, opacity: 0, rotation: () => gsap.utils.random(-10, 10), stagger: 0.15, duration: 0.9, ease: 'back.out(1.1)' }, 0.4)
-        .from($('.tv-legend', el), { opacity: 0 }, 1.3);
-      const s1 = D.tl()
-        .to(o, { p: 1, duration: 2, ease: 'power2.inOut', onUpdate: paint }, 0)
-        .from($$('.stamp', el), { scale: 3.2, opacity: 0, stagger: 0.22, duration: 0.3, ease: 'power3.in' }, 2.0)
-        .from($('.tv-foot', el), { x: 80, opacity: 0 }, 2.5);
+      tl.from($('.tv-title', el), { y: 30, opacity: 0, duration: 0.6 }, 0.1);
+      tap(tl, $$('.tvc', el), 0.4, { stagger: 0.14 });
+      tl.from($('.tv-legend', el), { opacity: 0, duration: 0.4 }, 1.1);
+      const s1 = D.tl().to(o, { p: 1, duration: 2, ease: 'power2.inOut', onUpdate: paint }, 0);
+      pen(s1, $$('.stamp path', el), 2.0, { duration: 0.45, stagger: 0.2 });
+      s1.from($$('.stamp', el), { opacity: 0, scale: 1.25, stagger: 0.2, duration: 0.3, ease: 'back.out(2)' }, 2.0)
+        .from($('.tv-foot', el), { x: 30, opacity: 0, duration: 0.5 }, 2.5);
+      hl(s1, $('.tv-foot .hl', el), 2.9);
       return [tl, s1];
     },
   });
@@ -524,7 +561,7 @@
       };
       const put = (i, p) => {
         S.b[i] = p; cells[i].innerHTML = `<i class="stone ${p === 1 ? 'x' : 'o'}"></i>`;
-        gsap.from(cells[i].firstChild, { scale: 1.9, opacity: 0, duration: 0.22, ease: 'power2.in' }); D.sfx('thud');
+        gsap.from(cells[i].firstChild, { scale: 0, duration: 0.28, ease: 'back.out(3)' }); D.sfx('thud');
       };
       const fresh = () => { S.b.fill(0); S.over = false; S.busy = false; cells.forEach((x) => { x.innerHTML = ''; x.classList.remove('win'); }); };
       const finish = (w) => {
@@ -575,13 +612,15 @@
       c.reset();
 
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.learn-title', el), { y: 60, opacity: 0 }, 0.1)
-        .from($('.learn-lead', el), { y: 40, opacity: 0 }, 0.4)
-        .from($('.learn-ill', el), { y: 260, rotation: -8, opacity: 0, duration: 1.1, ease: 'back.out(1.1)' }, 0.5)
-        .from($('.rl-board', el), { scale: 0.6, rotation: 12, opacity: 0, duration: 0.8, ease: 'back.out(1.4)' }, 0.6)
-        .from($$('.rl-side > *', el), { x: 80, opacity: 0, stagger: 0.1 }, 0.9)
-        .from(msg, { opacity: 0 }, 1.5);
-      const s1 = D.tl().from($('.rl-note', el), { y: 420, rotation: 5, duration: 0.9, ease: 'back.out(1.1)' });
+      tl.from($('.learn-title', el), { y: 30, opacity: 0, duration: 0.6 }, 0.1)
+        .from($('.learn-lead', el), { y: 20, opacity: 0, duration: 0.5 }, 0.35);
+      wipe(tl, $('.learn-print', el), 0.5);
+      memo(tl, $('.learn-hand', el), 1.4);
+      tap(tl, $('.rl-board', el), 0.6);
+      tl.from($$('.cell', el), { opacity: 0, stagger: 0.03, duration: 0.2 }, 0.8)
+        .from($$('.rl-side > *', el), { x: 30, opacity: 0, stagger: 0.08, duration: 0.45 }, 0.8)
+        .from(msg, { opacity: 0, duration: 0.4 }, 1.3);
+      const s1 = D.tl(); tap(s1, $('.rl-note', el), 0, { rotation: 3 }); hl(s1, $('.rl-note .hl', el), 0.45);
       return [tl, s1];
     },
     leave(el, c) { c.stop(); },
@@ -592,12 +631,13 @@
     build(el, c) {
       const jit = $('.jit', el), knob = $('.tl-knob', el), fill = $('.tl-fill', el), evs = $$('.tl-ev', el), hint = $('.tl-hint', el), track = $('.tl', el);
       c.chs = D.split(jit); c.p = { v: 0 };
-      const mix = gsap.utils.interpolate('#E23D1F', '#17130F');
+      c.tone = () => { c.mix = gsap.utils.interpolate(D.color('red'), D.color('ink')); };
+      c.tone();
       c.set = (v) => {
         c.p.v = D.clamp(v, 0, 1);
         gsap.set(knob, { x: c.p.v * 1500 }); gsap.set(fill, { scaleX: c.p.v });
         evs.forEach((e) => e.classList.toggle('on', c.p.v >= parseFloat(e.style.getPropertyValue('--x')) - 0.005));
-        jit.style.color = mix(c.p.v);
+        jit.style.color = c.mix(c.p.v);
       };
       c.set(0);
       let drag = false;
@@ -608,15 +648,17 @@
       track.addEventListener('pointercancel', () => { drag = false; });
 
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.pq', el), { y: 60, opacity: 0, duration: 0.9 }, 0.2)
-        .from($('.tl-line', el), { scaleX: 0, transformOrigin: '0 50%', duration: 0.9, ease: 'power3.inOut' }, 0.8)
-        .from(evs, { y: 40, autoAlpha: 0, stagger: 0.12 }, 1.1)
-        .from(knob, { scale: 0, duration: 0.5, ease: 'back.out(3)' }, 1.5)
-        .from(hint, { opacity: 0 }, 1.9);
+      tl.from($('.pq', el), { y: 30, opacity: 0, duration: 0.7 }, 0.2)
+        .from($('.tl-line', el), { scaleX: 0, transformOrigin: '0 50%', duration: 0.8, ease: 'power3.inOut' }, 0.7)
+        .from(evs, { y: 16, autoAlpha: 0, stagger: 0.1, duration: 0.4 }, 1.0);
+      dot(tl, knob, 1.4);
+      tl.from(hint, { opacity: 0, y: 10, duration: 0.45 }, 1.7);
       const s1 = D.tl().to(c.p, { v: 1, duration: 2.8, ease: 'power2.inOut', onUpdate: () => c.set(c.p.v) }, 0).to(hint, { opacity: 0, duration: 0.3 }, 0);
-      const s2 = D.tl().from($('.pf', el), { y: 40, opacity: 0 });
+      const s2 = D.tl().from($('.pf', el), { y: 20, opacity: 0, duration: 0.5 });
+      hl(s2, $('.pf .hl', el), 0.4, { duration: 0.9 });
       return [tl, s1, s2];
     },
+    enter(el, c) { c.tone(); c.set(c.p.v); },
     live(el, c) {
       const t0 = performance.now();
       const tick = () => {
@@ -634,14 +676,15 @@
       c.cards = $$('.lc', el); c.timers = [];
       c.cards.forEach((b) => b.addEventListener('click', () => { b.classList.toggle('on'); D.sfx('flip'); }));
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.award-ill', el), { y: -140, rotation: -10, opacity: 0, duration: 1.1, ease: 'back.out(1.2)' }, 0.1)
-        .from($('.award-title', el), { y: 100, opacity: 0, duration: 0.8 }, 0.2)
-        .from($('.award-sub', el), { x: -50, opacity: 0 }, 0.7)
-        .from($('.prize', el), { opacity: 0, y: 30 }, 1.0)
-        .add(D.count($('.prize b', el), 0, 1000000, 1.6), 1.0)
-        .from($$('.grp h3', el), { scaleX: 0, transformOrigin: '0 50%', stagger: 0.15, duration: 0.6 }, 1.3)
-        .from(c.cards, { y: 300, rotation: () => gsap.utils.random(-16, 16), stagger: 0.09, duration: 0.8, ease: 'back.out(1.2)' }, 1.4)
-        .from($('.award-foot', el), { opacity: 0 }, 2.2);
+      tl.from($('.award-ill', el), { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.1)
+        .from($('.award-title', el), { y: 40, opacity: 0, duration: 0.6 }, 0.2)
+        .from($('.award-sub', el), { x: -30, opacity: 0, duration: 0.5 }, 0.6)
+        .from($('.prize', el), { opacity: 0, y: 20, duration: 0.5 }, 0.9)
+        .add(D.count($('.prize b', el), 0, 1000000, 1.5), 0.9);
+      memo(tl, $('.aw-hand', el), 1.4);
+      tl.from($$('.grp h3', el), { scaleX: 0, transformOrigin: '0 50%', stagger: 0.15, duration: 0.5 }, 1.2);
+      tap(tl, c.cards, 1.3, { stagger: 0.08 });
+      tl.from($('.award-foot', el), { opacity: 0, duration: 0.4 }, 2.0);
       return [tl, D.tl()];
     },
     step(n, c, fwd) {
@@ -656,11 +699,12 @@
   D.define('life', {
     build(el) {
       const li = $$('.life-tl li', el), tl = D.tl(); kick(tl, el);
-      tl.from($('.life-print', el), { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.6, ease: 'power3.inOut' }, 0.1)
-        .from($('.life-print img', el), { scale: 1.2, duration: 3, ease: 'power2.out' }, 0.1)
-        .from($('.life-title', el), { opacity: 0, y: 40, duration: 1.2 }, 0.8)
-        .from(li.slice(0, 2), { opacity: 0, x: 50, stagger: 0.8, duration: 1 }, 1.8);
-      const s1 = D.tl().from(li.slice(2), { opacity: 0, x: 50, stagger: 0.6, duration: 0.9 });
+      wipe(tl, $('.life-print', el), 0.1, { duration: 1.3 });
+      tl.from($('.life-print img', el), { scale: 1.1, duration: 2.4, ease: 'power2.out' }, 0.1)
+        .from($('.life-title', el), { opacity: 0, y: 24, duration: 0.8 }, 0.6)
+        .from(li.slice(0, 2), { opacity: 0, x: 24, stagger: 0.6, duration: 0.7 }, 1.3);
+      memo(tl, $('.life-hand', el), 2.4);
+      const s1 = D.tl().from(li.slice(2), { opacity: 0, x: 24, stagger: 0.45, duration: 0.6 });
       return [tl, s1];
     },
   });
@@ -680,11 +724,11 @@
       }));
       c.clear = () => { if (c.tw) c.tw.kill(); out.innerHTML = ''; vbs.forEach((x) => x.classList.remove('on', 'off')); };
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.end-title', el), { y: 70, opacity: 0, duration: 0.9 }, 0.2)
-        .from(vbs, { y: 220, rotation: (i) => (i ? 8 : -8), opacity: 0, stagger: 0.15, duration: 0.8, ease: 'back.out(1.4)', clearProps: 'transform,opacity' }, 0.8);
-      const s1 = D.tl()
-        .from($$('.recap .note', el), { y: 560, rotation: () => gsap.utils.random(-12, 12), stagger: 0.14, duration: 0.8, ease: 'back.out(1.1)' }, 0)
-        .from($('.next-note', el), { x: 1900, duration: 0.9, ease: 'power4.out' }, 0.6);
+      tl.from($('.end-title', el), { y: 40, opacity: 0, duration: 0.7 }, 0.2)
+        .from(vbs, { y: 60, rotation: (i) => (i ? 4 : -4), opacity: 0, stagger: 0.12, duration: 0.6, ease: 'back.out(1.6)', clearProps: 'transform,opacity' }, 0.6);
+      const s1 = D.tl();
+      tap(s1, $$('.recap .note', el), 0, { stagger: 0.16 });
+      s1.from($('.next-note', el), { x: 1900, duration: 0.8, ease: 'power4.out' }, 0.6);
       return [tl, s1];
     },
     enter(el, c) { c.clear(); },
