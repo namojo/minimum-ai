@@ -221,7 +221,7 @@
     build(el) {
       const tl = D.tl(); kick(tl, el);
       tl.from($('.en-title', el), { y: 50, opacity: 0, duration: 0.7 }, 0.1)
-        .from($('.en-por', el), { scale: 0.7, rotation: -6, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 0.4);
+        .from($('.en-por', el), { scale: 0.7, rotation: -6, opacity: 0, duration: 0.6, clearProps: 'transform', ease: 'back.out(2)' }, 0.4);
       tap(tl, $('.en-lb', el), 0.7, { rotation: 4 }); hl(tl, $('.en-lb .hl', el), 1.1);
       pen(tl, $('.en-ax', el), 1.0, { duration: 1.0 });
       tap(tl, $('.en-yr.y1', el), 1.4); tap(tl, $('.en-yr.y2', el), 2.0);
@@ -903,7 +903,7 @@
       el.addEventListener('click', (e) => { const b = e.target.closest('.pa-tg .chip'); if (b) { D.sfx('flip'); c.set(+b.dataset.m, true); } });
       c.set(0, false);
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.pa-por', el), { scale: 0.7, rotation: -6, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 0.2)
+      tl.from($('.pa-por', el), { scale: 0.7, rotation: -6, opacity: 0, duration: 0.6, clearProps: 'transform', ease: 'back.out(2)' }, 0.2)
         .from($('.pa-story', el), { x: 40, opacity: 0, duration: 0.6 }, 0.4);
       hl(tl, $('.pa-story .hl', el), 0.9, { duration: 0.9 });
       tl.from([...c.f.map((f) => f.e)], { opacity: 0, duration: 0.4, stagger: 0.03 }, 0.8)

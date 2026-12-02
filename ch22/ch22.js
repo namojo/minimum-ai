@@ -778,7 +778,7 @@
       bs.forEach((b) => b.addEventListener('click', () => { b.classList.toggle('open'); D.sfx('flip'); }));
       const tl = D.tl(); kick(tl, el);
       tap(tl, $('.pa-paper', el), 0.2, { rotation: -6 });
-      tl.from($$('.pa-por', el), { scale: 0.7, rotation: (i) => (i ? 6 : -6), opacity: 0, stagger: 0.15, duration: 0.6, ease: 'back.out(2)' }, 0.5)
+      tl.from($$('.pa-por', el), { scale: 0.7, rotation: (i) => (i ? 6 : -6), opacity: 0, stagger: 0.15, duration: 0.6, clearProps: 'transform', ease: 'back.out(2)' }, 0.5)
         .from($('.pa-etc', el), { opacity: 0, duration: 0.4 }, 1.0)
         .from($('.pa-title', el), { y: 50, opacity: 0, duration: 0.7 }, 0.7)
         .from($('.pa-claim .no', el), { opacity: 0, x: -30, duration: 0.5 }, 1.1)

@@ -786,7 +786,7 @@
       }));
       c.clearPick = () => { opts.forEach((x) => x.classList.remove('on')); ans.innerHTML = ''; };
       const tl = D.tl(); kick(tl, el);
-      rise(tl, $('.tp-title', el), 0.1);
+      rise(tl, $('.tps-title', el), 0.1);
       tl.from($('.tp-lead', el), { y: 20, opacity: 0, duration: 0.5 }, 0.4)
         .from($('.tp-ground', el), { scaleX: 0, transformOrigin: '0% 50%', duration: 0.6 }, 0.5)
         .from(c.B.filter((b) => !b.row).map((b) => b.g), { y: 40, opacity: 0, stagger: 0.07, duration: 0.4, ease: 'back.out(2)' }, 0.7)

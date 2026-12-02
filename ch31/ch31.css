@@ -424,7 +424,7 @@ small.ls-src{position:absolute;left:1340px;top:884px;width:500px;font:500 19px/1
 .sk-done b{font-size:34px}
 
 /* 14 하루 3분의 계산 */
-.tp-title{position:absolute;left:120px;top:146px}
+.tps-title{position:absolute;left:120px;top:146px}
 .tp-lead{position:absolute;left:120px;top:280px;width:1060px;font:500 28px/1.5 var(--sans)}
 .tp-lead b.mono{font-size:34px;color:var(--red);font-weight:700}
 .tp{position:absolute;inset:0}

@@ -339,7 +339,7 @@ small[class$="-src"]{position:absolute;pointer-events:none;font:500 20px/1.45 va
 .mk-book small{display:block;font:800 20px var(--sans);color:var(--red);margin-bottom:4px}
 .mk-book b{display:inline;font-size:inherit;margin:0;font-weight:700}
 .mk-hand{position:absolute;left:640px;top:270px;font-size:30px;transform:rotate(-2deg)}
-.mk-src{left:1240px;top:900px;width:600px}
+.mk-src{left:1240px;top:850px;width:600px}
 
 /* 12 공유된 지능 */
 .hb-title{position:absolute;left:120px;top:150px;font:900 76px/1.2 var(--sans);letter-spacing:-.055em}
