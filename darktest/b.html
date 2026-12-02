@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>B. light dark 선언</title>
+<style>
+:root{color-scheme:light dark}
+html,body{margin:0;background:#F7F2E8;color:#17130F;font:16px/1.5 sans-serif}
+.box{padding:14px}
+.card{background:#FEFBF4;border:2px solid #1F3A8A;border-radius:8px;padding:10px;margin-top:8px}
+b.r{color:#E23D1F}
+
+</style></head><body><div class="box">
+<h3 style="margin:0">B. light dark 선언</h3>
+<div class="card">종이 바탕에 검은 글자, <b class="r">빨간 강조</b>. 이 카드가 밝으면 성공입니다.</div>
+<p style="font-size:13px;margin:8px 0 0" id="i"></p>
+</div>
+<script>document.getElementById('i').textContent='SamsungBrowser:'+/SamsungBrowser/.test(navigator.userAgent)+' / 다크 선호:'+matchMedia('(prefers-color-scheme: dark)').matches;</script>
+</body></html>
