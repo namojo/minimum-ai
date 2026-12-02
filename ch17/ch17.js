@@ -2,6 +2,9 @@
    색은 모두 토큰(Deck.color / CSS var)으로만 쓴다. */
 (() => {
   const D = Deck, { $, $$ } = D;
+  // 받침 유무(0이면 없음, 8이면 ㄹ). 조사를 고를 때 쓴다
+  const _bat = (s) => { const t = String(s), c = t.charCodeAt(t.length - 1) - 0xAC00; return c >= 0 && c <= 11171 ? c % 28 : 0; };
+  const _ro = (s) => { const b = _bat(s); return b === 0 || b === 8 ? "로" : "으로"; };
   const NS = 'http://www.w3.org/2000/svg';
   const S = (p, tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const kick = (tl, el) => tl.from($('.kicker', el), { x: -50, opacity: 0, duration: 0.5 }, 0);
@@ -590,7 +593,7 @@
         const b = c.B.find((x) => x.k === g.dataset.k);
         if (b.e) {
           gsap.fromTo(g, { x: -8 }, { x: 0, duration: 0.4, ease: 'elastic.out(1.2,0.3)' }); D.sfx('thud');
-          msg.innerHTML = `<b>${b.name}</b>은 걷어낼 수 없습니다. NPU는 AI 연산에 필요한 <span class="hl">행렬 곱셈과 활성화 함수 계산만</span> 남긴 칩입니다.`;
+          msg.innerHTML = `<b>${b.name}</b>${_bat(b.name) ? "은" : "는"} 걷어낼 수 없습니다. NPU는 AI 연산에 필요한 <span class="hl">행렬 곱셈과 활성화 함수 계산만</span> 남긴 칩입니다.`;
           return;
         }
         if (c.gone.has(b.k)) return;
@@ -654,7 +657,7 @@
       c.set(40); c.setArc(0); c.cnt.textContent = '0';
       const tl = D.tl(); kick(tl, el);
       tl.from(svg, { scale: 0.8, opacity: 0, rotation: -10, transformOrigin: '50% 50%', duration: 0.8, ease: 'back.out(1.5)' }, 0.1)
-        .from($('.tp-title', el), { y: 50, opacity: 0, duration: 0.7 }, 0.2)
+        .from($('.tps-title', el), { y: 50, opacity: 0, duration: 0.7 }, 0.2)
         .from($('.tp-num', el), { x: 50, opacity: 0, duration: 0.6 }, 0.5)
         .from($$('.tp-calc p', el), { y: 24, opacity: 0, stagger: 0.15, duration: 0.5 }, 0.8)
         .from($('.tp-gpu', el), { y: 20, opacity: 0, duration: 0.5 }, 1.1)

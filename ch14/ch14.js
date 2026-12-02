@@ -2,6 +2,9 @@
    색은 모두 토큰(Deck.color / Deck.rgba / CSS var)으로만 쓴다. */
 (() => {
   const D = Deck, { $, $$ } = D;
+  // 받침 유무(0이면 없음, 8이면 ㄹ). 조사를 고를 때 쓴다
+  const _bat = (s) => { const t = String(s), c = t.charCodeAt(t.length - 1) - 0xAC00; return c >= 0 && c <= 11171 ? c % 28 : 0; };
+  const _ro = (s) => { const b = _bat(s); return b === 0 || b === 8 ? "로" : "으로"; };
   const NS = 'http://www.w3.org/2000/svg';
   const S = (p, tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const kick = (tl, el) => tl.from($('.kicker', el), { x: -50, opacity: 0, duration: 0.5 }, 0);
@@ -645,9 +648,9 @@
           const at = i * 1.5, y = x.slice(); y[i] = ALG.BASE[i];
           const p1 = ALG.loan(y) * 100, o = { v };
           seq.call(() => { labs.forEach((l, k) => l.classList.toggle('probe', k === i)); bars.forEach((b, k) => b.classList.toggle('probe', k === i)); D.sfx('tick');
-            msg.innerHTML = `<b>${FEAT[i].name}</b>을(를) ${FEAT[i].f(v)} → 평균값 ${FEAT[i].f(ALG.BASE[i])}(으)로 바꿔 보면…`; }, null, at)
+            msg.innerHTML = `<b>${FEAT[i].name}</b>${_bat(FEAT[i].name) ? "을" : "를"} ${FEAT[i].f(v)} → 평균값 ${FEAT[i].f(ALG.BASE[i])}${_ro(FEAT[i].f(ALG.BASE[i]))} 바꿔 보면…`; }, null, at)
             .to(o, { v: ALG.BASE[i], duration: 0.45, ease: 'power2.inOut', onUpdate() { const z = x.slice(); z[i] = o.v; ins[i].value = o.v; outB.textContent = Math.round(ALG.loan(z) * 100); } }, at + 0.15)
-            .call(() => { msg.innerHTML = `<b>${FEAT[i].name}</b>을(를) ${FEAT[i].f(v)} → ${FEAT[i].f(ALG.BASE[i])}(으)로 바꾸면 승인 확률 ${p0.toFixed(0)}% → <b>${p1.toFixed(0)}%</b> <span class="mono">(${p1 >= p0 ? '+' : '−'}${Math.abs(p1 - p0).toFixed(1)}%p)</span>`; }, null, at + 0.65)
+            .call(() => { msg.innerHTML = `<b>${FEAT[i].name}</b>${_bat(FEAT[i].name) ? "을" : "를"} ${FEAT[i].f(v)} → ${FEAT[i].f(ALG.BASE[i])}${_ro(FEAT[i].f(ALG.BASE[i]))} 바꾸면 승인 확률 ${p0.toFixed(0)}% → <b>${p1.toFixed(0)}%</b> <span class="mono">(${p1 >= p0 ? '+' : '−'}${Math.abs(p1 - p0).toFixed(1)}%p)</span>`; }, null, at + 0.65)
             .to(o, { v, duration: 0.35, ease: 'power2.inOut', onUpdate() { const z = x.slice(); z[i] = o.v; ins[i].value = o.v; outB.textContent = Math.round(ALG.loan(z) * 100); } }, at + 1.1);
         });
         seq.call(() => {

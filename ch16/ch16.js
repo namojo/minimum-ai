@@ -520,7 +520,7 @@
       c.reset();
       const tl = D.tl(); kick(tl, el);
       tl.from($('.sf-title', el), { y: 50, opacity: 0, duration: 0.7 }, 0.1)
-        .from($('.sf-por', el), { scale: 0.7, rotation: -6, opacity: 0, duration: 0.6, ease: 'back.out(2)' }, 0.4)
+        .from($('.sf-por', el), { scale: 0.7, rotation: -6, opacity: 0, duration: 0.6, clearProps: 'transform', ease: 'back.out(2)' }, 0.4)
         .from($('.sf-who', el), { x: -30, opacity: 0, duration: 0.5 }, 0.6)
         .from($('.sf-t', el), { y: 30, opacity: 0, duration: 0.5 }, 0.5)
         .from(tB.s, { width: 0, stagger: 0.08, duration: 0.5, ease: 'power2.out' }, 0.8)
@@ -609,7 +609,7 @@
         .from($$('.qb', el), { y: 30, opacity: 0, stagger: 0.06, duration: 0.4, clearProps: 'transform,opacity' }, 0.6)
         .from(svg, { opacity: 0, duration: 0.5 }, 0.7)
         .from(c.pts.map((p) => p.d), { attr: { r: 0 }, stagger: 0.03, duration: 0.3, ease: 'back.out(3)' }, 0.9)
-        .from([$('.qt-read', el), $('.qt-size', el), $('.qt-pic', el)], { y: 30, opacity: 0, stagger: 0.12, duration: 0.5 }, 1.1)
+        .from([$('.qt-read', el), $('.qt-size', el), $('.qt-pic', el)], { y: 30, opacity: 0, stagger: 0.12, duration: 0.5, clearProps: 'transform' }, 1.1)
         .from($('.qt-src', el), { opacity: 0, duration: 0.5 }, 1.5);
       hl(tl, $('.qt-def .hl', el), 1.0);
       return [tl];

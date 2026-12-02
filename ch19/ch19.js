@@ -2,6 +2,9 @@
    색은 모두 토큰(Deck.color / CSS var)으로만 쓴다. */
 (() => {
   const D = Deck, { $, $$ } = D;
+  // 받침 유무(0이면 없음, 8이면 ㄹ) — 조사를 고를 때 쓴다
+  const _bat = (s) => { const t = String(s), c = t.charCodeAt(t.length - 1) - 0xAC00; return c >= 0 && c <= 11171 ? c % 28 : 0; };
+  const _ro = (s) => { const b = _bat(s); return b === 0 || b === 8 ? "로" : "으로"; };
   const NS = 'http://www.w3.org/2000/svg';
   const S = (p, tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
   const kick = (tl, el) => tl.from($('.kicker', el), { x: -50, opacity: 0, duration: 0.5 }, 0);
@@ -353,7 +356,7 @@
           if (anim) gsap.from(ps, { strokeDashoffset: 1.02, duration: 0.6, stagger: 0.05, ease: 'power2.out' });
           msg.innerHTML = `세 가지 표기가 모두 <b class="mono">57054005</b> 하나로 묶여 <b>${hits.length}건</b>. 서울·부산·뉴욕에 흩어져 있던 기록이 하나의 지식 체계 안으로 들어옵니다.`;
         } else {
-          msg.innerHTML = `글자 그대로 맞춰 보면 ‘${c.q}’와 똑같이 적힌 <b>${hits.length}건</b>만 찾습니다. 같은 병을 다르게 적은 나머지 기록은 놓칩니다.`;
+          msg.innerHTML = `글자 그대로 맞춰 보면 ‘${c.q}’${_bat(c.q) ? "과" : "와"} 똑같이 적힌 <b>${hits.length}건</b>만 찾습니다. 같은 병을 다르게 적은 나머지 기록은 놓칩니다.`;
         }
         if (anim) D.sfx(c.m === 'code' ? 'bell' : 'tick');
       };
@@ -488,8 +491,8 @@
           return;
         }
         const k = ALG.lookup(t);
-        if (k >= 0) { ans.innerHTML = `${ALG.CLS[k]} <small class="mono">(증상)</small>`; ans.className = 'cp-ans'; why.innerHTML = `<b>근거:</b> 사전에 ‘${t}’ = ${ALG.CLS[k]}(이)라고 적혀 있다 → 그대로 따른다. 판단 근거가 한 줄로 보입니다.`; }
-        else { ans.textContent = '판단할 수 없음'; ans.className = 'cp-ans no'; why.innerHTML = `사전 낱말 ${Object.keys(ALG.DICT).length}개 중 ‘${t}’와 <b>똑같은</b> 것이 없습니다. 추론은 정확하지만, 복잡한 언어 앞에서는 멈춥니다.`; }
+        if (k >= 0) { ans.innerHTML = `${ALG.CLS[k]} <small class="mono">(증상)</small>`; ans.className = 'cp-ans'; why.innerHTML = `<b>근거:</b> 사전에 ‘${t}’ = ${ALG.CLS[k]}${_bat(ALG.CLS[k]) ? "이라고" : "라고"} 적혀 있다 → 그대로 따른다. 판단 근거가 한 줄로 보입니다.`; }
+        else { ans.textContent = '판단할 수 없음'; ans.className = 'cp-ans no'; why.innerHTML = `사전 낱말 ${Object.keys(ALG.DICT).length}개 중 ‘${t}’${_bat(t) ? '과' : '와'} <b>똑같은</b> 것이 없습니다. 추론은 정확하지만, 복잡한 언어 앞에서는 멈춥니다.`; }
         const g = c.ready().guess(t);
         lis.forEach((li, i) => { $('s', li).style.width = (g.p[i] * 100).toFixed(0) + '%'; $('i', li).textContent = Math.round(g.p[i] * 100) + '%'; li.classList.toggle('top', i === g.top); });
         $('.cp-why', sub).innerHTML = `은닉 뉴런 ${c.net.H}개 = [${g.h.slice(0, 5).map((v) => (v >= 0 ? ' ' : '') + v.toFixed(2)).join(' ')} …] × 가중치 ${c.net.P.toLocaleString('ko-KR')}개<br><b>왜 ‘${ALG.CLS[g.top]}’인지는 말하지 못합니다.</b> <b>모르는 말에도 셋 중 하나를 고릅니다.</b>`;
@@ -735,7 +738,7 @@
       tl.from($('.sm-title', el), { y: 50, opacity: 0, duration: 0.7 }, 0.1);
       tap(tl, $('.sm-q', el), 0.4, { rotation: -5 }); hl(tl, $('.sm-q .hl', el), 0.9);
       tl.from($$('.sm-vs span', el), { x: -30, opacity: 0, stagger: 0.15, duration: 0.5 }, 0.7)
-        .from($('.sm-task', el), { y: 30, opacity: 0, duration: 0.5 }, 1.0)
+        .from($('.sm-task', el), { y: 30, opacity: 0, duration: 0.5, clearProps: 'transform' }, 1.0)
         .from(svg, { opacity: 0, duration: 0.6 }, 0.4)
         .from([$('.sm-sl', el), $('.sm-read', el), $('.sm-re', el), $('.sm-src', el)], { y: 20, opacity: 0, stagger: 0.08, duration: 0.45 }, 0.9);
       c.o = { i: 1 };
@@ -836,7 +839,7 @@
       c.open = (on, anim) => { nap.classList.toggle('open', on); if (anim) { gsap.fromTo($(on ? '.jh-name s' : '.jh-name u', el), { y: 10 }, { y: 0, duration: 0.35 }); D.sfx('flip'); } };
       nap.addEventListener('click', () => c.open(!nap.classList.contains('open'), true));
       const tl = D.tl(); kick(tl, el);
-      tl.from($('.jh-por', el), { scale: 0.8, rotation: -4, opacity: 0, duration: 0.7, ease: 'back.out(1.8)' }, 0.2)
+      tl.from($('.jh-por', el), { scale: 0.8, rotation: -4, opacity: 0, duration: 0.7, clearProps: 'transform', ease: 'back.out(1.8)' }, 0.2)
         .from($('.jh-title', el), { y: 40, opacity: 0, duration: 0.7 }, 0.3);
       pen(tl, $('.jh-path path', el), 0.7, { duration: 2.0, ease: 'power1.inOut' });
       tap(tl, $$('.jh-st', el), 0.8, { stagger: 0.32 });

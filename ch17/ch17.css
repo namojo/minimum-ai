@@ -318,7 +318,7 @@
 .tw-c{font:900 64px var(--sans);fill:var(--ink);letter-spacing:-.04em}
 .tw-s{font:700 30px var(--mono);fill:var(--red)}
 .tw-n{font:600 22px var(--sans);fill:var(--soft)}
-.tp-title{position:absolute;left:860px;top:140px;font:900 76px/1.18 var(--sans);letter-spacing:-.055em}
+.tps-title{position:absolute;left:860px;top:140px;font:900 76px/1.18 var(--sans);letter-spacing:-.055em}
 .tp-num{position:absolute;left:860px;top:350px;width:620px}
 .tp-big{font-weight:700;line-height:1;white-space:nowrap}
 .tp-big b{font-size:160px;letter-spacing:-.05em;color:var(--red)}
