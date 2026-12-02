@@ -1,5 +1,6 @@
 /* 생존을 위한 최소한의 AI 교양 — 공통 무대 */
 :root{
+  color-scheme:only light; /* 브라우저 자동 다크 모드를 막는다 */
   /* 색은 반드시 이 토큰으로만 쓴다(장별 CSS·JS 에 색 값을 직접 적지 않는다).
      반투명은 rgb(var(--ink-rgb) / .16) 처럼 -rgb 토큰으로 만든다. JS 에서는 Deck.color('red') 로 읽는다. */
   --paper:#F7F2E8; --paper2:#EDE5D5; --desk:#E2DACA;      /* 종이 바탕 · 한 톤 어두운 종이 · 무대 밖 */
