@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light"><title>E. 삼성+다크일 때만 색 뒤집기</title>
+<style>
+:root{color-scheme:only light}
+html,body{margin:0;background:#F7F2E8;color:#17130F;font:16px/1.5 sans-serif}
+html.flip{filter:invert(1) hue-rotate(180deg)}
+.box{padding:14px}
+.card{background:#FEFBF4;border:2px solid #1F3A8A;border-radius:8px;padding:10px;margin-top:8px}
+b.r{color:#E23D1F}
+.sw{display:flex;gap:6px;margin-top:8px}.sw i{width:40px;height:22px;display:block;border-radius:4px}
+</style>
+<script>(function(){var s=/SamsungBrowser/.test(navigator.userAgent),d=matchMedia('(prefers-color-scheme: dark)').matches;if(s&&d)document.documentElement.classList.add('flip');window._i='SamsungBrowser:'+s+' / 다크 선호:'+d+' / 뒤집기:'+(s&&d);})();</script>
+</head><body><div class="box">
+<h3 style="margin:0">E. 삼성+다크일 때만 색 뒤집기</h3>
+<div class="card">종이 바탕에 검은 글자, <b class="r">빨간 강조</b>. 이 카드가 밝으면 성공입니다.</div>
+<div class="sw"><i style="background:#1F3A8A"></i><i style="background:#E23D1F"></i><i style="background:#FFC65A"></i><i style="background:#2E8B57"></i></div>
+<p style="font-size:13px;margin:8px 0 0" id="i"></p>
+</div>
+<script>document.getElementById('i').textContent=window._i;</script>
+</body></html>
